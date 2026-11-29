@@ -16,8 +16,8 @@ const photos = {
 
 export const blogOverview = {
   label: 'Catering rehberleri',
-  title: 'Ofis Yemeği ve Catering Rehberleri',
-  description: 'Ofis yemeği, toplantı ve davet planları; 2026 yemek istisnası, KDV, gıda güvenliği ve Beyoğlu, Şişhane, Karaköy, Şişli teslimat rehberleri.',
+  title: 'Ofis Yemeği ve Catering Rehberleri (2026)',
+  description: '47 uygulamalı catering rehberi: 2026 tabldot fiyatları, yemek kartı istisnası, %10 KDV, gıda güvenliği, ofis yemeği ve İstanbul teslimat planları.',
   photo: photos.sofra,
 };
 
@@ -68,11 +68,12 @@ export const blogPosts = [
     'haftalik-ofis-yemegi-menusu',
     'ofis',
     'Bir haftalık ofis yemeği menüsü nasıl hazırlanır?',
-    'Beş iş günü için örnek öğle menüsü, yemekleri dönüşümlü sunma yöntemi ve farklı menü taleplerini toplama planı.',
+    'Beş iş günü için örnek ofis öğle yemeği menüsü, çorba-ana yemek rotasyonu ve etli, tavuklu, vejetaryen taleplerini tek tabloda toplama planı.',
     'corba',
     'Beş iş günlük ofis yemeği menüsünde ekip memnuniyetini korumanın anahtarı, çorba, ana yemek, yardımcı yemek ve meze eşleşmelerini hafta içine dönüşümlü yaymaktır. Tavuk, et ve vejetaryen dengesini önceden paylaşarak tekrar hissini önleyebilirsiniz.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Haftalık Ofis Yemeği Menüsü Nasıl Planlanır?',
+      updatedAt: '2026-11-30',
       keywords: ['haftalık ofis yemeği menüsü', '5 günlük ofis öğle menüsü', 'ofis menü planlama'],
       faqs: [
         { q: 'Haftalık ofis menüsü siparişten önce paylaşılıyor mu?', a: 'Evet. Düzenli ofis yemeği planlarında haftalık menü seçenekleri önceden paylaşılır ve ekibinizin tercihlerine göre netleştirilir.' },
@@ -132,11 +133,11 @@ export const blogPosts = [
     'evde-dogum-gunu-catering',
     'etkinlik',
     'Evde doğum günü için yemek ve ikram planı',
-    'Evde doğum günü için sıcak yemek veya ikramı, pasta saatini ve servis alanını 12 kişilik örnekle planlayın.',
+    'Evde 10–30 kişilik doğum günü için sıcak yemek veya ikram seçimi, pasta saati zamanlaması ve servis alanı düzenini 12 kişilik örnekle planlayın.',
     'davet',
     'Evde 10–30 kişilik doğum günü kutlamasında mutfağa kapanmadan misafirlerle ilgilenmek için sıcak yemek veya ikram teslimatını pasta saatinden en az 1,5 saat önceye yerleştirin. Salon düzenine göre kişilik paket ya da ortak sofra seçin.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['evde doğum günü catering', 'doğum günü yemek siparişi istanbul', 'evde davet catering'],
       faqs: [
         { q: 'Evde 12 kişilik doğum günü için catering siparişi verilebilir mi?', a: 'Evet. Kaşık Payı 3–50 kişilik ev davetleri ve en az 8 kişilik üç servisli sofralar için teklif hazırlar.' },
@@ -148,11 +149,11 @@ export const blogPosts = [
     'catering-teslimat-kurulum-servis',
     'etkinlik',
     'Catering’de teslimat, kurulum ve servis farkı',
-    'Yemeği kimin teslim alacağını, masayı kimin kuracağını ve ekipmanı kimin toplayacağını tekliften önce netleştirin.',
+    'Catering teklifinde kapıda teslimat, masa kurulumu ve servis personeli arasındaki kapsam ile maliyet farklarını siparişten önce netleştirin.',
     'sofra',
     'Catering tekliflerinde teslimat, masa kurulumu ve servis personeli üç ayrı hizmet katmanıdır. Sadece kapıda sıcak teslimat mı yoksa kurulum ve toplama desteği mi istediğinizi teklif aşamasında ayırmak hem bütçeyi hem etkinlik günü görev paylaşımını netleştirir.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['catering teslimat kurulum servis farkı', 'catering hizmet kapsamı', 'etkinlik servis planı'],
       faqs: [
         { q: 'Standart catering teslimatına masa kurulumu ve garson dahil midir?', a: 'Hayır. Standart teslimat yemeğin belirlenen adrese sıcak ulaştırılmasıdır; kurulum, ekipman veya servis personeli ihtiyacı teklifte ayrıca değerlendirilir.' },
@@ -196,11 +197,12 @@ export const blogPosts = [
     'catering-siparisinde-alerjen-bilgisi',
     'siparis',
     'Catering siparişinde alerjen bilgisi nasıl sorulur?',
-    'Menü içeriklerini, çapraz temas ihtimalini ve porsiyon etiketlerini siparişten önce yazılı olarak sormak için örnek mesaj.',
+    'Toplu yemek ve catering siparişinde gluten, süt, yumurta ve kuruyemiş alerjenlerini, çapraz teması ve etiketlemeyi yazılı sormak için rehber.',
     'corba',
     'Catering siparişinde gluten, süt, yumurta, susam veya kuruyemiş gibi alerjenler söz konusuysa yemek adıyla yetinmeyin; tüm menünün güncel içeriğini ve çapraz temas ihtimalini sipariş kesinleşmeden önce yazılı olarak teyit edin.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Catering Siparişinde Alerjen Bilgisi Rehberi',
+      updatedAt: '2026-11-30',
       keywords: ['catering alerjen bilgisi', 'toplu yemek alerjen bildirimi', 'çapraz temas catering'],
       faqs: [
         { q: 'Alerjen bilgisinde içerik sorusu ile çapraz temas sorusu neden ayrıdır?', a: 'İçerik sorusu alerjenin tarifte bulunup bulunmadığını; çapraz temas sorusu ise aynı mutfak tezgâhı veya ekipmandan geçiş ihtimalini netleştirir.' },
@@ -292,11 +294,11 @@ export const blogPosts = [
     'acilis-etkinligi-ikram-mi-sicak-yemek-mi',
     'etkinlik',
     'Açılışta ikram mı, sıcak yemek mi?',
-    'Sergi veya mağaza açılışında menüyü misafirlerin kalış süresi, oturma düzeni ve etkinlik saatine göre seçin.',
+    'Sergi, galeri veya mağaza açılışında menüyü misafirlerin kalış süresi, oturma düzeni, bütçe ve ekip öğününe göre seçmeniz için pratik rehber.',
     'sofra',
     'Misafirler farklı saatlerde uğrayıp kısa süre kalacaksa ayakta yenebilen ikramları değerlendirin. Etkinlik öğün saatine denk geliyor ve grup birlikte oturuyorsa sıcak yemek daha uygun olabilir. Açılış ekibinin öğününü de ayrıca sayın.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['açılış etkinliği catering', 'sergi açılışı ikram', 'mağaza açılışı yemek planı'],
       faqs: [
         { q: 'Sergi veya mağaza açılışında sıcak yemek ne zaman doğru olur?', a: 'Açılış öğle veya akşam yemeği saatine denk geliyorsa ve misafirler 1,5 saatten uzun kalıyorsa sıcak menü daha tatmin edicidir.' },
@@ -308,11 +310,11 @@ export const blogPosts = [
     'acik-bufe-mi-paket-yemek-mi',
     'etkinlik',
     'Davet için açık büfe mi, kişilik paket mi?',
-    'Açık büfe ve kişilik paketleri mekân alanı, misafir akışı, özel menüler ve toparlama süresiyle karşılaştırın.',
+    'Davet ve kurumsal etkinliklerde açık büfe ile kişilik sıcak paketleri mekân alanı, misafir akışı, özel menü ve toparlama süresiyle kıyaslayın.',
     'davet',
     'Açık büfe için servis masası, sıra alanı ve servis gereçleri gerekir. Kişilik paketle dağıtım daha küçük bir alana sığabilir. Misafirlerin geliş saatini, özel menü adedini ve mekândaki görev dağılımını birlikte değerlendirin.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['açık büfe mi paket yemek mi', 'davet servis düzeni', 'kişilik catering paketi'],
       faqs: [
         { q: 'Dar bir salonda 30 kişilik davet için hangi düzen daha rahattır?', a: 'Sıra ve büfe masası alanı sınırlıysa kişilik kapalı paketler sıkışıklığı önler ve servis süresini kısaltır.' },
@@ -324,11 +326,12 @@ export const blogPosts = [
     'beyoglu-mekan-disaridan-catering',
     'siparis',
     'Beyoğlu’nda etkinlik mekânına dışarıdan catering',
-    'Mekânı tutmadan önce dışarıdan yemek iznini, yükleme girişini, servis alanını ve toplama saatini kontrol edin.',
+    'Beyoğlu’nda davet veya toplantı mekânı tutmadan önce dışarıdan catering izni, yükleme girişi, servis alanı ve toplama saatini nasıl teyit edersiniz?',
     'sofra',
     'Beyoğlu’nda bir mekâna dışarıdan catering söylemeden önce işletmeciden yazılı onay alın. Yemeğin nerede teslim edileceğini, hangi alanda servis edilebileceğini ve etkinlik sonunda ekipmanın nasıl çıkarılacağını birlikte belirleyin.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Beyoğlu Etkinlik Mekânında Dışarıdan Catering',
+      updatedAt: '2026-11-30',
       keywords: ['beyoğlu mekan dışarıdan catering', 'etkinlik mekanı catering izni', 'beyoğlu davet mekanı yemek'],
       faqs: [
         { q: 'Beyoğlu’ndaki her etkinlik mekânı dışarıdan catering kabul eder mi?', a: 'Hayır. Bazı müze, otel ve kültür mekânları yalnızca anlaşmalı tedarikçilerle çalışır; bu nedenle sözleşme öncesi yazılı onay alınmalıdır.' },
@@ -340,11 +343,11 @@ export const blogPosts = [
     'ayni-gun-toplu-yemek-siparisi',
     'siparis',
     'Beyoğlu’nda aynı gün toplu yemek siparişi',
-    'Beklenmedik ofis veya toplantı siparişinde mutfağa hangi bilgileri tek mesajda yazmanız gerektiğini örnekle görün.',
+    'Beyoğlu ve Taksim’de aynı gün 3–50 kişilik acil ofis veya toplantı yemeği siparişinde mutfağa hangi bilgileri tek mesajda iletmelisiniz?',
     'corba',
     'Aynı gün 3–50 kişilik yemek istiyorsanız kişi sayısını, açık adresi ve yemeğin masada olması gereken saati ilk mesajda paylaşın. Kaşık Payı, menü ve teslimat uygunluğunu siparişten önce kontrol eder.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['aynı gün toplu yemek siparişi', 'acil catering beyoğlu', 'taksim aynı gün ofis yemeği'],
       faqs: [
         { q: 'Beyoğlu’nda aynı gün toplu yemek siparişi mümkün mü?', a: 'Mutfak yoğunluğu ve teslimat saatine göre uygunluk kontrol edilir; kişi sayısı, açık adres ve yemek saatini ilk WhatsApp mesajında paylaşmanız süreci hızlandırır.' },
@@ -392,7 +395,8 @@ export const blogPosts = [
     'mutfak',
     'İki ofisin toplam kişi sayısını yazın ve siparişi adres başına porsiyon, menü ve teslimat saatine ayırın. Her adres için teslimat uygunluğunu ve varsa ek bedeli teyit edin.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Aynı Gün İki Ofise Yemek Teslimatı Planı',
+      updatedAt: '2026-11-30',
       keywords: ['iki ofise yemek teslimatı', 'çok şubeli ofis yemeği', 'iki adrese catering'],
       faqs: [
         { q: 'İki ayrı ofis için tek fatura kesilebilir mi?', a: 'Evet. Aynı şirket adına iki şubeye yapılan teslimatlar tek sipariş özeti ve kurumsal fatura altında planlanabilir.' },
@@ -404,11 +408,12 @@ export const blogPosts = [
     'catering-kisi-sayisi-degisikligi',
     'siparis',
     'Catering siparişinde kişi sayısı değişirse ne yapılır?',
-    'Kesin davetli sayısı açıklanınca mutfağa adet farkını, özel menüleri ve yeni toplamı tek mesajda iletin.',
+    'Onaylı catering siparişinde kesin davetli sayısı değiştiğinde adet farkını, özel menü dağılımını ve yeni toplamı mutfağa tek mesajda iletin.',
     'menu',
     'Kişi sayısı değiştiğinde mutfağa son onaylanan adedi ve yeni toplamı birlikte yazın. Özel menülerin yeni dağılımını ekleyin ve tutar, teslimat saati ve değişiklik koşullarını yeniden teyit edin.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Catering’de Kişi Sayısı Değişikliği Rehberi',
+      updatedAt: '2026-11-30',
       keywords: ['catering kişi sayısı değişikliği', 'toplu yemek adet güncelleme', 'catering sipariş revizyonu'],
       faqs: [
         { q: 'Kişi sayısı değişikliğini bildirirken neden hem farkı hem yeni toplamı yazmalıyız?', a: '“+3 kişi” ifadesi tek başına önceki sayıyla karışabilir; “eski 20, yeni toplam 23” şeklinde yazmak yanlış porsiyon üretimini önler.' },
@@ -440,7 +445,8 @@ export const blogPosts = [
     'menu',
     'Fuar ekibi için ilk adım, organizatörden dışarıdan yemek tesliminin mümkün olup olmadığını öğrenmektir. Teslimat uygunsa standda kalacak kişileri ve mola gruplarını belirleyip hol, stand ve teslim kapısını tek notta toplayın.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Fuar Standı Ekibi Öğle Yemeği Planı',
+      updatedAt: '2026-11-30',
       keywords: ['fuar stand ekibi yemeği', 'istanbul fuar personel öğle yemeği', 'fuar catering planı'],
       faqs: [
         { q: 'Fuar alanına dışarıdan öğle yemeği siparişi her zaman serbest midir?', a: 'Hayır. Bazı fuar yönetimleri personel yemeğinde yalnızca anlaşmalı tedarikçiye izin verir; önce katılımcı el kitabını kontrol edin.' },
@@ -456,7 +462,8 @@ export const blogPosts = [
     'sofra',
     'Müşteri toplantısında öğle yemeğini, yemek yiyecek misafir ve ev sahibi ekip sayısına göre planlayın. Mola süresi kısa olduğunda menü tercihini önceden toplamak ve paketleri toplantı masasından ayrı bir noktada dağıtmak zaman kazandırır.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Müşteri Toplantısı Öğle Yemeği Planı',
+      updatedAt: '2026-11-30',
       keywords: ['müşteri toplantısı öğle yemeği', 'ofiste misafir ağırlama yemek', 'kurumsal toplantı yemeği'],
       faqs: [
         { q: 'Müşteri toplantısında yemek hangi odada servis edilmeli?', a: 'Sunum evrakları ve bilgisayarlar toplantı masasında kalacağından yan salon veya ayrı bir ortak alan kullanmak çok daha konforludur.' },
@@ -472,7 +479,8 @@ export const blogPosts = [
     'davet',
     'Mutfaksız bir mekânda sıcak yemek için menüyü seçmeden önce teslimat ile servis arasındaki süreyi, dağıtım alanını ve eldeki ekipmanı mutfakla paylaşın. Yemek planını mekânın sağladığı koşullara ve mutfağın teyit ettiği servis düzenine göre yapın.',
     {
-      updatedAt: '2026-11-28',
+      title: 'Mutfaksız Mekânda Sıcak Yemek Planı',
+      updatedAt: '2026-11-30',
       keywords: ['mutfaksız mekanda sıcak yemek', 'mutfaksız ofis catering', 'etkinlik alanı sıcak yemek'],
       faqs: [
         { q: 'Mutfağı olmayan bir atölye veya galeride sıcak yemek servisi yapılabilir mi?', a: 'Evet. Sıcak taşıma ve kişilik kapalı paket düzeniyle ocak veya mutfak tezgâhı olmadan da hijyenik sıcak yemek servisi yapılabilir.' },
@@ -504,7 +512,9 @@ export const blogPosts = [
     'menu',
     '2026 yılında yemek kartı ve nakit ödemede gelir vergisi ile SGK prim istisnası günlük 300 TL (KDV hariç) ile sınırlıdır. İşyerinde catering hizmeti alarak yemek verildiğinde ise tutar sınırı olmaksızın tam istisna uygulanır. Küçük ve orta ölçekli ofisler bu farkı aylık porsiyon hesabıyla kıyaslayarak karar verebilir.',
     {
+      title: '2026 Yemek Kartı mı, Ofis Yemeği mi? (300 TL)',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['2026 yemek bedeli istisnası', 'yemek kartı mı ofis yemeği mi', 'işyerinde yemek verme vergi avantajı', '300 TL yemek istisnası 2026', 'ofis yemeği catering'],
       faqs: [
         {
@@ -530,7 +540,9 @@ export const blogPosts = [
     'corba',
     'Malzemeli catering ve toplu yemek hizmetleri 2007/13033 sayılı karar eki II sayılı liste 24. sıra kapsamında %10 KDV oranına tabidir. Düzenli ofis yemeklerinde aylık toplu fatura planı kurarak personel yemeği ile müşteri toplantı giderlerini muhasebe kaydında baştan ayırabilirsiniz.',
     {
+      title: 'Ofis Yemeği Faturası, %10 KDV ve Giderleştirme',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['catering KDV oranı 2026', 'ofis yemeği faturası gider yazma', 'toplu yemek KDV tevkifatı', 'kurumsal yemek faturası'],
       faqs: [
         {
@@ -552,11 +564,13 @@ export const blogPosts = [
     'dengeli-ve-vejetaryen-ofis-ogle-menusu',
     'ofis',
     'Dengeli ve vejetaryen ofis öğle yemeği menüsü nasıl planlanır?',
-    'Sağlık Bakanlığı TÜBER Sağlıklı Yemek Tabağı ilkeleriyle masa başı ekipler için dengeli, vejetaryen uyumlu ve öğleden sonra ağırlık yapmayan ofis menüsü planı.',
+    'TÜBER Sağlıklı Yemek Tabağı ilkeleriyle masa başı ekipler için dengeli, vejetaryen uyumlu ve ağırlık yapmayan ofis öğle menüsü planı.',
     'menu',
     'Masa başı çalışan ekipler için dengeli bir öğle yemeği, Sağlık Bakanlığı Türkiye Beslenme Rehberi (TÜBER) tabak modelinde olduğu gibi protein, sebze, tam tahıl ve su dengesini bir araya getirir. Etli, tavuklu ve vejetaryen seçenekleri aynı haftalık planda eşleştirerek herkesin öğleden sonraya dinç dönmesini sağlayabilirsiniz.',
     {
+      title: 'Dengeli ve Vejetaryen Ofis Öğle Menüsü Planı',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['dengeli ofis öğle yemeği', 'vejetaryen ofis yemeği menüsü', 'sağlıklı catering menüsü', 'TÜBER sağlıklı yemek tabağı'],
       faqs: [
         {
@@ -582,7 +596,9 @@ export const blogPosts = [
     'sofra',
     'Sabah toplantılarında kahvaltı veya brunch ikramını oturumun başlamasından 20–30 dakika önce teslim alıp masaya yerleştirmek sunum akışını bölmez. Katılımcı sayısını, sıcak içecek ekipmanını ve alerjen tercihlerini bir gün önceden netleştirerek dakik bir karşılama hazırlayabilirsiniz.',
     {
+      title: 'Ofiste Sabah Toplantısı Kahvaltı ve Brunch',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['ofiste kahvaltı catering', 'sabah toplantısı ikramları', 'kurumsal brunch catering', 'toplantı kahvaltı planı'],
       faqs: [
         {
@@ -608,7 +624,9 @@ export const blogPosts = [
     'davet',
     'Evde söz, nişan veya aile davetinde mutfakta saatlerce zaman kaybetmemek için misafir sayısını, oturma kapasitesini ve yemek saatini önceden belirleyip sıcak ana yemek veya ikram düzenini tek planda kurabilirsiniz. Kaşık Payı’nda 3–50 kişilik davetler ve en az 8 kişilik üç servisli sofralar için teklif alabilirsiniz.',
     {
+      title: 'Evde Nişan, Söz ve Aile Daveti Catering Planı',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['evde nişan catering', 'evde söz yemeği catering', 'aile daveti toplu yemek istanbul', 'evde davet menüsü'],
       faqs: [
         {
@@ -686,7 +704,9 @@ export const blogPosts = [
     'davet',
     'Yılbaşı, terfi veya şirket yıldönümü kutlamasını ofis içinde düzenlerken menüyü mesai bitiş saatine (örneğin 17.30–19.30) ve oturma düzenine göre seçmek akışı rahatlatır. Aralık ayı gibi yoğun dönemlerde kişi sayısını ve teslimat saatini en az 1–2 hafta önceden teyit ederek menü ve lojistiği güvenceye alın.',
     {
+      title: 'Yılbaşı ve Şirket Kutlaması Ofis Catering',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['ofiste yılbaşı catering', 'şirket kutlaması catering istanbul', 'ofis partisi yemek menüsü', 'ekip kutlama yemeği'],
       faqs: [
         {
@@ -712,7 +732,9 @@ export const blogPosts = [
     'mutfak',
     'Şişhane, Galata, Karaköy ve Asmalımescit hattındaki ajanslar ve ofisler için yemek teslimatında zamanlamayı belirleyen ana unsur; İstiklal Caddesi yaya bölgesi kuralları, dik yokuşlar ve tarihi iş hanlarının giriş düzenidir. Beyoğlu’ndaki hazırlık mutfağından sıcak teslimat için araç yaklaşım noktasını ve teslim alacak kişiyi ilk mesajda netleştirin.',
     {
+      title: 'Şişhane, Karaköy ve Galata Ofis Yemeği',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['şişhane ofis yemeği', 'şişhane catering', 'karaköy ofis yemeği', 'galata catering', 'beyoğlu ajans yemek teslimatı'],
       faqs: [
         {
@@ -738,7 +760,9 @@ export const blogPosts = [
     'mutfak',
     'Harbiye, Pangaltı, Osmanbey, Nişantaşı, Şişli ve Beşiktaş hattındaki ofis ve toplantılar için teslimat uygunluğu açık adrese, kişi sayısına ve yemek saatine göre değerlendirilir. Özellikle plaza girişleri, yük asansörü saatleri ve öğle trafiği hesaba katılarak teslimat aralığı teklif aşamasında yazılı netleştirilir.',
     {
+      title: 'Şişli, Nişantaşı ve Beşiktaş Ofis Catering',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['şişli ofis yemeği', 'nişantaşı catering', 'beşiktaş ofis yemeği', 'osmanbey toplu yemek', 'avrupa yakası ofis catering'],
       faqs: [
         {
@@ -760,11 +784,13 @@ export const blogPosts = [
     'catering-gida-guvenligi-sicaklik-ve-hijyen-kontrolu',
     'siparis',
     'Catering siparişinde gıda güvenliği, sıcaklık ve hijyen kontrol listesi',
-    '5996 sayılı Kanun, Gıda Hijyeni Yönetmeliği, işletme kayıt belgesi, 63 °C sıcak tutma sınırı ve 72 saat şahit numune esaslarıyla catering hijyen kontrol listesi.',
+    '5996 sayılı Kanun, işletme kayıt belgesi, 63 °C sıcak tutma sınırı ve 72 saat şahit numune esaslarıyla kurumsal catering hijyen kontrol listesi.',
     'corba',
     'Kurumsal bir catering tedarikçisini değerlendirirken ilk bakılacak resmi belge, 5996 sayılı Kanun kapsamındaki Tarım ve Orman Bakanlığı İşletme Kayıt Belgesidir. Teslimatta sıcak yemeklerin 63 °C ve üzerinde, soğuk mezelerin +4 °C bandında sevk edilmesi ve alerjen şeffaflığı gıda güvenliğinin temelini oluşturur.',
     {
+      title: 'Catering Gıda Güvenliği ve Hijyen Kontrolü',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['catering gıda güvenliği', 'taşıma yemek sıcaklık 63 derece', 'şahit numune 72 saat', 'işletme kayıt belgesi toplu yemek', 'Gıda Hijyeni Yönetmeliği'],
       faqs: [
         {
@@ -790,7 +816,9 @@ export const blogPosts = [
     'sofra',
     'Doğru ofis yemeği tedarikçisini yalnızca en düşük porsiyon fiyatına bakarak seçmek, sonradan teslimat gecikmesi ve menü tekrarlarına yol açabilir. Gıda güvenliği belgeleri, 3–50 kişilik ölçek uyumu, şeffaf fiyat kalemleri, tek günlük deneme performansı ve esnek kişi güncelleme kurallarıyla tedarikçileri nesnel biçimde kıyaslayabilirsiniz.',
     {
+      title: 'Kurumsal Catering Firması Seçim Rehberi',
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['catering firması nasıl seçilir', 'kurumsal yemek şirketi seçimi', 'ofis yemek tedarikçisi kontrol listesi', 'istanbul butik catering'],
       faqs: [
         {
@@ -817,11 +845,102 @@ export const blogPosts = [
     'Kurumsal toplantı ve davetlerde 15–30 dakikalık kısa aralar için coffee break, ayakta ağırlanan lansmanlar için kokteyl, öğün saatine denk gelen buluşmalar içinse sıcak yemek seçilmelidir. Katılımcı sayısını, servis ekipmanını ve mekân iznini tekliften önce netleştirin.',
     {
       publishedAt: '2026-11-28',
+      updatedAt: '2026-11-30',
       keywords: ['coffee break catering istanbul', 'toplantı arası ikram', 'kurumsal kokteyl catering', 'kokteyl ikram planı'],
       faqs: [
         { q: 'Coffee break ile kokteyl ikramı arasındaki temel fark nedir?', a: 'Coffee break eğitim ve toplantı aralarındaki 15–30 dakikalık molalara yönelik çay, kahve ve hafif ikramları; kokteyl ise 1–2 saatlik açılış veya lansmanlarda ayakta sunulan daha çeşitli ikramları kapsar.' },
         { q: 'Öğle saatini kapsayan seminerde sadece coffee break yeterli olur mu?', a: 'Hayır. Program öğle yemeği saatine giriyorsa sabah/öğleden sonra hafif ikrama ek olarak sıcak öğle yemeği planlamak katılımcı memnuniyetini korur.' },
         { q: 'Coffee break veya kokteyl teklifini etkileyen ana kalemler nelerdir?', a: 'Kişi sayısı, menü çeşitliliği, kullan-at veya cam/porselen ekipman tercihi, servis personeli ihtiyacı ve teslimat lokasyonu toplam bütçeyi belirler.' },
+      ],
+    },
+  ),
+  post(
+    'tabldot-yemek-fiyatlari-2026',
+    'ofis',
+    '2026 4 çeşit tabldot yemek fiyatları ve ofis bütçesi',
+    '2026 İstanbul 4 çeşit tabldot ve ofis yemeği fiyatları: 260–330 TL örnek menülerle 5, 10, 20 ve 40 kişilik 22 iş günü aylık maliyet tablosu ve teklif.',
+    'menu',
+    '2026 yılında İstanbul’da 4 çeşit sıcak ofis yemeği (çorba, ana yemek, pilav ve meze/tatlı) için Kaşık Payı örnek menüleri kişi başı 260–330 TL bandındadır. 5–50 kişilik ofisler için 22 iş günlük aylık bütçeyi, %10 KDV’yi ve 2026 yemek bedeli istisnası farkını aşağıda tablo hâlinde inceleyebilirsiniz.',
+    {
+      title: '2026 Tabldot Yemek Fiyatları ve Ofis Bütçesi',
+      publishedAt: '2026-11-30',
+      keywords: ['tabldot yemek fiyatları 2026', '4 çeşit tabldot yemek fiyatları', 'istanbul ofis yemek fiyatları', 'kişi başı tabldot maliyeti', 'aylık ofis yemeği fiyatı'],
+      faqs: [
+        { q: '2026 yılında 4 çeşit tabldot ofis yemeği kişi başı kaç TL?', a: 'Kaşık Payı’nda 4 çeşit sıcak örnek menüler (çorba, ana yemek, pilav ve Antep ezmesi veya tatlı) kişi başı 260 TL ile 330 TL arasında yer alır; kesin tutar sipariş günündeki menü, kişi sayısı ve teslimat adresine göre teklifte netleşir.' },
+        { q: '10 kişilik bir ofisin 22 iş günü aylık tabldot bütçesi ne kadar olur?', a: 'Temsili 260 TL/kişi örnek menüyle 10 kişilik ekibin 22 iş günlük yemek bedeli 57.200 TL (KDV ve varsa teslimat hariç) seviyesindedir; hibrit çalışılan günlerde porsiyon azaltılarak bütçe doğrudan düşürülebilir.' },
+        { q: 'Tabldot fiyatına KDV ve teslimat ücreti dahil mi?', a: 'Örnek tablodaki tutarlar kişi başı yemek bedelidir. Catering hizmetinde %10 KDV ve adresinize göre varsa teslimat bedeli teklifte şeffaf biçimde ayrı satırlarda paylaşılır.' },
+      ],
+    },
+  ),
+  post(
+    'toplu-ev-yemegi-siparisi-istanbul',
+    'siparis',
+    'İstanbul’da toplu ev yemeği siparişi nasıl verilir?',
+    'Evde veya ofiste 3–50 kişilik sıcak toplu ev yemeği siparişi nasıl planlanır? Mercimek çorbası, ana yemek, pilav ve ezme menüleriyle teslimat rehberi.',
+    'sofra',
+    'İstanbul’da 3–50 kişilik sıcak toplu ev yemeği siparişi verirken büyük fabrikasyon menüler yerine günlük pişen çorba, ana yemek, pilav ve mezelerden oluşan sade bir düzen seçmek hem lezzeti hem de sıcak teslimatı korur. Kişi sayısı, menü dağılımı ve açık adresi tek WhatsApp mesajında paylaşarak teklif alabilirsiniz.',
+    {
+      title: 'İstanbul Toplu Ev Yemeği Siparişi (3–50 Kişi)',
+      publishedAt: '2026-11-30',
+      keywords: ['toplu ev yemeği siparişi istanbul', 'eve toplu yemek siparişi', 'hazır ev yemeği catering', 'beyoğlu toplu ev yemeği'],
+      faqs: [
+        { q: 'İstanbul’da eve en az kaç kişilik toplu ev yemeği sipariş edilebilir?', a: 'Kaşık Payı, Beyoğlu hazırlık mutfağından 3 kişiden 50 kişiye kadar sıcak toplu ev yemeği hazırlar. Üç servisli özel davet paketi en az 8 kişiliktir.' },
+        { q: 'Toplu ev yemeği siparişi sıcak mı, nasıl paketlenerek teslim edilir?', a: 'Yemekler servis saatine yakın pişirilip sıcaklığı koruyacak şekilde kişiye özel kapalı paketlerle veya talep edilen düzende teslim edilir; adresinize göre teslimat aralığı teklifte teyit edilir.' },
+        { q: 'Aynı toplu ev yemeği siparişinde tavuklu, etli ve vejetaryen seçilebilir mi?', a: 'Evet. Misafir veya ekip içinde farklı tercihleri olanlar için her menüden kaç porsiyon gerektiğini yazarak aynı teslimatta birleştirebilirsiniz.' },
+      ],
+    },
+  ),
+  post(
+    'butik-catering-istanbul',
+    'etkinlik',
+    'İstanbul’da butik catering nedir, küçük gruplar için nasıl seçilir?',
+    'Büyük yemek fabrikaları yerine 3–50 kişilik ofis, toplantı ve ev davetleri için İstanbul butik catering seçimi: taze menü, esnek porsiyon ve fiyat rehberi.',
+    'davet',
+    'Butik catering; yüzlerce kişilik fabrikasyon üretim yerine 3–50 kişilik ofis, toplantı ve ev davetleri için günlük taze malzemelerle hazırlanan esnek yemek hizmetidir. Küçük ekiplerin yüksek alt sınır baskısı olmadan kişiye özel menü, dakik teslimat ve şeffaf kişi başı fiyat (260–330 TL örnek aralık) almasını sağlar.',
+    {
+      title: 'İstanbul Butik Catering (3–50 Kişilik Menü)',
+      publishedAt: '2026-11-30',
+      keywords: ['butik catering istanbul', 'butik catering nedir', 'küçük grup catering istanbul', 'ev daveti butik catering'],
+      faqs: [
+        { q: 'Butik catering ile endüstriyel tabldot firması arasındaki fark nedir?', a: 'Endüstriyel tabldot firmaları genellikle 15–50 kişi altı sipariş almaz ve sabit tek menü çıkarır. Butik catering 3–50 kişilik gruplara özel taze pişirim, karma menü esnekliği ve etkinlik saatine göre teslimat sunar.' },
+        { q: 'Butik catering sadece büyük davetler için midir?', a: 'Hayır. 5 kişilik ajans öğle yemeği, 12 kişilik yönetim kurulu toplantısı, 20 kişilik evde söz veya 35 kişilik ofis kutlaması gibi tüm küçük ve orta ölçekli buluşmalar butik catering kapsamındadır.' },
+        { q: 'İstanbul’da butik catering fiyatları nasıl belirlenir?', a: 'Seçilen yemek içeriğine (çorba, ana yemek, pilav, meze veya tatlı), kişi sayısına, açık adrese ve varsa kurulum/servis ihtiyacına göre teklifte netleşir. Kaşık Payı örnek menüleri kişi başı 260–330 TL bandındadır.' },
+      ],
+    },
+  ),
+  post(
+    'cihangir-gumussuyu-kabatas-catering-teslimati',
+    'siparis',
+    'Cihangir, Gümüşsuyu ve Kabataş’ta catering teslimatı',
+    'Beyoğlu mutfağına 5–10 dakikalık Cihangir, Gümüşsuyu, Kabataş, Fındıklı ve Tophane ofis ve ev davetleri için 3–50 kişilik sıcak yemek teslimat planı.',
+    'mutfak',
+    'Kaşık Payı’nın Şehit Muhtar Mahallesi Zambak Sokak’taki hazırlık mutfağı; Cihangir, Gümüşsuyu, Talimhane, Kabataş, Fındıklı ve Tophane hattına dakikalar içinde ulaşır. Dik yokuşlar, tek yönlü sokaklar ve apartman girişleri dikkate alınarak 3–50 kişilik sıcak ofis ve ev davetleri tam saatinde planlanır.',
+    {
+      title: 'Cihangir, Gümüşsuyu ve Kabataş Catering',
+      publishedAt: '2026-11-30',
+      keywords: ['cihangir catering', 'gümüşsuyu ofis yemeği', 'kabataş catering', 'fındıklı tophane ofis yemeği', 'beyoğlu yakın catering'],
+      faqs: [
+        { q: 'Cihangir ve Gümüşsuyu’na yemek teslimatı ne kadar sürede ulaşır?', a: 'Mutfağımız Taksim Şehit Muhtar Mahallesi’nde yer aldığı için Cihangir, Gümüşsuyu, Fındıklı ve Kabataş hattı en hızlı teslimat çemberimizdedir; kesin teslimat aralığı yemek saatine göre teklifte teyit edilir.' },
+        { q: 'Cihangir’deki dar ve tek yönlü sokaklarda teslimat nasıl koordine edilir?', a: 'Apartman veya stüdyo kapısının önünde duraklama imkânı kısıtlıysa en yakın köşe veya cadde bağlantısını ve teslim alacak kişinin telefonunu siparişte belirtmek süreci hızlandırır.' },
+        { q: 'Kabataş ve Fındıklı ofisleri için aynı gün toplu yemek siparişi verilebilir mi?', a: 'Kişi sayısı, açık adres ve yemek saatini ilk WhatsApp mesajında paylaştığınızda mutfak ve teslimat uygunluğu aynı gün için hızlıca kontrol edilir.' },
+      ],
+    },
+  ),
+  post(
+    'levent-maslak-gayrettepe-ofis-yemegi',
+    'siparis',
+    'Levent, Maslak ve Gayrettepe ofisleri için catering planı',
+    'Levent, Maslak, Gayrettepe, Esentepe ve Mecidiyeköy plazalarındaki 10–50 kişilik ekipler için mal kabul, teslimat saati ve kurumsal ofis yemeği rehberi.',
+    'mutfak',
+    'Levent, Maslak, Gayrettepe, Esentepe ve Mecidiyeköy iş merkezlerindeki ekipler için catering planlarken Büyükdere Caddesi öğle trafiğini ve plaza güvenlik/mal kabul prosedürlerini önceden hesaba katmak şarttır. Beyoğlu mutfağından teslimat uygunluğu ve saat aralığı açık adresinize göre teklif aşamasında yazılı teyit edilir.',
+    {
+      title: 'Levent, Maslak ve Gayrettepe Ofis Yemeği',
+      publishedAt: '2026-11-30',
+      keywords: ['levent ofis yemeği', 'maslak catering', 'gayrettepe ofis yemeği', 'mecidiyeköy esentepe catering', 'plaza ofis yemeği istanbul'],
+      faqs: [
+        { q: 'Levent, Maslak veya Gayrettepe’ye teslimat uygunluğu nasıl değerlendirilir?', a: 'Kaşık Payı mutfağı Beyoğlu’ndadır; İstanbul’un diğer iş merkezleri için açık adres, kişi sayısı ve istenen yemek saatine göre teslimat uygunluğu, saat aralığı ve varsa teslimat bedeli teklifte netleştirilir.' },
+        { q: 'Plaza binalarında yemek teslimatı için hangi bilgiler önceden verilmelidir?', a: 'Kule/blok adı, mal kabul veya resepsiyon teslim kuralı, güvenlik kaydı gerekliliği ve teslimatı karşılayacak yetkilinin cep telefonu ilk mesajda paylaşılmalıdır.' },
+        { q: 'Büyükdere Caddesi trafiğinde öğle arasının aksamaması için ne yapılmalı?', a: '12.30 öğle arası için teslimat penceresini 11.55–12.15 bandında planlamak ve düzenli ofis yemeklerinde bir gün önceden kişi sayısını kesinleştirmek zaman kaybını önler.' },
       ],
     },
   ),

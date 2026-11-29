@@ -22,7 +22,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|llms\\.txt|sitemap\\.xml|feed\\.xml)",
+      "source": "/(robots\\.txt|llms\\.txt|llms-full\\.txt|sitemap\\.xml|feed\\.xml)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]

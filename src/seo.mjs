@@ -16,47 +16,55 @@ const image = (file, width, height, alt) => ({
   alt,
 });
 
+const siteUpdatedAt = '2026-11-30';
+
 const servicePages = {
   '/': {
     label: 'Ana sayfa',
-    title: 'Kaşık Payı Catering | İstanbul Ofis ve Davet Yemeği',
-    description: 'Kaşık Payı, Beyoğlu mutfağından Taksim ve İstanbul’a 3–50 kişilik sıcak ofis yemeği, toplantı ve davet menüleri hazırlar. Menüyü inceleyin, WhatsApp’tan teklif alın.',
+    title: 'İstanbul Ofis Yemeği ve Catering (3–50 Kişi) | Kaşık Payı',
+    description: 'Beyoğlu mutfağından Taksim ve İstanbul’a 3–50 kişilik sıcak ofis yemeği ve davet catering’i. 260–330 TL örnek menüler, faturalı servis. Teklif alın.',
     image: image('kasik-payi-hero.webp', 1100, 733, 'Kaşık Payı mutfağında sıcak yemek hazırlanıyor'),
+    updatedAt: siteUpdatedAt,
   },
   '/taksim-beyoglu-catering/': {
     label: 'Taksim ve Beyoğlu’nda catering',
-    title: 'Taksim ve Beyoğlu Catering Teslimatı | Kaşık Payı',
-    description: 'Taksim ve Beyoğlu’nda 3–50 kişilik catering. Ofis, toplantı ve davetler için menü seçeneklerini, teslimat planını ve teklif almak için gerekenleri inceleyin.',
+    title: 'Beyoğlu, Taksim ve Karaköy Catering Hizmeti | Kaşık Payı',
+    description: 'Beyoğlu mutfağından Taksim, Şişhane, Karaköy, Galata ve Cihangir’e 3–50 kişilik sıcak yemek teslimatı. 260–330 TL örnek menülerle aynı gün teklif alın.',
     image: image('kp-hikaye-sofra-1024.webp', 1024, 1024, 'Izgara tavuk, pilav, çorba ve mezelerden oluşan Kaşık Payı sofrası'),
     serviceType: 'Taksim ve Beyoğlu’nda catering ve toplu yemek teslimatı',
+    updatedAt: siteUpdatedAt,
   },
   '/ofis-yemegi/': {
     label: 'Ofis yemeği',
-    title: 'Taksim ve Beyoğlu’nda Günlük Ofis Yemeği | Kaşık Payı',
-    description: 'Taksim ve Beyoğlu’nda 3–50 kişilik sıcak ofis yemeği. Tek günlük veya düzenli öğle yemeği planlayın, örnek menüleri görün ve ekibiniz için teklif alın.',
+    title: 'İstanbul Ofis Yemeği: 3–50 Kişilik Sıcak Menü | Kaşık Payı',
+    description: 'Beyoğlu ve Taksim’den İstanbul ofislerine 3–50 kişilik sıcak öğle yemeği. Tek günlük deneme veya düzenli plan, 260–330 TL örnek menü ve aylık fatura.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı ofis menüsünden ızgara tavuk ve bulgur pilavı'),
     serviceType: 'Günlük ve düzenli ofis yemeği teslimatı',
+    updatedAt: siteUpdatedAt,
   },
   '/etkinlik-catering/': {
     label: 'Etkinlik catering’i',
-    title: 'Beyoğlu Toplantı ve Davet Catering’i | Kaşık Payı',
-    description: 'Taksim ve Beyoğlu’nda 3–50 kişilik toplantı, doğum günü ve özel davetler için catering. Menü, kişi sayısı ve teslimat planınız için WhatsApp’tan teklif alın.',
+    title: 'İstanbul Toplantı, Doğum Günü ve Davet Catering | Kaşık Payı',
+    description: 'Taksim, Beyoğlu ve İstanbul’da 3–50 kişilik toplantı, söz, nişan, doğum günü ve özel davet catering’i. Sıcak yemek ve ikram menüleri için teklif alın.',
     image: image('kp-rehber-davet.webp', 760, 760, 'Kaşık Payı etkinlik sofrasında ızgara tavuk, bulgur pilavı ve mezeler'),
     serviceType: 'Toplantı, doğum günü ve özel davet catering’i',
+    updatedAt: siteUpdatedAt,
   },
   [menuPath]: {
     label: 'Catering menüleri',
-    title: 'Catering Menüleri ve Örnek Kişi Başı Fiyatlar | Kaşık Payı',
-    description: 'Izgara tavuk, tavuk pirzola ve kıymalı barut tava içeren Kaşık Payı menülerini karşılaştırın. Beyoğlu ve Taksim için kişi sayınıza göre teklif alın.',
+    title: 'Catering Menü ve 2026 Fiyatları (260–330 TL) | Kaşık Payı',
+    description: 'Kişi başı 260–330 TL örnek catering menülerini karşılaştırın: mercimek çorbası, ızgara tavuk, tavuk pirzola ve kıymalı barut tava. 3–50 kişilik teklif.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Izgara tavuk ve bulgur pilavından oluşan Kaşık Payı menüsü'),
     type: 'menu',
+    updatedAt: siteUpdatedAt,
   },
   [aboutPath]: {
     label: 'Kaşık Payı hakkında',
-    title: 'Kaşık Payı Hakkında | Beyoğlu Mutfağı ve İletişim',
-    description: 'Kaşık Payı’nın Beyoğlu hazırlık mutfağını, 3–50 kişilik yemek hizmetini ve sipariş iletişim bilgilerini öğrenin.',
+    title: 'Kaşık Payı Hakkında | Beyoğlu Catering Mutfağı ve İletişim',
+    description: 'Kaşık Payı’nın Beyoğlu hazırlık mutfağı, 3–50 kişilik sıcak ofis ve davet yemeği yaklaşımı, faturalı hizmet ilkeleri ve WhatsApp iletişim bilgileri.',
     image: image('kp-hikaye-sofra-1024.webp', 1024, 1024, 'Izgara tavuk, pilav, çorba ve mezelerden oluşan Kaşık Payı sofrası'),
     type: 'about',
+    updatedAt: siteUpdatedAt,
   },
 };
 
@@ -82,7 +90,13 @@ const serviceAreas = [
   { '@type': 'Place', name: 'Karaköy', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
   { '@type': 'Place', name: 'Galata', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
   { '@type': 'Place', name: 'Cihangir', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
+  { '@type': 'Place', name: 'Gümüşsuyu', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
+  { '@type': 'Place', name: 'Kabataş', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
+  { '@type': 'Place', name: 'Talimhane', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
   { '@type': 'AdministrativeArea', name: 'Beyoğlu', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
+  { '@type': 'AdministrativeArea', name: 'Şişli', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
+  { '@type': 'Place', name: 'Nişantaşı', containedInPlace: { '@type': 'AdministrativeArea', name: 'Şişli' } },
+  { '@type': 'AdministrativeArea', name: 'Beşiktaş', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
   { '@type': 'City', name: 'İstanbul' },
 ];
 
@@ -100,8 +114,13 @@ export function structuredData(path, page, extra = {}) {
   const articleId = url + '#makale';
   const imageId = url + '#gorsel';
   const prices = menus.map(item => item.price);
-  const priceRange = `${Math.min(...prices)}–${Math.max(...prices)} TL`;
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+  const priceRange = `${minPrice}–${maxPrice} TL`;
   const faqs = extra.faqs?.length ? extra.faqs : page.faqs;
+  const topicObj = article ? blogTopics.find(topic => topic.id === page.topic) : null;
+  const modifiedDate = page.updatedAt ?? page.publishedAt ?? siteUpdatedAt;
+  const readMinutes = extra.wordCount ? Math.max(2, Math.round(extra.wordCount / 190)) : 0;
   const breadcrumbs = [
     { name: 'Ana sayfa', item: origin + '/' },
     ...(article ? [{ name: blogOverview.label, item: origin + blogPath }] : []),
@@ -116,6 +135,7 @@ export function structuredData(path, page, extra = {}) {
         '@id': businessId,
         name: brand,
         alternateName: 'Kaşıkpayı Catering',
+        slogan: 'Her gün taze, ev yemeği tadında ofis ve davet yemekleri',
         url: origin + '/',
         telephone: phone,
         logo: origin + '/media/kasik-payi-wordmark.webp',
@@ -123,17 +143,29 @@ export function structuredData(path, page, extra = {}) {
         description: 'Beyoğlu mutfağından İstanbul’a 3–50 kişilik ofis yemekleri, toplantı ve davet menüleri hazırlayan catering işletmesi.',
         servesCuisine: ['Türk mutfağı', 'Ev yemekleri'],
         priceRange,
+        currenciesAccepted: 'TRY',
         knowsAbout: [
           'Ofis yemeği',
           'Kurumsal catering',
+          'Butik catering',
+          'Toplu ev yemeği siparişi',
+          '4 çeşit tabldot yemek',
           'Toplantı catering',
           'Evde davet yemeği',
           'Beyoğlu catering',
           'Taksim toplu yemek',
           'Şişhane ofis yemeği',
+          '2026 yemek bedeli istisnası',
+          'Catering gıda güvenliği',
           'Türk mutfağı',
         ],
         hasMenu: origin + menuPath,
+        hasMap: 'https://www.google.com/maps/search/?api=1&query=41.036451,28.983029',
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 41.036451,
+          longitude: 28.983029,
+        },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Kaşık Payı yemek hizmetleri',
@@ -158,6 +190,18 @@ export function structuredData(path, page, extra = {}) {
           availableLanguage: 'tr',
           url: whatsapp,
         },
+        potentialAction: {
+          '@type': 'OrderAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: whatsapp,
+            actionPlatform: [
+              'https://schema.org/DesktopWebPlatform',
+              'https://schema.org/MobileWebPlatform',
+            ],
+          },
+          deliveryMethod: 'https://purl.org/goodrelations/v1#DeliveryModeOwnFleet',
+        },
         sameAs: [instagram],
       },
       {
@@ -165,6 +209,8 @@ export function structuredData(path, page, extra = {}) {
         '@id': websiteId,
         url: origin + '/',
         name: brand,
+        alternateName: 'Kaşıkpayı Catering',
+        description: servicePages['/'].description,
         publisher: { '@id': businessId },
         inLanguage: 'tr',
       },
@@ -174,6 +220,7 @@ export function structuredData(path, page, extra = {}) {
         url,
         name: page.title,
         description: page.description,
+        dateModified: modifiedDate,
         isPartOf: { '@id': websiteId },
         inLanguage: 'tr',
         primaryImageOfPage: {
@@ -184,6 +231,12 @@ export function structuredData(path, page, extra = {}) {
           height: page.image.height,
           caption: page.image.alt,
         },
+        ...((article || page.serviceType || menu || about) && {
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: article ? ['h1', '.kp-blog-heading p'] : ['h1', '.kp-service-hero p'],
+          },
+        }),
         mainEntity: { '@id': home || about ? businessId : article ? articleId : collection ? url + '#rehberler' : menu ? menuId : serviceId },
         ...(!home && { breadcrumb: { '@id': breadcrumbId } }),
       },
@@ -195,10 +248,20 @@ export function structuredData(path, page, extra = {}) {
           '@id': serviceUrl + '#hizmet',
           name: service.label,
           serviceType: service.serviceType,
+          category: 'Catering ve Toplu Yemek Hizmeti',
           description: service.description,
           url: serviceUrl,
           provider: { '@id': businessId },
           areaServed: serviceAreas,
+          offers: {
+            '@type': 'AggregateOffer',
+            lowPrice: minPrice,
+            highPrice: maxPrice,
+            offerCount: menus.length,
+            priceCurrency: 'TRY',
+            availability: 'https://schema.org/InStock',
+            url: origin + menuPath,
+          },
         };
       }),
       ...(article ? [{
@@ -206,7 +269,8 @@ export function structuredData(path, page, extra = {}) {
         '@id': articleId,
         url,
         headline: page.label,
-        articleSection: blogTopics.find(topic => topic.id === page.topic).title,
+        articleSection: topicObj.title,
+        about: { '@id': origin + topicObj.service + '#hizmet' },
         description: page.description,
         inLanguage: 'tr',
         isAccessibleForFree: true,
@@ -214,6 +278,7 @@ export function structuredData(path, page, extra = {}) {
         ...((page.updatedAt ?? page.publishedAt) && { dateModified: page.updatedAt ?? page.publishedAt }),
         ...(page.keywords?.length && { keywords: page.keywords.join(', ') }),
         ...(extra.wordCount && { wordCount: extra.wordCount }),
+        ...(readMinutes && { timeRequired: `PT${readMinutes}M` }),
         mainEntityOfPage: { '@id': webpageId },
         author: { '@type': 'Organization', '@id': businessId, name: brand, url: origin + aboutPath },
         publisher: { '@id': businessId },

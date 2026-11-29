@@ -19,6 +19,8 @@ test('built pages expose matching canonical URLs, titles and structured data in 
 
     assert.ok(!titles.has(page.title), path + ' has a unique title');
     assert.ok(!descriptions.has(page.description), path + ' has a unique description');
+    assert.ok(page.title.length <= 60, `${path} title too long (${page.title.length}): ${page.title}`);
+    assert.ok(page.description.length >= 120 && page.description.length <= 158, `${path} description out of range (${page.description.length}): ${page.description}`);
     titles.add(page.title);
     descriptions.add(page.description);
 
@@ -31,8 +33,9 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.ok(html.includes(`<link rel="alternate" hreflang="tr" href="${canonical}">`), path + ' exposes hreflang tr');
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${canonical}">`), path + ' exposes hreflang x-default');
     assert.ok(html.includes(`<link rel="alternate" type="application/rss+xml"`), path + ' links RSS feed');
+    assert.ok(html.includes(`<link rel="alternate" type="text/plain" title="Kaşık Payı LLM Özeti" href="${origin}/llms.txt">`), path + ' links llms.txt');
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], canonical);
-    assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+    assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/);
     assert.equal(html.match(/<h1(?=[\s>])/g)?.length, 1);
     assert.match(html, /href="tel:\+905355053500"/);
     assert.doesNotMatch(html, /<!-- (?:page-head|daily-menu|fragment:|blog-start|blog-end|service-guides|service-hero-image|menu-comparison|menu-example-total|menu-price-range)|deuxbakery\.framer\.website/);
@@ -42,12 +45,15 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.equal(byType.FoodEstablishment['@id'], origin + '/#isletme');
     assert.equal(byType.FoodEstablishment.address.postalCode, '34435');
     assert.ok(byType.FoodEstablishment.priceRange);
+    assert.ok(byType.FoodEstablishment.geo?.latitude && byType.FoodEstablishment.geo?.longitude);
+    assert.equal(byType.FoodEstablishment.potentialAction?.['@type'], 'OrderAction');
     const webpage = byType.WebPage ?? byType.CollectionPage ?? byType.AboutPage;
     assert.equal(webpage.url, canonical);
     assert.equal(webpage.description, page.description);
+    assert.ok(webpage.dateModified, path + ' exposes WebPage.dateModified');
     assert.ok(byType.FoodEstablishment.areaServed.some(area => area.name === 'Taksim'));
     assert.equal(webpage.primaryImageOfPage.contentUrl, page.image.url);
-    const [, srcset, sizes] = html.match(/rel="preload" as="image" imagesrcset="([^"]+)" imagesizes="([^"]+)"/);
+    const [, srcset, sizes] = html.match(/rel="preload" as="image" type="image\/webp" imagesrcset="([^"]+)" imagesizes="([^"]+)"/);
     const candidates = srcset.split(', ').map(candidate => candidate.split(' ')[0]);
     assert.equal(candidates.at(-1), new URL(page.image.url).pathname);
     const hero = [...html.matchAll(/<img\s[^>]*>/g)].map(([tag]) => tag)
@@ -64,6 +70,8 @@ test('built pages expose matching canonical URLs, titles and structured data in 
       const service = schema['@graph'].find(entity => entity['@id'] === itemOffered['@id']);
       assert.equal(service?.['@type'], 'Service');
       assert.equal(service.provider['@id'], byType.FoodEstablishment['@id']);
+      assert.equal(service.offers?.['@type'], 'AggregateOffer');
+      assert.equal(service.offers?.priceCurrency, 'TRY');
       assert.ok(html.includes(`href="${new URL(service.url).pathname}"`));
     }
     await access(new URL(new URL(page.image.url).pathname.slice(1), build));
@@ -75,11 +83,13 @@ test('built pages expose matching canonical URLs, titles and structured data in 
       assert.ok(byType.FAQPage?.mainEntity.length >= 5, 'home page exposes FAQPage schema');
       assert.match(html, /href="\/#menu-olustur"/);
       assert.match(html, /id="menu-olustur"/);
+      assert.doesNotMatch(html, / alt (?:class|style)=/);
       assert.doesNotMatch(html, /href="https:\/\/kasikpayi\.com\/#menu-olustur"/);
       assert.doesNotMatch(html, /SHOP NOW|Get this template|FREQUENTLY ASKED QUESTIONS/);
     } else if (path === aboutPath) {
       assert.equal(webpage.mainEntity['@id'], byType.FoodEstablishment['@id']);
       assert.equal(byType.BreadcrumbList.itemListElement.at(-1).item, canonical);
+      assert.ok(byType.FAQPage?.mainEntity.length >= 3, '/hakkimizda/ exposes FAQPage schema');
       assert.match(html, /Hazırlık mutfağımız Şehit Muhtar Mahallesi/);
     } else if (page.serviceType) {
       const service = schema['@graph'].find(entity => entity['@id'] === webpage.mainEntity['@id']);
@@ -150,25 +160,31 @@ test('canonical pages and in-page sections resolve from internal HTML links', as
   }
 });
 
-test('sitemap lists all canonical pages, robots allows AI search bots, llms.txt and RSS feed stay in sync', async () => {
+test('sitemap lists all canonical pages, robots allows AI search bots, llms.txt, llms-full.txt and RSS feed stay in sync', async () => {
   assert.equal(origin, 'https://www.kasikpayi.com');
-  const [sitemap, robots, llms, feed] = await Promise.all([
+  const [sitemap, robots, llms, llmsFull, feed] = await Promise.all([
     read('sitemap.xml'),
     read('robots.txt'),
     read('llms.txt'),
+    read('llms-full.txt'),
     read('feed.xml'),
   ]);
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, d]) => d);
   assert.deepEqual(urls, Object.keys(pages).map(path => origin + path));
-  for (const bot of ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'Google-Extended']) {
+  assert.equal(lastmods.length, urls.length, 'every sitemap URL exposes lastmod');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User', 'Meta-ExternalAgent']) {
     assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`));
   }
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   assert.ok(llms.includes('# Kaşık Payı'));
-  assert.ok(llms.includes('Şehit Muhtar Mah. Zambak Sk. No: 8, Beyoğlu / İstanbul'));
+  assert.ok(llms.includes(`${origin}/llms-full.txt`));
+  assert.ok(llms.includes('Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul'));
+  assert.ok(llmsFull.includes('Tam Bilgi Tabanı'));
   assert.match(feed, /<rss version="2\.0"/);
   for (const post of blogPosts) {
     assert.ok(llms.includes(origin + post.path), 'llms.txt lists ' + post.path);
+    assert.ok(llmsFull.includes(origin + post.path), 'llms-full.txt lists ' + post.path);
     assert.ok(feed.includes(`<link>${origin + post.path}</link>`), 'feed.xml lists ' + post.path);
   }
 });

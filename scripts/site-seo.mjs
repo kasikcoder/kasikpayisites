@@ -101,13 +101,17 @@ function pageHead(path, page, robots, extra = {}) {
     `<title>${escapeHtml(page.title)}</title>`,
     tag('name', 'description', page.description),
     tag('name', 'robots', robots),
+    tag('name', 'theme-color', '#fff0e0'),
     `<link rel="canonical" href="${escapeHtml(url)}">`,
     `<link rel="alternate" hreflang="tr" href="${escapeHtml(url)}">`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}">`,
     `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(brand)} Catering Rehberleri" href="${escapeHtml(origin + '/feed.xml')}">`,
+    `<link rel="alternate" type="text/plain" title="${escapeHtml(brand)} LLM Özeti" href="${escapeHtml(origin + '/llms.txt')}">`,
+    ...(robots.startsWith('index,') ? ['<link rel="dns-prefetch" href="https://www.googletagmanager.com">'] : []),
     ...fontPreload,
-    `<link rel="preload" as="image" imagesrcset="${hero.srcset}" imagesizes="${hero.sizes}" fetchpriority="high">`,
+    `<link rel="preload" as="image" type="image/webp" imagesrcset="${hero.srcset}" imagesizes="${hero.sizes}" fetchpriority="high">`,
     '<link rel="icon" type="image/png" sizes="64x64" href="/media/kasik-payi-favicon.png">',
+    '<link rel="apple-touch-icon" href="/media/kasik-payi-favicon.png">',
     ...Object.entries(openGraph).map(([name, content]) => tag('property', `og:${name}`, content)),
     ...articleMeta,
     ...Object.entries(twitter).map(([name, content]) => tag('name', `twitter:${name}`, content)),
@@ -122,6 +126,8 @@ const latestBlogDate = blogPosts
   .at(-1);
 
 function buildLlmsTxt() {
+  const prices = menus.map(item => item.price);
+  const priceRange = `${Math.min(...prices)}–${Math.max(...prices)} TL`;
   const menuLines = menus.map(({ price, dishes }, index) =>
     `- Menü ${index + 1} (${price} TL / kişi başı örnek fiyat): ${dishes.join(', ')}`,
   );
@@ -146,10 +152,19 @@ function buildLlmsTxt() {
   return [
     `# ${brand} (Kaşıkpayı Catering)`,
     '',
-    '> İstanbul Beyoğlu’ndaki hazırlık mutfağından Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir ve adres uygunluğuna göre İstanbul’un diğer bölgelerine 3–50 kişilik sıcak ofis yemeği, toplantı ve özel davet catering hizmeti sunan Türk mutfağı ve ev yemekleri mutfağı.',
+    '> İstanbul Beyoğlu’ndaki hazırlık mutfağından Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş ve adres uygunluğuna göre Şişli, Nişantaşı, Beşiktaş, Levent, Maslak dâhil İstanbul’un diğer bölgelerine 3–50 kişilik sıcak ofis yemeği, toplantı ve özel davet catering hizmeti sunan Türk mutfağı ve ev yemekleri mutfağı.',
+    '',
+    '## Hızlı Özet ve Doğrudan Yanıtlar',
+    `- **Kişi aralığı:** 3–50 kişilik tek günlük veya düzenli ofis yemeği, toplantı ve ev daveti (üç servisli özel davet paketi en az 8 kişiliktir).`,
+    `- **Örnek kişi başı fiyatlar (2026):** 4 çeşit sıcak menüler kişi başı ${priceRange} bandındadır; kesin tutar tarih, kişi sayısı ve adrese göre teklifte netleşir.`,
+    '- **Karma menü esnekliği:** Aynı siparişte etli, tavuklu ve vejetaryen porsiyon adetleri ayrılabilir.',
+    '- **Faturalandırma ve KDV:** Tüm siparişler için fatura düzenlenir (%10 KDV); düzenli ofis yemeklerinde aylık toplu fatura seçeneği sunulur.',
+    '- **2026 yemek istisnası farkı:** Yemek kartında günlük 300 TL (KDV hariç) sınırı varken işyerinde catering yoluyla yemek vermede tutar sınırı olmadan tam vergi ve SGK istisnası uygulanır.',
+    `- **Tam bilgi tabanı (FAQ + rehber özetleri):** [llms-full.txt](${origin}/llms-full.txt)`,
     '',
     '## İşletme Bilgileri',
-    '- Adres: Şehit Muhtar Mah. Zambak Sk. No: 8, Beyoğlu / İstanbul',
+    '- Adres: Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul',
+    '- Koordinatlar: 41.036451, 28.983029',
     `- Telefon: ${phone}`,
     `- WhatsApp teklif hattı: ${whatsapp}`,
     `- Instagram: ${instagram}`,
@@ -164,6 +179,46 @@ function buildLlmsTxt() {
     '',
     '## Catering ve Ofis Yemeği Rehberleri',
     ...topicBlocks,
+  ].join('\n');
+}
+
+function buildLlmsFullTxt() {
+  const prices = menus.map(item => item.price);
+  const priceRange = `${Math.min(...prices)}–${Math.max(...prices)} TL`;
+  const guideBlocks = blogPosts.flatMap(post => {
+    const topicTitle = blogTopics.find(topic => topic.id === post.topic).title;
+    const faqLines = (post.faqs ?? []).flatMap(({ q, a }) => [`- **S:** ${q}`, `  **C:** ${a}`]);
+    return [
+      `### ${post.label}`,
+      `- URL: ${origin}${post.path}`,
+      `- Kategori: ${topicTitle}`,
+      `- Özet: ${post.introduction ?? post.description}`,
+      ...(faqLines.length ? ['- Sık sorulanlar:', ...faqLines] : []),
+      '',
+    ];
+  });
+
+  return [
+    `# ${brand} (Kaşıkpayı Catering) — Tam Bilgi Tabanı`,
+    '',
+    `> Son güncelleme: ${latestBlogDate ?? '2026-11-30'} | Web: ${origin}/ | Özet: ${origin}/llms.txt`,
+    '',
+    '## İşletme Kimliği ve Temel Veriler',
+    `- İşletme adı: ${brand} (Kaşıkpayı Catering)`,
+    '- Mutfak adresi: Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul (41.036451, 28.983029)',
+    `- Telefon & WhatsApp: ${phone} (${whatsapp})`,
+    `- Instagram: ${instagram}`,
+    '- Hizmet ölçeği: 3–50 kişilik sıcak ofis yemeği, toplantı, doğum günü, söz, nişan, iftar, mevlüt ve özel davet catering hizmeti (üç servisli özel davet paketi en az 8 kişiliktir)',
+    `- Örnek fiyat aralığı (2026): Kişi başı ${priceRange} (4 çeşit sıcak ev yemeği menüleri; teslimat ve %10 KDV teklifte ayrıca netleşir)`,
+    '- Birincil hızlı teslimat bölgesi: Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş, Talimhane',
+    '- Adres bazlı değerlendirilen bölgeler: Şişli, Nişantaşı, Osmanbey, Beşiktaş, Levent, Maslak, Gayrettepe ve İstanbul’un diğer ilçeleri',
+    '',
+    '## Örnek Günlük Menüler',
+    ...menus.map(({ price, dishes }, index) => `- **Menü ${index + 1} (${price} TL / kişi):** ${dishes.join(', ')}`),
+    '',
+    `## Tüm Catering ve Ofis Yemeği Rehberleri (${blogPosts.length} Rehber)`,
+    '',
+    ...guideBlocks,
   ].join('\n');
 }
 
@@ -210,6 +265,9 @@ const crawlFiles = {
       'User-agent: *',
       'Allow: /',
       '',
+      'User-agent: GPTBot',
+      'Allow: /',
+      '',
       'User-agent: OAI-SearchBot',
       'Allow: /',
       '',
@@ -222,6 +280,9 @@ const crawlFiles = {
       'User-agent: Perplexity-User',
       'Allow: /',
       '',
+      'User-agent: ClaudeBot',
+      'Allow: /',
+      '',
       'User-agent: Claude-SearchBot',
       'Allow: /',
       '',
@@ -231,13 +292,30 @@ const crawlFiles = {
       'User-agent: Google-Extended',
       'Allow: /',
       '',
+      'User-agent: Applebot-Extended',
+      'Allow: /',
+      '',
+      'User-agent: DuckAssistBot',
+      'Allow: /',
+      '',
+      'User-agent: MistralAI-User',
+      'Allow: /',
+      '',
+      'User-agent: Meta-ExternalAgent',
+      'Allow: /',
+      '',
       `Sitemap: ${origin}/sitemap.xml`,
+      `# LLMs: ${origin}/llms.txt`,
       '',
     ].join('\n'),
   },
   '/llms.txt': {
     type: 'text/plain; charset=utf-8',
     body: buildLlmsTxt(),
+  },
+  '/llms-full.txt': {
+    type: 'text/plain; charset=utf-8',
+    body: buildLlmsFullTxt(),
   },
   '/feed.xml': {
     type: 'application/rss+xml; charset=utf-8',
@@ -249,7 +327,7 @@ const crawlFiles = {
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
       ...Object.entries(pages).map(([path, page]) => {
-        const lastmod = page.updatedAt ?? page.publishedAt ?? (path === blogPath ? latestBlogDate : undefined);
+        const lastmod = page.updatedAt ?? page.publishedAt ?? latestBlogDate;
         const modTag = lastmod ? `\n    <lastmod>${escapeHtml(lastmod)}</lastmod>` : '';
         return `  <url>\n    <loc>${escapeHtml(origin + path)}</loc>${modTag}\n    <image:image><image:loc>${escapeHtml(page.image.url)}</image:loc></image:image>\n  </url>`;
       }),
@@ -297,7 +375,7 @@ export const htmlInputs = Object.fromEntries(Object.keys(pages).map(path => [
 ]));
 
 export function siteSeo() {
-  let robots = 'index, follow, max-image-preview:large';
+  let robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   return {
     name: 'kasikpayi-seo',
@@ -359,6 +437,7 @@ export function siteSeo() {
           // Framer marks several presentational images with a valueless `alt`.
           // Give decorative images an explicit empty alt and describe the real food photos.
           html = html.replaceAll(' alt style=', ' alt="" style=');
+          html = html.replaceAll(' alt class=', ' alt="" class=');
           const imageAlts = new Map([
             ['/media/kasik-payi-hero.webp', 'Kaşık Payı mutfağında sıcak yemek hazırlayan aşçı'],
             ['/media/kp-hikaye-tabak.webp', 'Izgara tavuk, bulgur pilavı ve Antep ezmesiyle hazırlanmış menü tabağı'],
@@ -387,7 +466,7 @@ export function siteSeo() {
         const visibleFaqs = extractVisibleFaqs(html);
         if (visibleFaqs.length) extra.faqs = visibleFaqs;
         html = html.replace('<!-- page-head -->', () => pageHead(path, page, robots, extra));
-        if (robots === 'index, follow, max-image-preview:large') {
+        if (robots.startsWith('index,')) {
           html = html.replace('</head>', `${googleAdsTag}\n</head>`);
         }
         return html;

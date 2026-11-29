@@ -9,12 +9,12 @@ const trDateFormat = new Intl.DateTimeFormat('tr-TR', {
 });
 
 const featuredSlugs = [
+  '/blog/tabldot-yemek-fiyatlari-2026/',
   '/blog/yemek-karti-mi-ofis-yemegi-mi/',
-  '/blog/catering-fiyatlari-teklif-karsilastirma/',
+  '/blog/toplu-ev-yemegi-siparisi-istanbul/',
+  '/blog/butik-catering-istanbul/',
   '/blog/sishane-karakoy-galata-ofis-yemegi-teslimati/',
-  '/blog/catering-gida-guvenligi-sicaklik-ve-hijyen-kontrolu/',
-  '/blog/kucuk-ofis-yemegi/',
-  '/blog/evde-nisan-soz-ve-aile-daveti-catering/',
+  '/blog/catering-fiyatlari-teklif-karsilastirma/',
 ];
 
 function formatTrDate(isoDate) {
@@ -189,8 +189,13 @@ export function blogMarkup(path, page, image, articleHtml, extras = {}) {
     ([, href]) => href,
   ));
   const editorial = blogPosts.filter(post => post.path !== path && editorialPaths.has(post.path));
-  const related = [...editorial, ...blogPosts.filter(post =>
-    post.topic === topic.id && post.path !== path && !editorialPaths.has(post.path),
+  const sameTopic = blogPosts.filter(post => post.topic === topic.id);
+  const currentIndex = sameTopic.findIndex(post => post.path === path);
+  const rotatedTopic = currentIndex >= 0
+    ? [...sameTopic.slice(currentIndex + 1), ...sameTopic.slice(0, currentIndex)]
+    : sameTopic;
+  const related = [...editorial, ...rotatedTopic.filter(post =>
+    post.path !== path && !editorialPaths.has(post.path),
   )].slice(0, 4);
   const quoteMessage = encodeURIComponent(
     `Merhaba Kaşık Payı, “${page.label}” rehberinizi okudum. Yemek teklifi almak istiyorum.\nTarih ve yemek saati: \nKişi sayısı: \nTeslimat adresi: `,
