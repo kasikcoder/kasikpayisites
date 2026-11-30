@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { blogPath, blogPosts, blogTopics } from '../src/blog.mjs';
-import { aboutPath, menuPath, origin, pages } from '../src/seo.mjs';
+import { aboutPath, calculatorPath, corporatePath, menuPath, origin, pages } from '../src/seo.mjs';
+import { indexNowKey } from '../scripts/site-seo.mjs';
 import { menus } from '../public/runtime/kasik-payi-menu.mjs';
 
 const build = new URL('../dist/client/', import.meta.url);
@@ -32,6 +33,7 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     );
     assert.ok(html.includes(`<link rel="alternate" hreflang="tr" href="${canonical}">`), path + ' exposes hreflang tr');
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${canonical}">`), path + ' exposes hreflang x-default');
+    assert.ok(html.includes('<link rel="manifest" href="/manifest.webmanifest">'), path + ' links web app manifest');
     assert.ok(html.includes(`<link rel="alternate" type="application/rss+xml"`), path + ' links RSS feed');
     assert.ok(html.includes(`<link rel="alternate" type="text/plain" title="Kaşık Payı LLM Özeti" href="${origin}/llms.txt">`), path + ' links llms.txt');
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], canonical);
@@ -47,6 +49,8 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.ok(byType.FoodEstablishment.priceRange);
     assert.ok(byType.FoodEstablishment.geo?.latitude && byType.FoodEstablishment.geo?.longitude);
     assert.equal(byType.FoodEstablishment.potentialAction?.['@type'], 'OrderAction');
+    assert.equal(byType.WebSite.potentialAction?.['@type'], 'SearchAction');
+    assert.equal(byType.WebSite.potentialAction?.target?.urlTemplate, `${origin}${blogPath}?q={search_term_string}`);
     const webpage = byType.WebPage ?? byType.CollectionPage ?? byType.AboutPage;
     assert.equal(webpage.url, canonical);
     assert.equal(webpage.description, page.description);
@@ -64,6 +68,7 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     const catalog = byType.FoodEstablishment.hasOfferCatalog.itemListElement;
     assert.deepEqual(catalog.map(offer => offer.itemOffered['@id']), [
       origin + '/ofis-yemegi/#hizmet',
+      origin + corporatePath + '#hizmet',
       origin + '/etkinlik-catering/#hizmet',
     ]);
     for (const { itemOffered } of catalog) {
@@ -91,6 +96,13 @@ test('built pages expose matching canonical URLs, titles and structured data in 
       assert.equal(byType.BreadcrumbList.itemListElement.at(-1).item, canonical);
       assert.ok(byType.FAQPage?.mainEntity.length >= 3, '/hakkimizda/ exposes FAQPage schema');
       assert.match(html, /Hazırlık mutfağımız Şehit Muhtar Mahallesi/);
+    } else if (path === calculatorPath) {
+      assert.equal(byType.WebApplication?.['@id'], origin + calculatorPath + '#hesaplayici');
+      assert.equal(webpage.mainEntity['@id'], byType.WebApplication['@id']);
+      assert.equal(byType.WebApplication.offers?.price, 0);
+      assert.ok(byType.FAQPage?.mainEntity.length >= 4, '/catering-fiyat-hesaplama/ exposes FAQPage schema');
+      assert.ok(html.includes('data-kp-calculator'), 'calculator renders interactive form');
+      assert.ok(html.includes('command="--copy"'), 'calculator exposes Invoker Command copy button');
     } else if (page.serviceType) {
       const service = schema['@graph'].find(entity => entity['@id'] === webpage.mainEntity['@id']);
       assert.equal(service?.['@type'], 'Service');
@@ -100,7 +112,12 @@ test('built pages expose matching canonical URLs, titles and structured data in 
       assert.ok(byType.FAQPage?.mainEntity.length >= 3, path + ' exposes FAQPage schema');
     }
 
-    for (const internalPath of [...servicePaths, blogPath, menuPath, aboutPath]) {
+    if (path !== '/' && path !== aboutPath) {
+      const activeHref = path.startsWith(blogPath) ? blogPath : path;
+      assert.ok(html.includes(`href="${activeHref}" aria-current="page"`), path + ' marks active nav item');
+    }
+
+    for (const internalPath of [...servicePaths, blogPath, menuPath, calculatorPath, aboutPath]) {
       assert.ok(html.includes(`href="${internalPath}"`), path + ' links to ' + internalPath);
     }
   }
@@ -160,28 +177,38 @@ test('canonical pages and in-page sections resolve from internal HTML links', as
   }
 });
 
-test('sitemap lists all canonical pages, robots allows AI search bots, llms.txt, llms-full.txt and RSS feed stay in sync', async () => {
+test('sitemap, robots, llms, RSS, manifest, IndexNow and branded 404 stay in sync', async () => {
   assert.equal(origin, 'https://www.kasikpayi.com');
-  const [sitemap, robots, llms, llmsFull, feed] = await Promise.all([
+  const [sitemap, robots, llms, llmsFull, feed, manifest, indexNow, notFound] = await Promise.all([
     read('sitemap.xml'),
     read('robots.txt'),
     read('llms.txt'),
     read('llms-full.txt'),
     read('feed.xml'),
+    read('manifest.webmanifest'),
+    read(`${indexNowKey}.txt`),
+    read('404.html'),
   ]);
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, d]) => d);
   assert.deepEqual(urls, Object.keys(pages).map(path => origin + path));
   assert.equal(lastmods.length, urls.length, 'every sitemap URL exposes lastmod');
+  assert.equal(urls.length, 64, 'sitemap lists all 64 canonical pages');
   for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User', 'Meta-ExternalAgent']) {
     assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`));
   }
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   assert.ok(llms.includes('# Kaşık Payı'));
+  assert.ok(llms.includes(`${origin}${calculatorPath}`));
+  assert.ok(llms.includes(`${origin}${corporatePath}`));
   assert.ok(llms.includes(`${origin}/llms-full.txt`));
   assert.ok(llms.includes('Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul'));
   assert.ok(llmsFull.includes('Tam Bilgi Tabanı'));
   assert.match(feed, /<rss version="2\.0"/);
+  assert.equal(JSON.parse(manifest).short_name, 'Kaşık Payı');
+  assert.equal(indexNow.trim(), indexNowKey);
+  assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
+  assert.ok(notFound.includes(`href="${calculatorPath}"`), '404 links to pricing calculator');
   for (const post of blogPosts) {
     assert.ok(llms.includes(origin + post.path), 'llms.txt lists ' + post.path);
     assert.ok(llmsFull.includes(origin + post.path), 'llms-full.txt lists ' + post.path);
@@ -210,9 +237,10 @@ test('static host permanently redirects HTML aliases to the corresponding sitema
   }
 });
 
-
 test('blog guides are linked from their service and hub and have crawlable article content', async () => {
   const hub = await read('blog/index.html');
+  assert.ok(hub.includes('<search>'), '/blog/ renders semantic search landmark');
+  assert.ok(hub.includes('data-kp-blog-search'), '/blog/ exposes live search & filter form');
   const list = JSON.parse(hub.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
     ['@graph'].find(entity => entity['@type'] === 'ItemList');
   const visiblePostUrls = Array.from(hub.matchAll(/<h3><a href="(\/blog\/[^"]+)"/g), ([, path]) => origin + path);
@@ -240,16 +268,21 @@ test('blog guides are linked from their service and hub and have crawlable artic
     assert.match(html, /<meta property="og:type" content="article">/);
     assert.match(html, /<meta property="article:section"/);
     assert.match(html, /<article class="kp-blog-article"[^>]*>[\s\S]*<h2\b[^>]*>[\s\S]*<\/article>/);
-    assert.doesNotMatch(html, /<script[^>]+src="(?!https:\/\/www\.googletagmanager\.com\/gtag\/js\?)/);
+    assert.doesNotMatch(html, /<script[^>]+src="\/runtime\//, post.path + ' never loads Framer runtime JS');
     assert.ok(article.wordCount > 100, post.path + ' exposes BlogPosting.wordCount');
     assert.ok(html.includes('<nav class="kp-toc"'), post.path + ' renders Table of Contents');
+    assert.ok(html.includes('class="kp-read-progress"'), post.path + ' renders CSS scroll progress bar');
+    assert.ok(html.includes('class="kp-share-bar"'), post.path + ' renders team share bar');
     if (html.includes('<table')) {
       assert.ok(html.includes('class="kp-table-wrap"'), post.path + ' wraps tables for responsive scrolling');
     }
+    if (html.includes('<blockquote')) {
+      assert.ok(html.includes('class="kp-quote-card"'), post.path + ' upgrades quote template into copyable card');
+    }
     assert.ok(hub.includes(`href="${post.path}"`));
     assert.ok(serviceHtml[post.topic].includes(`href="${post.path}"`));
-    const quoteLink = new URL(html.match(/href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/)[1]);
-    assert.ok(quoteLink.searchParams.get('text').includes(post.label));
+    const waLinks = [...html.matchAll(/href="(https:\/\/wa\.me\/\d+\?text=[^"]+)"/g)].map(([, u]) => new URL(u));
+    assert.ok(waLinks.some(u => u.searchParams.get('text')?.includes(post.label)), post.path + ' includes article title in WhatsApp CTA');
     if (post.introduction) assert.ok(html.includes(`<p>${post.introduction}</p>`));
     const expectedDate = post.updatedAt ?? post.publishedAt;
     if (expectedDate) {

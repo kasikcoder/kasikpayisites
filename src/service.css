@@ -103,6 +103,28 @@
 
 .kp-service-header nav a:hover { text-decoration: underline; }
 
+.kp-service-header nav a[aria-current="page"] {
+  color: #ffe480;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.kp-service-header nav .kp-nav-cta {
+  min-height: 40px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #ffe480;
+  color: #492d17;
+}
+
+.kp-service-header nav .kp-nav-cta:hover,
+.kp-service-header nav .kp-nav-cta[aria-current="page"] {
+  background: #fff0e0;
+  color: #1d573f;
+  text-decoration: underline;
+}
+
 .kp-breadcrumb ol {
   gap: 6px 10px;
   margin: 0;

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { aboutPath, brand, instagram, menuPath, origin, pages, phone, structuredData, whatsapp } from '../src/seo.mjs';
+import { aboutPath, brand, calculatorPath, corporatePath, instagram, menuPath, origin, pages, phone, structuredData, whatsapp } from '../src/seo.mjs';
 import { blogPath, blogPosts, blogTopics } from '../src/blog.mjs';
 import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs';
 import { menuMarkup, menus } from '../public/runtime/kasik-payi-menu.mjs';
 
 const googleAdsTagId = 'AW-18595176341';
+const indexNowKey = 'k4s1kp4y1c4t3r1ng2026b3y0glu34435';
 const googleAdsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${googleAdsTagId}"></script>
 <script>
@@ -44,7 +45,7 @@ function menuComparison() {
       <th scope="row">${label}</th>
       <td>${dishes.map(escapeHtml).join(', ')}</td>
       <td>${price} TL</td>
-      <td><a href="${whatsapp}?text=${message}" aria-label="${label} için WhatsApp’tan teklif al">Teklif al</a></td>
+      <td><a href="${whatsapp}?text=${message}" aria-label="${label} için WhatsApp’tan teklif al" data-kp-track="menu_quote_click">Teklif al</a></td>
     </tr>`;
   }).join('\n');
 }
@@ -105,6 +106,7 @@ function pageHead(path, page, robots, extra = {}) {
     `<link rel="canonical" href="${escapeHtml(url)}">`,
     `<link rel="alternate" hreflang="tr" href="${escapeHtml(url)}">`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtml(url)}">`,
+    `<link rel="manifest" href="/manifest.webmanifest">`,
     `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(brand)} Catering Rehberleri" href="${escapeHtml(origin + '/feed.xml')}">`,
     `<link rel="alternate" type="text/plain" title="${escapeHtml(brand)} LLM Özeti" href="${escapeHtml(origin + '/llms.txt')}">`,
     ...(robots.startsWith('index,') ? ['<link rel="dns-prefetch" href="https://www.googletagmanager.com">'] : []),
@@ -134,9 +136,11 @@ function buildLlmsTxt() {
   const serviceLinks = [
     ['/', pages['/'].title, pages['/'].description],
     ['/ofis-yemegi/', pages['/ofis-yemegi/'].title, pages['/ofis-yemegi/'].description],
+    [corporatePath, pages[corporatePath].title, pages[corporatePath].description],
     ['/etkinlik-catering/', pages['/etkinlik-catering/'].title, pages['/etkinlik-catering/'].description],
     ['/taksim-beyoglu-catering/', pages['/taksim-beyoglu-catering/'].title, pages['/taksim-beyoglu-catering/'].description],
     [menuPath, pages[menuPath].title, pages[menuPath].description],
+    [calculatorPath, pages[calculatorPath].title, pages[calculatorPath].description],
     [aboutPath, pages[aboutPath].title, pages[aboutPath].description],
     [blogPath, pages[blogPath].title, pages[blogPath].description],
   ].map(([path, title, description]) => `- [${title}](${origin}${path}): ${description}`);
@@ -152,11 +156,12 @@ function buildLlmsTxt() {
   return [
     `# ${brand} (Kaşıkpayı Catering)`,
     '',
-    '> İstanbul Beyoğlu’ndaki hazırlık mutfağından Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş ve adres uygunluğuna göre Şişli, Nişantaşı, Beşiktaş, Levent, Maslak dâhil İstanbul’un diğer bölgelerine 3–50 kişilik sıcak ofis yemeği, toplantı ve özel davet catering hizmeti sunan Türk mutfağı ve ev yemekleri mutfağı.',
+    '> İstanbul Beyoğlu’ndaki hazırlık mutfağından Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş ve adres uygunluğuna göre Şişli, Nişantaşı, Beşiktaş, Etiler, Levent, Maslak, Fatih ve Kadıköy dâhil İstanbul’un diğer bölgelerine 3–50 kişilik sıcak ofis yemeği, kurumsal catering, toplantı ve özel davet hizmeti sunan Türk mutfağı ve ev yemekleri mutfağı.',
     '',
     '## Hızlı Özet ve Doğrudan Yanıtlar',
-    `- **Kişi aralığı:** 3–50 kişilik tek günlük veya düzenli ofis yemeği, toplantı ve ev daveti (üç servisli özel davet paketi en az 8 kişiliktir).`,
+    `- **Kişi aralığı:** 3–50 kişilik tek günlük veya düzenli ofis yemeği, kurumsal catering, toplantı ve ev daveti (üç servisli özel davet paketi en az 8 kişiliktir).`,
     `- **Örnek kişi başı fiyatlar (2026):** 4 çeşit sıcak menüler kişi başı ${priceRange} bandındadır; kesin tutar tarih, kişi sayısı ve adrese göre teklifte netleşir.`,
+    `- **Canlı 2026 Fiyat Hesaplayıcı:** [Catering ve Ofis Yemeği Fiyat Hesaplama](${origin}${calculatorPath}) — kişi sayısı, iş günü, %10 KDV, 2026 yemek kartı (300 TL) farkı ve davet porsiyon hesabı.`,
     '- **Karma menü esnekliği:** Aynı siparişte etli, tavuklu ve vejetaryen porsiyon adetleri ayrılabilir.',
     '- **Faturalandırma ve KDV:** Tüm siparişler için fatura düzenlenir (%10 KDV); düzenli ofis yemeklerinde aylık toplu fatura seçeneği sunulur.',
     '- **2026 yemek istisnası farkı:** Yemek kartında günlük 300 TL (KDV hariç) sınırı varken işyerinde catering yoluyla yemek vermede tutar sınırı olmadan tam vergi ve SGK istisnası uygulanır.',
@@ -174,7 +179,7 @@ function buildLlmsTxt() {
     '## Örnek Günlük Menüler',
     ...menuLines,
     '',
-    '## Ana Sayfalar',
+    '## Ana Sayfalar ve Araçlar',
     ...serviceLinks,
     '',
     '## Catering ve Ofis Yemeği Rehberleri',
@@ -201,17 +206,17 @@ function buildLlmsFullTxt() {
   return [
     `# ${brand} (Kaşıkpayı Catering) — Tam Bilgi Tabanı`,
     '',
-    `> Son güncelleme: ${latestBlogDate ?? '2026-11-30'} | Web: ${origin}/ | Özet: ${origin}/llms.txt`,
+    `> Son güncelleme: ${latestBlogDate ?? '2026-11-30'} | Web: ${origin}/ | Hesaplayıcı: ${origin}${calculatorPath} | Özet: ${origin}/llms.txt`,
     '',
     '## İşletme Kimliği ve Temel Veriler',
     `- İşletme adı: ${brand} (Kaşıkpayı Catering)`,
     '- Mutfak adresi: Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul (41.036451, 28.983029)',
     `- Telefon & WhatsApp: ${phone} (${whatsapp})`,
     `- Instagram: ${instagram}`,
-    '- Hizmet ölçeği: 3–50 kişilik sıcak ofis yemeği, toplantı, doğum günü, söz, nişan, iftar, mevlüt ve özel davet catering hizmeti (üç servisli özel davet paketi en az 8 kişiliktir)',
+    '- Hizmet ölçeği: 3–50 kişilik sıcak ofis yemeği, kurumsal catering, taşıma yemek, toplantı, doğum günü, söz, nişan, kına, sünnet, iftar, mevlüt ve özel davet catering hizmeti (üç servisli özel davet paketi en az 8 kişiliktir)',
     `- Örnek fiyat aralığı (2026): Kişi başı ${priceRange} (4 çeşit sıcak ev yemeği menüleri; teslimat ve %10 KDV teklifte ayrıca netleşir)`,
     '- Birincil hızlı teslimat bölgesi: Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş, Talimhane',
-    '- Adres bazlı değerlendirilen bölgeler: Şişli, Nişantaşı, Osmanbey, Beşiktaş, Levent, Maslak, Gayrettepe ve İstanbul’un diğer ilçeleri',
+    '- Adres bazlı değerlendirilen bölgeler: Şişli, Nişantaşı, Osmanbey, Beşiktaş, Etiler, Bebek, Levent, Maslak, Gayrettepe, Fatih, Eminönü, Kadıköy ve İstanbul’un diğer ilçeleri',
     '',
     '## Örnek Günlük Menüler',
     ...menus.map(({ price, dishes }, index) => `- **Menü ${index + 1} (${price} TL / kişi):** ${dishes.join(', ')}`),
@@ -223,12 +228,12 @@ function buildLlmsFullTxt() {
 }
 
 function buildFeedXml() {
-  const lastBuild = new Date(`${latestBlogDate ?? '2026-11-28'}T09:00:00+03:00`).toUTCString();
+  const lastBuild = new Date(`${latestBlogDate ?? '2026-11-30'}T09:00:00+03:00`).toUTCString();
   const ordered = [...blogPosts].reverse();
   const items = ordered.map(post => {
     const link = origin + post.path;
     const topicTitle = blogTopics.find(topic => topic.id === post.topic).title;
-    const pubDate = new Date(`${post.publishedAt ?? post.updatedAt ?? '2026-11-28'}T09:00:00+03:00`).toUTCString();
+    const pubDate = new Date(`${post.publishedAt ?? post.updatedAt ?? '2026-11-30'}T09:00:00+03:00`).toUTCString();
     return [
       '    <item>',
       `      <title>${escapeHtml(post.label)}</title>`,
@@ -257,6 +262,20 @@ function buildFeedXml() {
     '',
   ].join('\n');
 }
+
+const manifestJson = JSON.stringify({
+  name: 'Kaşık Payı Catering',
+  short_name: 'Kaşık Payı',
+  lang: 'tr',
+  start_url: '/',
+  display: 'standalone',
+  background_color: '#fff0e0',
+  theme_color: '#1d573f',
+  description: pages['/'].description,
+  icons: [
+    { src: '/media/kasik-payi-favicon.png', sizes: '64x64', type: 'image/png' },
+  ],
+}, null, 2) + '\n';
 
 const crawlFiles = {
   '/robots.txt': {
@@ -321,6 +340,14 @@ const crawlFiles = {
     type: 'application/rss+xml; charset=utf-8',
     body: buildFeedXml(),
   },
+  '/manifest.webmanifest': {
+    type: 'application/manifest+json; charset=utf-8',
+    body: manifestJson,
+  },
+  [`/${indexNowKey}.txt`]: {
+    type: 'text/plain; charset=utf-8',
+    body: `${indexNowKey}\n`,
+  },
   '/sitemap.xml': {
     type: 'application/xml; charset=utf-8',
     body: [
@@ -336,6 +363,8 @@ const crawlFiles = {
     ].join('\n'),
   },
 };
+
+export { indexNowKey };
 
 // Cloudflare static assets can serve HTML before the Sites Worker is invoked.
 const permanentRedirects = [
@@ -369,10 +398,30 @@ const homeAssets = {
     }) + ';\n',
 };
 
-export const htmlInputs = Object.fromEntries(Object.keys(pages).map(path => [
-  path === '/' ? 'home' : path.slice(1, -1),
-  fileURLToPath(new URL(`..${path}index.html`, import.meta.url)),
-]));
+const notFoundInput = fileURLToPath(new URL('../404.html', import.meta.url));
+
+export const htmlInputs = {
+  ...Object.fromEntries(Object.keys(pages).map(path => [
+    path === '/' ? 'home' : path.slice(1, -1),
+    fileURLToPath(new URL(`..${path}index.html`, import.meta.url)),
+  ])),
+  '404': notFoundInput,
+};
+
+function injectFragments(html, path) {
+  for (const [name, file] of fragments) {
+    const marker = `<!-- fragment:${name} -->`;
+    if (!html.includes(marker)) continue;
+    let content = readFileSync(file, 'utf8').trim();
+    if (name === 'service-nav' && path) {
+      const activeHref = path.startsWith(blogPath) ? blogPath : path;
+      content = content.replace(`href="${activeHref}"`, `href="${activeHref}" aria-current="page"`);
+    }
+    const markup = path === '/' ? `<div class="kp-static-fragment">${content}</div>` : content;
+    html = html.replace(marker, () => markup);
+  }
+  return html;
+}
 
 export function siteSeo() {
   let robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -387,20 +436,31 @@ export function siteSeo() {
     transformIndexHtml: {
       order: 'pre',
       handler(html, { filename }) {
+        if (filename === notFoundInput) {
+          html = injectFragments(html, null);
+          html = html.replace('</head>', '<link rel="stylesheet" href="/src/mobile-whatsapp.css"></head>');
+          return html;
+        }
+
         const path = Object.keys(pages).find(path =>
           filename === htmlInputs[path === '/' ? 'home' : path.slice(1, -1)]);
         if (!path) return html;
 
+        const page = pages[path];
+        const mobileWaText = encodeURIComponent(
+          `Merhaba Kaşık Payı, “${page.label}” sayfasından yazıyorum. Yemek teklifi almak istiyorum.\nTarih ve yemek saati: \nKişi sayısı: \nTeslimat adresi: `,
+        );
+
         html = html.replace('</head>', '<link rel="stylesheet" href="/src/mobile-whatsapp.css"></head>');
         html = html.replace('</body>', () => `
-          <a class="kp-mobile-whatsapp" href="${whatsapp}" aria-label="WhatsApp’tan yaz">
+          <a class="kp-mobile-whatsapp" href="${whatsapp}?text=${mobileWaText}" aria-label="WhatsApp’tan teklif al" data-kp-track="whatsapp_quote_click">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
               <path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.13-1.35A10 10 0 1 0 12 2Zm0 18.25a8.23 8.23 0 0 1-4.2-1.15l-.31-.19-2.98.78.8-2.9-.21-.33a8.25 8.25 0 1 1 6.9 3.79Zm4.53-6.17c-.25-.13-1.49-.74-1.72-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.8.99-.15.17-.3.19-.55.06-.25-.13-1.07-.39-2.04-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.44.13-.15.17-.26.25-.43.09-.17.04-.32-.02-.44-.06-.13-.57-1.38-.78-1.88-.2-.5-.41-.43-.57-.44h-.48c-.17 0-.44.06-.68.32-.23.25-.89.87-.89 2.12s.91 2.46 1.04 2.63c.13.17 1.79 2.74 4.33 3.84.61.26 1.08.42 1.45.53.61.2 1.16.17 1.6.1.49-.07 1.5-.61 1.71-1.21.21-.59.21-1.1.15-1.21-.06-.1-.23-.17-.49-.29Z"/>
             </svg>
           </a>
+          <script type="module" src="/src/site-ux.mjs"></script>
         </body>`);
 
-        const page = pages[path];
         const hero = heroImage(path, page);
         const photo = `<img src="${hero.src}" srcset="${hero.srcset}" sizes="${hero.sizes}" width="${page.image.width}" height="${page.image.height}" alt="${escapeHtml(page.image.alt)}" fetchpriority="high">`;
         const extra = {};
@@ -419,7 +479,7 @@ export function siteSeo() {
           html = html.replace('<!-- blog-start -->', () => start);
           html = html.replace('<!-- blog-end -->', () => end);
         }
-        if (page.serviceType) {
+        if (page.serviceType && blogTopics.some(topic => topic.service === path)) {
           html = html.replace('<!-- service-guides -->', () => serviceGuides(path));
         }
         if (page.type === 'menu') {
@@ -456,13 +516,7 @@ export function siteSeo() {
             `sizes="${hero.sizes}" srcset="${hero.srcset}" src="${hero.src}" fetchpriority="high"`,
           );
         }
-        for (const [name, file] of fragments) {
-          const marker = `<!-- fragment:${name} -->`;
-          if (!html.includes(marker)) continue;
-          const content = readFileSync(file, 'utf8').trim();
-          const markup = path === '/' ? `<div class="kp-static-fragment">${content}</div>` : content;
-          html = html.replace(marker, () => markup);
-        }
+        html = injectFragments(html, path);
         const visibleFaqs = extractVisibleFaqs(html);
         if (visibleFaqs.length) extra.faqs = visibleFaqs;
         html = html.replace('<!-- page-head -->', () => pageHead(path, page, robots, extra));

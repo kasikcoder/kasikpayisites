@@ -8,6 +8,8 @@ export const phone = '+905355053500';
 export const whatsapp = 'https://wa.me/905355053500';
 export const menuPath = '/menu/';
 export const aboutPath = '/hakkimizda/';
+export const corporatePath = '/kurumsal-catering/';
+export const calculatorPath = '/catering-fiyat-hesaplama/';
 
 const image = (file, width, height, alt) => ({
   url: origin + '/media/' + file,
@@ -28,7 +30,7 @@ const servicePages = {
   },
   '/taksim-beyoglu-catering/': {
     label: 'Taksim ve Beyoğlu’nda catering',
-    title: 'Beyoğlu, Taksim ve Karaköy Catering Hizmeti | Kaşık Payı',
+    title: 'Beyoğlu, Taksim ve Karaköy Catering (260 TL+) | Kaşık Payı',
     description: 'Beyoğlu mutfağından Taksim, Şişhane, Karaköy, Galata ve Cihangir’e 3–50 kişilik sıcak yemek teslimatı. 260–330 TL örnek menülerle aynı gün teklif alın.',
     image: image('kp-hikaye-sofra-1024.webp', 1024, 1024, 'Izgara tavuk, pilav, çorba ve mezelerden oluşan Kaşık Payı sofrası'),
     serviceType: 'Taksim ve Beyoğlu’nda catering ve toplu yemek teslimatı',
@@ -40,6 +42,14 @@ const servicePages = {
     description: 'Beyoğlu ve Taksim’den İstanbul ofislerine 3–50 kişilik sıcak öğle yemeği. Tek günlük deneme veya düzenli plan, 260–330 TL örnek menü ve aylık fatura.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı ofis menüsünden ızgara tavuk ve bulgur pilavı'),
     serviceType: 'Günlük ve düzenli ofis yemeği teslimatı',
+    updatedAt: siteUpdatedAt,
+  },
+  [corporatePath]: {
+    label: 'Kurumsal catering',
+    title: 'İstanbul Kurumsal Catering (3–50 Kişi) | Kaşık Payı',
+    description: 'İstanbul’da 3–50 kişilik şirketler için kurumsal catering: 260–330 TL 4 kap sıcak menüler, 2026 tam vergi istisnası, deneme günü ve aylık fatura.',
+    image: image('kp-neden-mutfak-1024.webp', 1024, 1024, 'Kaşık Payı mutfağında kurumsal ofis yemeği ve ızgara tavuk hazırlanıyor'),
+    serviceType: 'Kurumsal catering ve şirket yemeği hizmeti',
     updatedAt: siteUpdatedAt,
   },
   '/etkinlik-catering/': {
@@ -56,6 +66,14 @@ const servicePages = {
     description: 'Kişi başı 260–330 TL örnek catering menülerini karşılaştırın: mercimek çorbası, ızgara tavuk, tavuk pirzola ve kıymalı barut tava. 3–50 kişilik teklif.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Izgara tavuk ve bulgur pilavından oluşan Kaşık Payı menüsü'),
     type: 'menu',
+    updatedAt: siteUpdatedAt,
+  },
+  [calculatorPath]: {
+    label: 'Catering fiyat hesaplama',
+    title: '2026 Catering ve Ofis Yemeği Fiyat Hesaplama | Kaşık Payı',
+    description: '3–50 kişilik ofis yemeği, tabldot ve davet bütçenizi 10 saniyede hesaplayın: 260–330 TL menüler, %10 KDV, 2026 yemek kartı (300 TL) farkı ve teklif.',
+    image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı 4 kap örnek ofis yemeği menüsü'),
+    type: 'tool',
     updatedAt: siteUpdatedAt,
   },
   [aboutPath]: {
@@ -83,7 +101,7 @@ export const pages = {
 
 const websiteId = origin + '/#website';
 const businessId = origin + '/#isletme';
-const commercialServices = ['/ofis-yemegi/', '/etkinlik-catering/'];
+const commercialServices = ['/ofis-yemegi/', corporatePath, '/etkinlik-catering/'];
 const serviceAreas = [
   { '@type': 'Place', name: 'Taksim', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
   { '@type': 'Place', name: 'Şişhane', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beyoğlu' } },
@@ -97,6 +115,11 @@ const serviceAreas = [
   { '@type': 'AdministrativeArea', name: 'Şişli', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
   { '@type': 'Place', name: 'Nişantaşı', containedInPlace: { '@type': 'AdministrativeArea', name: 'Şişli' } },
   { '@type': 'AdministrativeArea', name: 'Beşiktaş', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
+  { '@type': 'Place', name: 'Levent', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beşiktaş' } },
+  { '@type': 'Place', name: 'Etiler', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beşiktaş' } },
+  { '@type': 'Place', name: 'Maslak', containedInPlace: { '@type': 'AdministrativeArea', name: 'Sarıyer' } },
+  { '@type': 'AdministrativeArea', name: 'Fatih', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
+  { '@type': 'AdministrativeArea', name: 'Kadıköy', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
   { '@type': 'City', name: 'İstanbul' },
 ];
 
@@ -109,7 +132,9 @@ export function structuredData(path, page, extra = {}) {
   const collection = page.type === 'collection';
   const menu = page.type === 'menu';
   const about = page.type === 'about';
+  const tool = page.type === 'tool';
   const menuId = origin + menuPath + '#ornek-menuler';
+  const toolId = origin + calculatorPath + '#hesaplayici';
   const webpageId = url + '#webpage';
   const articleId = url + '#makale';
   const imageId = url + '#gorsel';
@@ -140,7 +165,7 @@ export function structuredData(path, page, extra = {}) {
         telephone: phone,
         logo: origin + '/media/kasik-payi-wordmark.webp',
         image: [pages['/'].image.url, origin + '/media/kp-hikaye-sofra.webp'],
-        description: 'Beyoğlu mutfağından İstanbul’a 3–50 kişilik ofis yemekleri, toplantı ve davet menüleri hazırlayan catering işletmesi.',
+        description: 'Beyoğlu mutfağından İstanbul’a 3–50 kişilik ofis yemekleri, kurumsal catering, toplantı ve davet menüleri hazırlayan catering işletmesi.',
         servesCuisine: ['Türk mutfağı', 'Ev yemekleri'],
         priceRange,
         currenciesAccepted: 'TRY',
@@ -148,6 +173,10 @@ export function structuredData(path, page, extra = {}) {
           'Ofis yemeği',
           'Kurumsal catering',
           'Butik catering',
+          'Taşıma yemek hizmeti',
+          'Personel yemeği',
+          'Kutu yemek (box menü)',
+          'Catering fiyat hesaplama',
           'Toplu ev yemeği siparişi',
           '4 çeşit tabldot yemek',
           'Toplantı catering',
@@ -213,6 +242,14 @@ export function structuredData(path, page, extra = {}) {
         description: servicePages['/'].description,
         publisher: { '@id': businessId },
         inLanguage: 'tr',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${origin}${blogPath}?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
       },
       {
         '@type': collection ? 'CollectionPage' : about ? 'AboutPage' : 'WebPage',
@@ -231,13 +268,25 @@ export function structuredData(path, page, extra = {}) {
           height: page.image.height,
           caption: page.image.alt,
         },
-        ...((article || page.serviceType || menu || about) && {
+        ...((article || page.serviceType || menu || about || tool) && {
           speakable: {
             '@type': 'SpeakableSpecification',
             cssSelector: article ? ['h1', '.kp-blog-heading p'] : ['h1', '.kp-service-hero p'],
           },
         }),
-        mainEntity: { '@id': home || about ? businessId : article ? articleId : collection ? url + '#rehberler' : menu ? menuId : serviceId },
+        mainEntity: {
+          '@id': home || about
+            ? businessId
+            : article
+              ? articleId
+              : collection
+                ? url + '#rehberler'
+                : menu
+                  ? menuId
+                  : tool
+                    ? toolId
+                    : serviceId,
+        },
         ...(!home && { breadcrumb: { '@id': breadcrumbId } }),
       },
       ...[...new Set([...commercialServices, ...(page.serviceType ? [path] : [])])].map(servicePath => {
@@ -264,6 +313,23 @@ export function structuredData(path, page, extra = {}) {
           },
         };
       }),
+      ...(tool ? [{
+        '@type': 'WebApplication',
+        '@id': toolId,
+        name: 'Kaşık Payı 2026 Catering ve Ofis Yemeği Fiyat Hesaplayıcı',
+        url,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        inLanguage: 'tr',
+        isAccessibleForFree: true,
+        description: page.description,
+        provider: { '@id': businessId },
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'TRY',
+        },
+      }] : []),
       ...(article ? [{
         '@type': 'BlogPosting',
         '@id': articleId,
