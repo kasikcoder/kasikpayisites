@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { blogPath, blogPosts, blogTopics } from '../src/blog.mjs';
+import { blogPath, blogPosts, blogTopics, latestBlogDate, recentBlogPosts } from '../src/blog.mjs';
 import { aboutPath, calculatorPath, corporatePath, menuPath, origin, pages } from '../src/seo.mjs';
 import { indexNowKey } from '../scripts/site-seo.mjs';
 import { menus } from '../public/runtime/kasik-payi-menu.mjs';
@@ -193,7 +193,7 @@ test('sitemap, robots, llms, RSS, manifest, IndexNow and branded 404 stay in syn
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, d]) => d);
   assert.deepEqual(urls, Object.keys(pages).map(path => origin + path));
   assert.equal(lastmods.length, urls.length, 'every sitemap URL exposes lastmod');
-  assert.equal(urls.length, 64, 'sitemap lists all 64 canonical pages');
+  assert.equal(lastmods[urls.indexOf(origin + blogPath)], latestBlogDate, 'hub lastmod follows its latest guide');
   for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User', 'Meta-ExternalAgent']) {
     assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`));
   }
@@ -209,10 +209,16 @@ test('sitemap, robots, llms, RSS, manifest, IndexNow and branded 404 stay in syn
   assert.equal(indexNow.trim(), indexNowKey);
   assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
   assert.ok(notFound.includes(`href="${calculatorPath}"`), '404 links to pricing calculator');
+  const feedItems = new Map([...feed.matchAll(/<item>.*?<link>([^<]+)<[/]link>(.*?)<[/]item>/gs)]
+    .map(([, url, markup]) => [url, markup]));
+  const feedDates = [...feed.matchAll(/<pubDate>([^<]+)<[/]pubDate>/g)].map(([, date]) => Date.parse(date));
+  assert.deepEqual(feedDates, [...feedDates].sort((a, b) => b - a), 'RSS items are ordered by publication date');
   for (const post of blogPosts) {
     assert.ok(llms.includes(origin + post.path), 'llms.txt lists ' + post.path);
     assert.ok(llmsFull.includes(origin + post.path), 'llms-full.txt lists ' + post.path);
-    assert.ok(feed.includes(`<link>${origin + post.path}</link>`), 'feed.xml lists ' + post.path);
+    const item = feedItems.get(origin + post.path);
+    assert.ok(item, 'feed.xml lists ' + post.path);
+    assert.equal(item.includes('<pubDate>'), Boolean(post.publishedAt), post.path + ' uses a known publication date');
   }
 });
 
@@ -245,6 +251,9 @@ test('blog guides are linked from their service and hub and have crawlable artic
     ['@graph'].find(entity => entity['@type'] === 'ItemList');
   const visiblePostUrls = Array.from(hub.matchAll(/<h3><a href="(\/blog\/[^"]+)"/g), ([, path]) => origin + path);
   assert.deepEqual(list.itemListElement.map(item => item.url), visiblePostUrls);
+  assert.deepEqual(visiblePostUrls, blogTopics.flatMap(topic =>
+    recentBlogPosts.filter(post => post.topic === topic.id).map(post => origin + post.path),
+  ));
 
   const serviceHtml = Object.fromEntries(await Promise.all(blogTopics.map(async topic => [
     topic.id, await read(topic.service.slice(1) + 'index.html'),
@@ -287,8 +296,12 @@ test('blog guides are linked from their service and hub and have crawlable artic
     const expectedDate = post.updatedAt ?? post.publishedAt;
     if (expectedDate) {
       assert.equal(article.dateModified, expectedDate);
-      if (post.publishedAt) assert.equal(article.datePublished, post.publishedAt);
-      assert.ok(html.includes(`<time datetime="${expectedDate}">`), post.path + ' shows matching visible date');
+      if (post.publishedAt) {
+        assert.equal(article.datePublished, post.publishedAt);
+        assert.ok(html.includes(`<time datetime="${post.publishedAt}">`), post.path + ' shows the publication date');
+      }
+      const updateLabel = post.updatedAt && post.updatedAt !== post.publishedAt ? 'Güncelleme: ' : '';
+      assert.ok(html.includes(`<time datetime="${expectedDate}">${updateLabel}`), post.path + ' shows the correct date label');
     }
     if (post.faqs?.length) {
       const faqSchema = graph.find(entity => entity['@type'] === 'FAQPage');

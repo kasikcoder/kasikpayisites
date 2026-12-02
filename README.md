@@ -1,6 +1,6 @@
 # Kaşık Payı
 
-Türkçe ana sayfa, dört catering hizmet sayfası, etkileşimli 2026 fiyat hesaplayıcısı, menü ve fiyat karşılaştırma sayfası, işletme tanıtımı ve 55 yazılı catering rehberi (64 canonical sayfa). Ana sayfa mevcut Framer animasyonlarını kullanır. Menü, teslimat, hizmet, iletişim içeriği, `/llms.txt`, `/llms-full.txt`, `/feed.xml` (RSS), `/manifest.webmanifest` ve yapılandırılmış veriler ilk HTML yanıtında ve statik derlemede bulunur.
+Türkçe ana sayfa, dört catering hizmet sayfası, etkileşimli 2026 fiyat hesaplayıcısı, menü ve fiyat karşılaştırma sayfası, işletme tanıtımı ve 60 yazılı catering rehberi (69 canonical sayfa). Ana sayfa mevcut Framer animasyonlarını kullanır. Menü, teslimat, hizmet, iletişim içeriği, `/llms.txt`, `/llms-full.txt`, `/feed.xml` (RSS), `/manifest.webmanifest` ve yapılandırılmış veriler ilk HTML yanıtında ve statik derlemede bulunur.
 
 ```sh
 npm install
@@ -25,7 +25,7 @@ Derleme çıktısı `dist/client` altında bulunur. Canonical adresler, sosyal p
 | `/etkinlik-catering/` | Beyoğlu toplantı catering, Taksim doğum günü, nişan ve özel davet yemeği |
 | `/menu/` | Catering menüleri, kişi başı örnek fiyatlar ve menüye özel teklif |
 | `/hakkimizda/` | Kaşık Payı’nın hazırlık mutfağı, iletişim bilgileri ve rehberlerin yayıncısı |
-| `/blog/` | Canlı arama ve konu filtreli 55 ofis, toplantı, davet ve teslimat rehberi |
+| `/blog/` | Canlı arama ve konu filtreli 60 ofis, toplantı, davet ve teslimat rehberi |
 
 ## Canlıya aktarma ve ölçüm
 

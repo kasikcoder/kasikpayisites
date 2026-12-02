@@ -14,13 +14,6 @@ const photos = {
   corba: { file: 'kp-rehber-corba.webp', width: 760, height: 760, alt: 'Kaşık Payı menüsünden bir kâse çorba' },
 };
 
-export const blogOverview = {
-  label: 'Catering rehberleri',
-  title: 'Ofis Yemeği ve Catering Rehberleri (2026)',
-  description: '55 uygulamalı catering rehberi: 2026 tabldot fiyatları, yemek kartı istisnası, taşıma yemek, %10 KDV, gıda güvenliği ve İstanbul teslimat planları.',
-  photo: photos.sofra,
-};
-
 const post = (slug, topic, label, description, photo, introduction, meta = {}) => ({
   path: blogPath + slug + '/',
   topic,
@@ -1088,4 +1081,104 @@ export const blogPosts = [
       ],
     },
   ),
+  post(
+    'ofis-yemegi-aylik-porsiyon-mutabakati',
+    'ofis',
+    'Ofis yemeği faturasında aylık porsiyon mutabakatı',
+    'Onaylanan sipariş, teslim alınan porsiyon ve faturadaki adet neden farklı olabilir? Aylık ofis yemeği için örnek mutabakat tablosu ve kontrol listesi.',
+    'menu',
+    'Aylık ofis yemeği mutabakatında ilk talebi, son onaylı adedi ve teslimatta kaydedilen adedi ayrı tutun. Ay sonunda fatura satırlarını teyitli gün kayıtlarıyla eşleştirin. Eksik veya fazla teslimatın tutara nasıl yansıyacağını yazılı sipariş koşulları üzerinden mutfakla netleştirin.',
+    {
+      title: 'Ofis Yemeği Aylık Porsiyon Mutabakatı',
+      publishedAt: '2026-12-02',
+      keywords: ['aylık ofis yemeği mutabakatı', 'porsiyon takibi', 'personel yemeği fatura kontrolü', 'teslim fişi'],
+      faqs: [
+        { q: 'Faturayı ilk bildirilen kişi sayısıyla mı karşılaştırmalıyım?', a: 'Gün bazında son onaylı sipariş ve teslim kaydını birlikte kullanın. İkisi farklıysa, düzeltmenin faturaya nasıl yansıyacağını yazılı olarak teyit edin.' },
+        { q: 'Etli ve vejetaryen menüler aynı tabloda izlenebilir mi?', a: 'Evet. Toplam porsiyonun yanında menü türüne göre adet, varsa farklı birim fiyat ve teslimat bedeli için ayrı alan açın.' },
+      ],
+    },
+  ),
+  post(
+    'paylasimli-ofiste-coworking-yemek-teslimati',
+    'siparis',
+    'Paylaşımlı ofise yemek teslimatı nasıl planlanır?',
+    'İstanbul’da coworking ve paylaşımlı ofise sıcak yemek siparişi için şirket etiketi, resepsiyon teslimi, ortak alan rezervasyonu ve paket sayım planı.',
+    'mutfak',
+    'Paylaşımlı ofiste sıcak yemek siparişine şirket adını ve paketi alacak kişinin telefonunu ekleyin. Resepsiyon, özel ofis ve ortak yemek alanı ayrı adres tarifleri gerektirebilir. İstanbul’daki coworking adresiniz için giriş kurallarını ve teslim saatini siparişten önce işletmeciyle ve mutfakla teyit edin.',
+    {
+      title: 'Paylaşımlı Ofise Yemek Teslimatı',
+      publishedAt: '2026-12-02',
+      keywords: ['coworking yemek teslimatı', 'paylaşımlı ofis catering', 'hazır ofise yemek siparişi', 'ortak ofis istanbul'],
+      faqs: [
+        { q: 'Coworking resepsiyonu yemeği teslim alabilir mi?', a: 'Mekânın politikasına bağlıdır. Resepsiyon yemek kabul etmiyorsa girişte bekleyecek şirket muhatabını ve buluşma noktasını siparişe ekleyin.' },
+        { q: 'Aynı paylaşımlı ofisteki iki şirket birlikte sipariş verebilir mi?', a: 'Her şirketin porsiyon ve menü dağılımını ayrı yazın. Paket gruplamasını, tek veya ayrı sipariş kaydı ve fatura ihtiyacını teklif sırasında netleştirin.' },
+      ],
+    },
+  ),
+  post(
+    'aksam-mesaisi-ofis-yemegi-siparisi',
+    'ofis',
+    'Akşam mesaisi için ofise sıcak yemek siparişi',
+    'İstanbul’da mesaiye kalan ekip için teslimata uygun saati, gün sonu bina girişini ve kesin porsiyon sayısını belirleyin. Örnek sipariş mesajını kullanın.',
+    'corba',
+    'Akşam mesaisi için yemek planlarken ekibin gerçekten kalacağı kişi sayısını, yemek molasını ve iş merkezi girişinin akşam kurallarını netleştirin. Kaşık Payı’na tarih, açık adres ve istenen saati göndererek Beyoğlu mutfağının o akşam için hazırlık ve teslimat uygunluğunu sorun.',
+    {
+      title: 'Akşam Mesaisi İçin Ofise Sıcak Yemek',
+      publishedAt: '2026-12-02',
+      keywords: ['akşam mesaisi yemek siparişi', 'ofise akşam yemeği', 'fazla mesai catering', 'ajans akşam yemeği'],
+      faqs: [
+        { q: 'Akşam mesaisi yemeği aynı gün sipariş edilebilir mi?', a: 'Mutfak kapasitesine, menüye, açık adrese ve istenen saate bağlıdır. Uygunluk teyit edilince teslimat aralığını ve toplam tutarı yazılı olarak alın.' },
+        { q: 'Gündüz ve akşam yemekleri aynı adrese iki seferde gelebilir mi?', a: 'Her sefer için ayrı porsiyon sayısını ve yemek saatini paylaşın. İki teslimatın uygunluğunu ve varsa ek bedeli teklif sırasında sorun.' },
+      ],
+    },
+  ),
+  post(
+    'taksim-talimhane-otel-toplantisi-catering',
+    'etkinlik',
+    'Taksim ve Talimhane’de otel toplantısı için catering',
+    'Taksim ve Talimhane’de otel toplantısına dışarıdan yemek getirmeden önce yazılı izin, servis girişi, salon teslimi ve öğle arası planını kontrol edin.',
+    'davet',
+    'Taksim veya Talimhane’deki bir otelde toplantıya dışarıdan yemek getirmek için önce etkinlik sorumlusundan yazılı izin alın. Salona teslim ve servis koşulları otelden otele değişir. İzin, giriş tarifi ve öğle arası saati netleşince Kaşık Payı’ndan açık adrese göre teklif isteyin.',
+    {
+      title: 'Taksim ve Talimhane Otel Toplantısı Catering',
+      publishedAt: '2026-12-02',
+      keywords: ['talimhane catering', 'taksim otel toplantısı yemeği', 'otele dışarıdan catering', 'toplantı salonu öğle yemeği'],
+      faqs: [
+        { q: 'Otel toplantısına paketli yemek getirmek için de izin gerekir mi?', a: 'Otelin etkinlik sözleşmesi ve salon kuralları belirleyicidir. Kişiye özel paket, ortak servis ve organizatörün girişte teslim alması için ayrı ayrı izin isteyin.' },
+        { q: 'Teslimat adresine otel adını yazmak yeterli mi?', a: 'Otel adıyla birlikte açık adresi, varsa servis girişi, salon adı, kat bilgisi ve o gün teslimatı karşılayacak kişinin telefonunu yazın.' },
+      ],
+    },
+  ),
+  post(
+    'ofis-yemegi-ambalaj-ve-servis-plani',
+    'ofis',
+    'Ofis yemeğinde ambalaj ve servis planı',
+    'Sıcak ofis yemeğinde kişilik paket ve ortak servis seçeneklerinin ambalaj, masa düzeni ve toplama işini 18 kişilik örnekle karşılaştırın.',
+    'sofra',
+    'Ofis yemeğinde ambalajı azaltmak için önce ekibin aynı anda yiyip yemediğine ve ortak servis alanına bakın. Birkaç farklı menü veya ayrı mola saati olan ekiplerde kişilik paketler dağıtımı kolaylaştırır. Ortak servis düşünen ekipler, ekipman ve teslim sonrası toplama koşullarını mutfakla önceden teyit edebilir.',
+    {
+      title: 'Ofis Yemeğinde Ambalaj ve Servis Planı',
+      publishedAt: '2026-12-02',
+      keywords: ['ofis yemeği ambalajı', 'ortak servis ekipmanı', 'catering ambalaj atığı', 'kişilik paket servis planı'],
+      faqs: [
+        { q: 'Kullanacağımız çatal, kaşık ve peçeteyi kendimiz sağlayabilir miyiz?', a: 'Ofiste bulunan malzemeleri ilk teklifte belirtin ve mutfaktan hangi servis kalemlerinin gönderileceğini yazılı olarak teyit edin.' },
+        { q: 'Ortak servis kabını teslimattan sonra kim alır?', a: 'Ortak kap kullanımı, geri alım saati ve varsa ekipman bedeli sipariş koşullarına bağlıdır. Teslim öncesi kimin sorumlu olduğunu belirleyin.' },
+      ],
+    },
+  ),
 ];
+
+export const recentBlogPosts = [...blogPosts].reverse().sort((a, b) =>
+  (b.updatedAt ?? b.publishedAt ?? '').localeCompare(a.updatedAt ?? a.publishedAt ?? ''),
+);
+
+const newestPost = recentBlogPosts[0];
+export const latestBlogDate = newestPost?.updatedAt ?? newestPost?.publishedAt;
+
+export const blogOverview = {
+  label: 'Catering rehberleri',
+  title: 'İstanbul Ofis Yemeği ve Catering Rehberleri',
+  description: `${blogPosts.length} uygulamalı rehberle İstanbul’da sıcak ofis yemeği, toplantı ve ev daveti planlayın. Örnek siparişler, menü karşılaştırmaları ve teslimat ipuçları.`,
+  photo: photos.sofra,
+  updatedAt: latestBlogDate,
+};

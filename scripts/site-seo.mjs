@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { aboutPath, brand, calculatorPath, corporatePath, instagram, menuPath, origin, pages, phone, structuredData, whatsapp } from '../src/seo.mjs';
-import { blogPath, blogPosts, blogTopics } from '../src/blog.mjs';
+import { blogPath, blogPosts, blogTopics, latestBlogDate, recentBlogPosts } from '../src/blog.mjs';
 import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs';
 import { menuMarkup, menus } from '../public/runtime/kasik-payi-menu.mjs';
 
@@ -81,8 +81,8 @@ function pageHead(path, page, robots, extra = {}) {
     ? [
       tag('property', 'article:section', blogTopics.find(topic => topic.id === page.topic).title),
       tag('property', 'article:author', origin + aboutPath),
-      ...(page.publishedAt ? [tag('property', 'article:published_time', `${page.publishedAt}T09:00:00+03:00`)] : []),
-      ...((page.updatedAt ?? page.publishedAt) ? [tag('property', 'article:modified_time', `${page.updatedAt ?? page.publishedAt}T09:00:00+03:00`)] : []),
+      ...(page.publishedAt ? [tag('property', 'article:published_time', page.publishedAt)] : []),
+      ...((page.updatedAt ?? page.publishedAt) ? [tag('property', 'article:modified_time', page.updatedAt ?? page.publishedAt)] : []),
     ]
     : [];
   const twitter = {
@@ -120,12 +120,6 @@ function pageHead(path, page, robots, extra = {}) {
     `<script type="application/ld+json">${json}</script>`,
   ].join('\n    ');
 }
-
-const latestBlogDate = blogPosts
-  .map(post => post.updatedAt ?? post.publishedAt)
-  .filter(Boolean)
-  .sort()
-  .at(-1);
 
 function buildLlmsTxt() {
   const prices = menus.map(item => item.price);
@@ -228,19 +222,20 @@ function buildLlmsFullTxt() {
 }
 
 function buildFeedXml() {
-  const lastBuild = new Date(`${latestBlogDate ?? '2026-11-30'}T09:00:00+03:00`).toUTCString();
-  const ordered = [...blogPosts].reverse();
+  const rssDate = date => new Date(`${date}T00:00:00+03:00`).toUTCString();
+  const ordered = [...recentBlogPosts].sort((a, b) =>
+    (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''),
+  );
   const items = ordered.map(post => {
     const link = origin + post.path;
     const topicTitle = blogTopics.find(topic => topic.id === post.topic).title;
-    const pubDate = new Date(`${post.publishedAt ?? post.updatedAt ?? '2026-11-30'}T09:00:00+03:00`).toUTCString();
     return [
       '    <item>',
       `      <title>${escapeHtml(post.label)}</title>`,
       `      <link>${escapeHtml(link)}</link>`,
       `      <guid isPermaLink="true">${escapeHtml(link)}</guid>`,
       `      <category>${escapeHtml(topicTitle)}</category>`,
-      `      <pubDate>${pubDate}</pubDate>`,
+      ...(post.publishedAt ? [`      <pubDate>${rssDate(post.publishedAt)}</pubDate>`] : []),
       `      <description>${escapeHtml(post.introduction ?? post.description)}</description>`,
       '    </item>',
     ].join('\n');
@@ -255,7 +250,7 @@ function buildFeedXml() {
     `    <atom:link href="${escapeHtml(origin + '/feed.xml')}" rel="self" type="application/rss+xml"/>`,
     `    <description>${escapeHtml(pages[blogPath].description)}</description>`,
     '    <language>tr</language>',
-    `    <lastBuildDate>${lastBuild}</lastBuildDate>`,
+    ...(latestBlogDate ? [`    <lastBuildDate>${rssDate(latestBlogDate)}</lastBuildDate>`] : []),
     ...items,
     '  </channel>',
     '</rss>',
@@ -354,7 +349,7 @@ const crawlFiles = {
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
       ...Object.entries(pages).map(([path, page]) => {
-        const lastmod = page.updatedAt ?? page.publishedAt ?? latestBlogDate;
+        const lastmod = page.updatedAt ?? page.publishedAt;
         const modTag = lastmod ? `\n    <lastmod>${escapeHtml(lastmod)}</lastmod>` : '';
         return `  <url>\n    <loc>${escapeHtml(origin + path)}</loc>${modTag}\n    <image:image><image:loc>${escapeHtml(page.image.url)}</image:loc></image:image>\n  </url>`;
       }),

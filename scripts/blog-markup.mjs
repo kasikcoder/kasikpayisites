@@ -1,4 +1,4 @@
-import { blogPath, blogPosts, blogTopics } from '../src/blog.mjs';
+import { blogPath, blogPosts, blogTopics, recentBlogPosts } from '../src/blog.mjs';
 import { aboutPath, brand, calculatorPath, corporatePath, menuPath, origin, pages, whatsapp } from '../src/seo.mjs';
 
 const trDateFormat = new Intl.DateTimeFormat('tr-TR', {
@@ -119,8 +119,8 @@ export function enhanceArticleBody(html, faqs) {
     const insertAt = sectionCloseMatches[1].index + '</section>'.length;
     const midCta = `
 <aside class="kp-mid-cta" aria-label="Hızlı fiyat hesaplama">
-  <strong>Ekibiniz için 2026 bütçesini 10 saniyede hesaplayın</strong>
-  <p>3–50 kişilik 4 kap sıcak menüler kişi başı 260–330 TL. Kişi sayınıza göre %10 KDV tutarını, 2026 yemek kartı (300 TL) farkını ve davet porsiyon adedini anında görün.</p>
+  <strong>Ekip yemeği bütçenizi hesaplayın</strong>
+  <p>Kişi sayısı, yemek günü ve örnek menü fiyatıyla toplamı hesaplayın.</p>
   <div class="kp-mid-cta-actions">
     <a class="kp-guide-button" href="${calculatorPath}">Fiyat hesapla <span aria-hidden="true">→</span></a>
     <a href="${menuPath}">4 örnek menüyü karşılaştır</a>
@@ -142,7 +142,7 @@ export function enhanceArticleBody(html, faqs) {
     : '';
 
   const textForCount = [
-    transformed.replace(/<[^>]+>/g, ' '),
+    html.replace(/<[^>]+>/g, ' '),
     ...(faqs ?? []).flatMap(({ q, a }) => [q, a]),
   ].join(' ');
   const wordCount = textForCount.trim().split(/\s+/).filter(Boolean).length;
@@ -178,7 +178,7 @@ function guideLinks(posts) {
 
 export function serviceGuides(path) {
   const topic = blogTopics.find(topic => topic.service === path);
-  const posts = blogPosts.filter(post => post.topic === topic.id);
+  const posts = recentBlogPosts.filter(post => post.topic === topic.id);
   return `<section aria-labelledby="rehber-baslik">
     <h2 id="rehber-baslik">Planlama rehberleri</h2>
     ${guideLinks(posts)}
@@ -227,7 +227,7 @@ export function blogMarkup(path, page, image, articleHtml, extras = {}) {
       .map(slug => blogPosts.find(post => post.path === slug))
       .filter(Boolean);
     const featured = `<section class="kp-blog-featured" aria-labelledby="one-cikan-baslik">
-      <h2 id="one-cikan-baslik">En çok aranan rehberler ve araçlar</h2>
+      <h2 id="one-cikan-baslik">Öne çıkan rehberler ve araçlar</h2>
       <ul>
         <li><a href="${calculatorPath}"><strong>2026 catering fiyat ve yemek kartı hesaplayıcı</strong><span>3–50 kişilik ofis yemeği, %10 KDV, 300 TL yemek kartı karşılaştırması ve davet porsiyonunu anında hesaplayın.</span></a></li>
         ${featuredPosts.map(post => `<li>
@@ -239,7 +239,7 @@ export function blogMarkup(path, page, image, articleHtml, extras = {}) {
       <header><h2 id="${topic.id}-baslik">${topic.title}</h2>
       <a href="${topic.service}">${pages[topic.service].label} <span aria-hidden="true">→</span></a></header>
       <ul>
-        ${blogPosts.filter(post => post.topic === topic.id).map(post => `<li data-keywords="${escapeHtml((post.keywords ?? []).join(' '))}">
+        ${recentBlogPosts.filter(post => post.topic === topic.id).map(post => `<li data-keywords="${escapeHtml((post.keywords ?? []).join(' '))}">
           <h3><a href="${post.path}">${post.label}</a></h3>
           <p>${post.description}</p>
         </li>`).join('\n')}
@@ -295,11 +295,12 @@ export function blogMarkup(path, page, image, articleHtml, extras = {}) {
   );
   const canonicalUrl = origin + path;
   const shareHref = `https://wa.me/?text=${encodeURIComponent(`${page.label} — ${canonicalUrl}`)}`;
-  const visibleDate = page.updatedAt ?? page.publishedAt;
-  const dateLabel = page.publishedAt ? formatTrDate(page.publishedAt) : visibleDate ? `Güncelleme: ${formatTrDate(visibleDate)}` : '';
-  const dateTag = visibleDate
-    ? `<time datetime="${visibleDate}">${dateLabel}</time>`
-    : '';
+  const dateTag = [
+    page.publishedAt ? `<time datetime="${page.publishedAt}">${formatTrDate(page.publishedAt)}</time>` : '',
+    page.updatedAt && page.updatedAt !== page.publishedAt
+      ? `<time datetime="${page.updatedAt}">Güncelleme: ${formatTrDate(page.updatedAt)}</time>`
+      : '',
+  ].join('');
   const readMinutes = extras.wordCount ? Math.max(2, Math.round(extras.wordCount / 190)) : 0;
   const readTag = readMinutes ? `<span class="kp-blog-reading">~${readMinutes} dk okuma</span>` : '';
 
@@ -331,7 +332,7 @@ export function blogMarkup(path, page, image, articleHtml, extras = {}) {
           <a href="${topic.service}">${service.label}</a>
         </div>
         <div class="kp-share-bar" aria-label="Rehberi paylaş">
-          <span class="kp-share-label">Ekiple paylaş:</span>
+          <span class="kp-share-label">Ekiple paylaş</span>
           <a class="kp-share-wa" href="${shareHref}" data-kp-track="page_share">WhatsApp’ta paylaş</a>
           <span class="kp-copy-wrap">
             <button type="button" class="kp-share-copy" command="--copy" commandfor="kp-share-url" data-kp-track="share_link_copy">Bağlantıyı kopyala</button>

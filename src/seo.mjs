@@ -1,4 +1,4 @@
-import { blogPath, blogOverview, blogPosts, blogTopics } from './blog.mjs';
+import { blogPath, blogOverview, blogPosts, blogTopics, recentBlogPosts } from './blog.mjs';
 import { menus } from '../public/runtime/kasik-payi-menu.mjs';
 
 export const origin = 'https://www.kasikpayi.com';
@@ -23,26 +23,26 @@ const siteUpdatedAt = '2026-11-30';
 const servicePages = {
   '/': {
     label: 'Ana sayfa',
-    title: 'İstanbul Ofis Yemeği ve Catering (3–50 Kişi) | Kaşık Payı',
-    description: 'Beyoğlu mutfağından Taksim ve İstanbul’a 3–50 kişilik sıcak ofis yemeği ve davet catering’i. 260–330 TL örnek menüler, faturalı servis. Teklif alın.',
+    title: 'İstanbul Catering ve Sıcak Yemek | Kaşık Payı',
+    description: 'Kaşık Payı, Beyoğlu mutfağında 3–50 kişilik sıcak ofis, toplantı ve davet yemekleri hazırlar. Örnek menüleri görün ve İstanbul’da adresinize teklif alın.',
     image: image('kasik-payi-hero.webp', 1100, 733, 'Kaşık Payı mutfağında sıcak yemek hazırlanıyor'),
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-02',
   },
   '/taksim-beyoglu-catering/': {
     label: 'Taksim ve Beyoğlu’nda catering',
-    title: 'Beyoğlu, Taksim ve Karaköy Catering (260 TL+) | Kaşık Payı',
-    description: 'Beyoğlu mutfağından Taksim, Şişhane, Karaköy, Galata ve Cihangir’e 3–50 kişilik sıcak yemek teslimatı. 260–330 TL örnek menülerle aynı gün teklif alın.',
+    title: 'Beyoğlu, Taksim ve Karaköy Catering | Kaşık Payı',
+    description: 'Taksim, Talimhane, Şişhane, Karaköy, Galata ve Cihangir’de 3–50 kişilik yemek teslimatını planlayın. Açık adresinize göre uygunluk ve saat için teklif alın.',
     image: image('kp-hikaye-sofra-1024.webp', 1024, 1024, 'Izgara tavuk, pilav, çorba ve mezelerden oluşan Kaşık Payı sofrası'),
     serviceType: 'Taksim ve Beyoğlu’nda catering ve toplu yemek teslimatı',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-02',
   },
   '/ofis-yemegi/': {
     label: 'Ofis yemeği',
-    title: 'İstanbul Ofis Yemeği: 3–50 Kişilik Sıcak Menü | Kaşık Payı',
-    description: 'Beyoğlu ve Taksim’den İstanbul ofislerine 3–50 kişilik sıcak öğle yemeği. Tek günlük deneme veya düzenli plan, 260–330 TL örnek menü ve aylık fatura.',
+    title: 'Günlük Ofis Yemeği, İstanbul | Kaşık Payı',
+    description: 'Beyoğlu mutfağından İstanbul ofislerine 3–50 kişilik sıcak öğle yemeği. Tek günlük deneme, seçili iş günlerinde düzenli teslimat ve aylık fatura seçeneği.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı ofis menüsünden ızgara tavuk ve bulgur pilavı'),
     serviceType: 'Günlük ve düzenli ofis yemeği teslimatı',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-02',
   },
   [corporatePath]: {
     label: 'Kurumsal catering',
@@ -50,7 +50,7 @@ const servicePages = {
     description: 'İstanbul’da 3–50 kişilik şirketler için kurumsal catering: 260–330 TL 4 kap sıcak menüler, 2026 tam vergi istisnası, deneme günü ve aylık fatura.',
     image: image('kp-neden-mutfak-1024.webp', 1024, 1024, 'Kaşık Payı mutfağında kurumsal ofis yemeği ve ızgara tavuk hazırlanıyor'),
     serviceType: 'Kurumsal catering ve şirket yemeği hizmeti',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-02',
   },
   '/etkinlik-catering/': {
     label: 'Etkinlik catering’i',
@@ -58,7 +58,7 @@ const servicePages = {
     description: 'Taksim, Beyoğlu ve İstanbul’da 3–50 kişilik toplantı, söz, nişan, doğum günü ve özel davet catering’i. Sıcak yemek ve ikram menüleri için teklif alın.',
     image: image('kp-rehber-davet.webp', 760, 760, 'Kaşık Payı etkinlik sofrasında ızgara tavuk, bulgur pilavı ve mezeler'),
     serviceType: 'Toplantı, doğum günü ve özel davet catering’i',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-02',
   },
   [menuPath]: {
     label: 'Catering menüleri',
@@ -308,7 +308,6 @@ export function structuredData(path, page, extra = {}) {
             highPrice: maxPrice,
             offerCount: menus.length,
             priceCurrency: 'TRY',
-            availability: 'https://schema.org/InStock',
             url: origin + menuPath,
           },
         };
@@ -375,7 +374,6 @@ export function structuredData(path, page, extra = {}) {
             '@type': 'Offer',
             price,
             priceCurrency: 'TRY',
-            availability: 'https://schema.org/InStock',
           },
           hasMenuItem: dishes.map(name => ({ '@type': 'MenuItem', name })),
         })),
@@ -383,7 +381,7 @@ export function structuredData(path, page, extra = {}) {
       ...(collection ? [{
         '@type': 'ItemList',
         '@id': url + '#rehberler',
-        itemListElement: blogTopics.flatMap(topic => blogPosts.filter(post => post.topic === topic.id)).map((post, index) => ({
+        itemListElement: blogTopics.flatMap(topic => recentBlogPosts.filter(post => post.topic === topic.id)).map((post, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: post.label,
