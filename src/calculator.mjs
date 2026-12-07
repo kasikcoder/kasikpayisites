@@ -1,3 +1,5 @@
+import { standardMenuPrice, mixedMenuPrice, meatMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
+
 const form = document.querySelector('[data-kp-calculator]');
 
 if (form) {
@@ -26,9 +28,9 @@ if (form) {
   const summaryEl = document.getElementById('kp-calc-summary-text');
 
   const menuLabels = {
-    260: 'Tavuk ağırlıklı 4 kap (260 TL)',
-    281: 'Karma haftalık dağılım (%70 tavuk, %30 et — 281 TL)',
-    330: 'Etli 4 kap (330 TL)',
+    [standardMenuPrice]: `Tavuk ağırlıklı 4 kap (${standardMenuPrice} TL)`,
+    [mixedMenuPrice]: `Karma haftalık dağılım (%70 tavuk, %30 et — ${mixedMenuPrice} TL)`,
+    [meatMenuPrice]: `Etli 4 kap (${meatMenuPrice} TL)`,
   };
 
   const clamp = (val, min, max, fallback) => {
@@ -63,7 +65,8 @@ if (form) {
     const people = clamp(peopleRange.value, 3, 50, 10);
     const days = mode === 'ofis' ? clamp(daysRange.value, 1, 26, 22) : 1;
     const reservePct = mode === 'davet' ? clamp(form.querySelector('input[name="reserve"]:checked')?.value, 0, 10, 5) : 0;
-    const unitPrice = clamp(form.querySelector('input[name="menuPlan"]:checked')?.value, 260, 330, 260);
+    const selectedPlan = form.querySelector('input[name="menuPlan"]:checked');
+    const unitPrice = Number(selectedPlan?.value ?? standardMenuPrice);
     const district = districtSelect.value;
     const compareCard = Boolean(compareCheck?.checked);
     const cardDailyGross = clamp(cardDailyInput?.value, 150, 1500, 350);
@@ -138,7 +141,7 @@ if (form) {
       const diffSentence = diff > 0
         ? `Kaşık Payı ile bu örnek menü aylık yaklaşık ${fmt.format(diff)} TL daha düşük bütçelidir.`
         : diff < 0
-          ? `Seçili etli menü bu kart tutarından aylık ${fmt.format(Math.abs(diff))} TL farklıdır; karma menüyle bütçe dengelenebilir.`
+          ? `Seçili menünün KDV dahil aylık tutarı yemek kartı örneğinden ${fmt.format(Math.abs(diff))} TL daha yüksektir.`
           : 'Aylık KDV dahil tutar yemek kartıyla aynı seviyededir.';
       const excessSentence = excessMonthly > 0
         ? ` Günlük 330 TL (KDV dahil) istisna sınırını aşan aylık ${fmt.format(excessMonthly)} TL vergi/SGK matrahına girer.`

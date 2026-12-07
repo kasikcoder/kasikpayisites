@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { aboutPath, brand, calculatorPath, corporatePath, instagram, menuPath, origin, pages, phone, structuredData, whatsapp } from '../src/seo.mjs';
 import { blogPath, blogPosts, blogTopics, latestBlogDate, recentBlogPosts } from '../src/blog.mjs';
 import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs';
-import { menuMarkup, menus } from '../public/runtime/kasik-payi-menu.mjs';
+import { meatMenuPrice, menuMarkup, menuPriceRange, menus, mixedMenuPrice, standardMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
 
 const googleAdsTagId = 'AW-18595176341';
 const indexNowKey = 'k4s1kp4y1c4t3r1ng2026b3y0glu34435';
@@ -34,6 +34,26 @@ function heroImage(path, page) {
       : '(max-width: 700px) 84vw, (max-width: 1250px) 36vw, 480px';
   const medium = path === '/' ? ', /media/kasik-payi-hero-768.webp 768w' : '';
   return { src, sizes, srcset: `${small} 512w${medium}, ${src} ${page.image.width}w` };
+}
+
+const menuPrices = {
+  ...Object.fromEntries(menus.map(({ price }, index) => [index + 1, price])),
+  standard: standardMenuPrice,
+  mixed: mixedMenuPrice,
+  meat: meatMenuPrice,
+};
+
+function renderMenuPrices(html) {
+  return html.replace(/{{menu-price:([a-z0-9]+)(?::(\d+))?}}/g, (_, key, portions) => {
+    if (key === 'range') return menuPriceRange;
+    const count = Number(portions ?? 1);
+    const net = standardMenuPrice * count;
+    const vat = Math.round(net * 0.10);
+    if (key === 'vat') return vat.toLocaleString('tr-TR');
+    if (key === 'gross') return (net + vat).toLocaleString('tr-TR');
+    if (!Object.hasOwn(menuPrices, key)) throw new Error(`Unknown menu price: ${key}`);
+    return portions ? (menuPrices[key] * count).toLocaleString('tr-TR') : String(menuPrices[key]);
+  });
 }
 
 function menuComparison() {
@@ -123,8 +143,7 @@ function pageHead(path, page, robots, extra = {}) {
 }
 
 function buildLlmsTxt() {
-  const prices = menus.map(item => item.price);
-  const priceRange = `${Math.min(...prices)}–${Math.max(...prices)} TL`;
+  const priceRange = `${menuPriceRange} TL`;
   const menuLines = menus.map(({ price, dishes }, index) =>
     `- Menü ${index + 1} (${price} TL / kişi başı örnek fiyat): ${dishes.join(', ')}`,
   );
@@ -183,8 +202,7 @@ function buildLlmsTxt() {
 }
 
 function buildLlmsFullTxt() {
-  const prices = menus.map(item => item.price);
-  const priceRange = `${Math.min(...prices)}–${Math.max(...prices)} TL`;
+  const priceRange = `${menuPriceRange} TL`;
   const guideBlocks = blogPosts.flatMap(post => {
     const topicTitle = blogTopics.find(topic => topic.id === post.topic).title;
     const faqLines = (post.faqs ?? []).flatMap(({ q, a }) => [`- **S:** ${q}`, `  **C:** ${a}`]);
@@ -381,7 +399,7 @@ const homeAssets = {
   '/runtime/kasik-payi-fragments.mjs': () =>
     'export default ' + JSON.stringify(Object.fromEntries(
       fragments.filter(([name]) => homeFragments.includes(name))
-        .map(([name, file]) => [name, readFileSync(file, 'utf8').trim()]),
+        .map(([name, file]) => [name, renderMenuPrices(readFileSync(file, 'utf8')).trim()]),
     )) + ';\n',
   '/runtime/kasik-payi-meta.mjs': (robots) =>
     'export default ' + JSON.stringify({
@@ -408,7 +426,7 @@ function injectFragments(html, path) {
   for (const [name, file] of fragments) {
     const marker = `<!-- fragment:${name} -->`;
     if (!html.includes(marker)) continue;
-    let content = readFileSync(file, 'utf8').trim();
+    let content = renderMenuPrices(readFileSync(file, 'utf8')).trim();
     if (name === 'service-nav' && path) {
       const activeHref = path.startsWith(blogPath) ? blogPath : path;
       content = content.replace(`href="${activeHref}"`, `href="${activeHref}" aria-current="page"`);
@@ -420,7 +438,7 @@ function injectFragments(html, path) {
 }
 
 export function siteSeo() {
-  let robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  let robots = 'index, follow, max-image-preview:large';
 
   return {
     name: 'kasikpayi-seo',
@@ -443,6 +461,7 @@ export function siteSeo() {
         if (!path) return html;
 
         const page = pages[path];
+        html = renderMenuPrices(html);
         const mobileWaText = encodeURIComponent(
           `Merhaba Kaşık Payı, “${page.label}” sayfasından yazıyorum. Yemek teklifi almak istiyorum.\nTarih ve yemek saati: \nKişi sayısı: \nTeslimat adresi: `,
         );
@@ -480,12 +499,9 @@ export function siteSeo() {
         }
         if (page.type === 'menu') {
           const total = 8 * menus[0].price + 4 * menus[2].price;
-          const prices = menus.map(menu => menu.price);
-          const low = Math.min(...prices).toLocaleString('tr-TR');
-          const high = Math.max(...prices).toLocaleString('tr-TR');
           html = html.replace('<!-- menu-comparison -->', () => menuComparison());
           html = html.replace('<!-- menu-example-total -->', () => total.toLocaleString('tr-TR'));
-          html = html.replace('<!-- menu-price-range -->', () => low === high ? low : `${low}–${high}`);
+          html = html.replace('<!-- menu-price-range -->', () => menuPriceRange);
         }
         html = html.replace('<!-- service-hero-image -->', () => photo);
         if (path === '/') {

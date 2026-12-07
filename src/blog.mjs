@@ -1,3 +1,7 @@
+import { menuPriceRange, standardMenuPrice, meatMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
+
+const budget = portions => (portions * standardMenuPrice).toLocaleString('tr-TR');
+
 export const blogPath = '/blog/';
 
 export const blogTopics = [
@@ -162,10 +166,10 @@ export const blogPosts = [
     'sofra',
     'Catering fiyatlarını doğru karşılaştırmak için yalnızca kişi başı menü tutarına değil; teslimat, %10 KDV, servis ekipmanı ve kurulum dahil toplam maliyete bakın. Tüm tedarikçilere aynı kişi sayısı, menü ve adres bilgisini göndermek adil kıyaslama sağlar.',
     {
-      updatedAt: '2026-11-28',
+      updatedAt: '2026-12-07',
       keywords: ['catering fiyatları 2026', 'kişi başı catering fiyatı', 'catering teklif karşılaştırma'],
       faqs: [
-        { q: 'Kaşık Payı’nda örnek catering menü fiyatları ne kadar?', a: 'Örnek günlük menüler kişi başı 260 TL ile 330 TL arasında yer alır; sipariş gününe özel menü, teslimat ve toplam fiyat teklifte netleşir.' },
+        { q: 'Kaşık Payı’nda örnek catering menü fiyatları ne kadar?', a: `Örnek günlük menüler kişi başı ${standardMenuPrice} TL ile ${meatMenuPrice} TL arasında yer alır; sipariş gününe özel menü, teslimat ve toplam fiyat teklifte netleşir.` },
         { q: 'Düşük kişi başı fiyat neden bazen daha pahalıya gelir?', a: 'Teslimat, ekipman veya KDV ayrı satırda eklendiğinde çıplak menü fiyatı düşük görünen bir teklifin toplam tutarı daha yüksek çıkabilir.' },
       ],
     },
@@ -507,7 +511,7 @@ export const blogPosts = [
     {
       title: '2026 Yemek Kartı mı, Ofis Yemeği mi? (300 TL)',
       publishedAt: '2026-11-28',
-      updatedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['2026 yemek bedeli istisnası', 'yemek kartı mı ofis yemeği mi', 'işyerinde yemek verme vergi avantajı', '300 TL yemek istisnası 2026', 'ofis yemeği catering'],
       faqs: [
         {
@@ -851,16 +855,17 @@ export const blogPosts = [
     'tabldot-yemek-fiyatlari-2026',
     'ofis',
     '2026 4 çeşit tabldot yemek fiyatları ve ofis bütçesi',
-    '2026 İstanbul 4 çeşit tabldot ve ofis yemeği fiyatları: 260–330 TL örnek menülerle 5, 10, 20 ve 40 kişilik 22 iş günü aylık maliyet tablosu ve teklif.',
+    `2026 İstanbul 4 çeşit tabldot ve ofis yemeği fiyatları: ${menuPriceRange} TL örnek menülerle 5, 10, 20 ve 40 kişilik 22 iş günü aylık maliyet tablosu ve teklif.`,
     'menu',
-    '2026 yılında İstanbul’da 4 çeşit sıcak ofis yemeği (çorba, ana yemek, pilav ve meze/tatlı) için Kaşık Payı örnek menüleri kişi başı 260–330 TL bandındadır. 5–50 kişilik ofisler için 22 iş günlük aylık bütçeyi, %10 KDV’yi ve 2026 yemek bedeli istisnası farkını aşağıda tablo hâlinde inceleyebilirsiniz.',
+    `2026 yılında İstanbul’da 4 çeşit sıcak ofis yemeği (çorba, ana yemek, pilav ve meze/tatlı) için Kaşık Payı örnek menüleri kişi başı ${menuPriceRange} TL bandındadır. 5–50 kişilik ofisler için 22 iş günlük aylık bütçeyi, %10 KDV’yi ve 2026 yemek bedeli istisnası farkını aşağıda tablo hâlinde inceleyebilirsiniz.`,
     {
       title: '2026 Tabldot Yemek Fiyatları ve Ofis Bütçesi',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['tabldot yemek fiyatları 2026', '4 çeşit tabldot yemek fiyatları', 'istanbul ofis yemek fiyatları', 'kişi başı tabldot maliyeti', 'aylık ofis yemeği fiyatı'],
       faqs: [
-        { q: '2026 yılında 4 çeşit tabldot ofis yemeği kişi başı kaç TL?', a: 'Kaşık Payı’nda 4 çeşit sıcak örnek menüler (çorba, ana yemek, pilav ve Antep ezmesi veya tatlı) kişi başı 260 TL ile 330 TL arasında yer alır; kesin tutar sipariş günündeki menü, kişi sayısı ve teslimat adresine göre teklifte netleşir.' },
-        { q: '10 kişilik bir ofisin 22 iş günü aylık tabldot bütçesi ne kadar olur?', a: 'Temsili 260 TL/kişi örnek menüyle 10 kişilik ekibin 22 iş günlük yemek bedeli 57.200 TL (KDV ve varsa teslimat hariç) seviyesindedir; hibrit çalışılan günlerde porsiyon azaltılarak bütçe doğrudan düşürülebilir.' },
+        { q: '2026 yılında 4 çeşit tabldot ofis yemeği kişi başı kaç TL?', a: `Kaşık Payı’nda 4 çeşit sıcak örnek menüler (çorba, ana yemek, pilav ve Antep ezmesi veya tatlı) kişi başı ${standardMenuPrice} TL ile ${meatMenuPrice} TL arasında yer alır; kesin tutar sipariş günündeki menü, kişi sayısı ve teslimat adresine göre teklifte netleşir.` },
+        { q: '10 kişilik bir ofisin 22 iş günü aylık tabldot bütçesi ne kadar olur?', a: `Temsili ${standardMenuPrice} TL/kişi örnek menüyle 10 kişilik ekibin 22 iş günlük yemek bedeli ${budget(220)} TL (KDV ve varsa teslimat hariç) seviyesindedir; hibrit çalışılan günlerde porsiyon azaltılarak bütçe doğrudan düşürülebilir.` },
         { q: 'Tabldot fiyatına KDV ve teslimat ücreti dahil mi?', a: 'Örnek tablodaki tutarlar kişi başı yemek bedelidir. Catering hizmetinde %10 KDV ve adresinize göre varsa teslimat bedeli teklifte şeffaf biçimde ayrı satırlarda paylaşılır.' },
       ],
     },
@@ -875,6 +880,7 @@ export const blogPosts = [
     {
       title: 'İstanbul Toplu Ev Yemeği Siparişi (3–50 Kişi)',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['toplu ev yemeği siparişi istanbul', 'eve toplu yemek siparişi', 'hazır ev yemeği catering', 'beyoğlu toplu ev yemeği'],
       faqs: [
         { q: 'İstanbul’da eve en az kaç kişilik toplu ev yemeği sipariş edilebilir?', a: 'Kaşık Payı, Beyoğlu hazırlık mutfağından 3 kişiden 50 kişiye kadar sıcak toplu ev yemeği hazırlar. Üç servisli özel davet paketi en az 8 kişiliktir.' },
@@ -889,15 +895,16 @@ export const blogPosts = [
     'İstanbul’da butik catering nedir, küçük gruplar için nasıl seçilir?',
     'Büyük yemek fabrikaları yerine 3–50 kişilik ofis, toplantı ve ev davetleri için İstanbul butik catering seçimi: taze menü, esnek porsiyon ve fiyat rehberi.',
     'davet',
-    'Butik catering; yüzlerce kişilik fabrikasyon üretim yerine 3–50 kişilik ofis, toplantı ve ev davetleri için günlük taze malzemelerle hazırlanan esnek yemek hizmetidir. Küçük ekiplerin yüksek alt sınır baskısı olmadan kişiye özel menü, dakik teslimat ve şeffaf kişi başı fiyat (260–330 TL örnek aralık) almasını sağlar.',
+    `Butik catering; yüzlerce kişilik fabrikasyon üretim yerine 3–50 kişilik ofis, toplantı ve ev davetleri için günlük taze malzemelerle hazırlanan esnek yemek hizmetidir. Küçük ekiplerin yüksek alt sınır baskısı olmadan kişiye özel menü, dakik teslimat ve şeffaf kişi başı fiyat (${menuPriceRange} TL örnek aralık) almasını sağlar.`,
     {
       title: 'İstanbul Butik Catering (3–50 Kişilik Menü)',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['butik catering istanbul', 'butik catering nedir', 'küçük grup catering istanbul', 'ev daveti butik catering'],
       faqs: [
         { q: 'Butik catering ile endüstriyel tabldot firması arasındaki fark nedir?', a: 'Endüstriyel tabldot firmaları genellikle 15–50 kişi altı sipariş almaz ve sabit tek menü çıkarır. Butik catering 3–50 kişilik gruplara özel taze pişirim, karma menü esnekliği ve etkinlik saatine göre teslimat sunar.' },
         { q: 'Butik catering sadece büyük davetler için midir?', a: 'Hayır. 5 kişilik ajans öğle yemeği, 12 kişilik yönetim kurulu toplantısı, 20 kişilik evde söz veya 35 kişilik ofis kutlaması gibi tüm küçük ve orta ölçekli buluşmalar butik catering kapsamındadır.' },
-        { q: 'İstanbul’da butik catering fiyatları nasıl belirlenir?', a: 'Seçilen yemek içeriğine (çorba, ana yemek, pilav, meze veya tatlı), kişi sayısına, açık adrese ve varsa kurulum/servis ihtiyacına göre teklifte netleşir. Kaşık Payı örnek menüleri kişi başı 260–330 TL bandındadır.' },
+        { q: 'İstanbul’da butik catering fiyatları nasıl belirlenir?', a: `Seçilen yemek içeriğine (çorba, ana yemek, pilav, meze veya tatlı), kişi sayısına, açık adrese ve varsa kurulum/servis ihtiyacına göre teklifte netleşir. Kaşık Payı örnek menüleri kişi başı ${menuPriceRange} TL bandındadır.` },
       ],
     },
   ),
@@ -911,6 +918,7 @@ export const blogPosts = [
     {
       title: 'Cihangir, Gümüşsuyu ve Kabataş Catering',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['cihangir catering', 'gümüşsuyu ofis yemeği', 'kabataş catering', 'fındıklı tophane ofis yemeği', 'beyoğlu yakın catering'],
       faqs: [
         { q: 'Cihangir ve Gümüşsuyu’na yemek teslimatı ne kadar sürede ulaşır?', a: 'Mutfağımız Taksim Şehit Muhtar Mahallesi’nde yer aldığı için Cihangir, Gümüşsuyu, Fındıklı ve Kabataş hattı en hızlı teslimat çemberimizdedir; kesin teslimat aralığı yemek saatine göre teklifte teyit edilir.' },
@@ -929,6 +937,7 @@ export const blogPosts = [
     {
       title: 'Levent, Maslak ve Gayrettepe Ofis Yemeği',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['levent ofis yemeği', 'maslak catering', 'gayrettepe ofis yemeği', 'mecidiyeköy esentepe catering', 'plaza ofis yemeği istanbul'],
       faqs: [
         { q: 'Levent, Maslak veya Gayrettepe’ye teslimat uygunluğu nasıl değerlendirilir?', a: 'Kaşık Payı mutfağı Beyoğlu’ndadır; İstanbul’un diğer iş merkezleri için açık adres, kişi sayısı ve istenen yemek saatine göre teslimat uygunluğu, saat aralığı ve varsa teslimat bedeli teklifte netleştirilir.' },
@@ -941,12 +950,13 @@ export const blogPosts = [
     'istanbul-catering-firmalari-secimi',
     'siparis',
     'İstanbul catering firmaları nasıl karşılaştırılır?',
-    'İstanbul’da 3–50 kişilik ofis ve davet için catering firması seçimi: butik mutfak vs tabldot fabrikası, 260–330 TL örnek fiyatlar ve 6 kritik soru.',
+    `İstanbul’da 3–50 kişilik ofis ve davet için catering firması seçimi: butik mutfak vs tabldot fabrikası, ${menuPriceRange} TL örnek fiyatlar ve 6 kritik soru.`,
     'sofra',
     'İstanbul’da catering firması seçerken binlerce porsiyon çıkaran tabldot fabrikaları ile 3–50 kişilik ekiplere özel taze pişirim yapan butik hazırlık mutfaklarını ayrı değerlendirin. Mutfak konumu, minimum kişi sınırı, %10 KDV dahil toplam maliyet, 5996 hijyen kaydı ve tek günlük deneme siparişi doğru tedarikçiyi hızla netleştirir.',
     {
       title: 'İstanbul Catering Firmaları Seçim Rehberi',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['istanbul catering firmaları', 'en iyi catering firmaları istanbul', 'butik catering firması seçimi', 'kurumsal yemek şirketi istanbul'],
       faqs: [
         { q: 'İstanbul’da 3–50 kişilik ofis için catering firması seçerken ilk neye bakılmalı?', a: 'Minimum kişi alt sınırı, hazırlık mutfağının ofise yakınlığı, tek günlük deneme siparişi imkânı, %10 KDV ve teslimat şeffaflığı ile 5996 sayılı Kanun kapsamındaki gıda güvenliği belgeleri ilk bakılacak kriterlerdir.' },
@@ -959,12 +969,13 @@ export const blogPosts = [
     'tasima-yemek-hizmeti-nedir-2026',
     'ofis',
     'Taşıma yemek hizmeti nedir, 2026’da nasıl planlanır?',
-    '3–50 kişilik ofisler için taşıma yemek hizmeti: termobox vs kişilik sıcak paket, 260–330 TL örnek fiyatlar, 63 °C sıcaklık kuralı ve aylık fatura.',
+    `3–50 kişilik ofisler için taşıma yemek hizmeti: termobox vs kişilik sıcak paket, ${menuPriceRange} TL örnek fiyatlar, 63 °C sıcaklık kuralı ve aylık fatura.`,
     'mutfak',
     'Taşıma yemek hizmeti; yemeklerin hazırlık mutfağında pişirilip sıcaklığı koruyan termobox veya kişiye özel kapalı kaplarla öğle saatinden hemen önce iş yerinize ulaştırılmasıdır. Mutfak ve bulaşıkhane kurulumu gerektirmediği için 3–50 kişilik ofislerde en pratik ve vergi avantajlı kurumsal yemek modelidir.',
     {
       title: 'Taşıma Yemek Hizmeti Nedir? (2026 Rehberi)',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['taşıma yemek hizmeti', 'taşımalı yemek istanbul', 'taşıma yemek fiyatları 2026', 'ofise taşımalı yemek'],
       faqs: [
         { q: 'Taşıma yemek ile yerinde yemek üretimi arasındaki temel fark nedir?', a: 'Taşıma yemekte pişirme tedarikçinin mutfağında yapılır ve yemek servis saatine yakın iş yerine sıcak ulaştırılır; yerinde üretim ise genellikle 150–200 kişi üzerindeki büyük tesislerde şirket mutfağında yapılır.' },
@@ -977,16 +988,17 @@ export const blogPosts = [
     'kucuk-sirketler-icin-personel-yemegi',
     'ofis',
     'Küçük şirketler için 3–50 kişilik personel yemeği',
-    '3–50 çalışanlı işletmeler için sıcak personel yemeği: 260–330 TL 4 kap örnek menülerle 4–25 kişilik aylık bütçe, hibrit plan ve %10 KDV’li fatura.',
+    `3–50 çalışanlı işletmeler için sıcak personel yemeği: ${menuPriceRange} TL 4 kap örnek menülerle 4–25 kişilik aylık bütçe, hibrit plan ve %10 KDV’li fatura.`,
     'menu',
-    '3–50 çalışanı olan klinikler, ajanslar, hukuk büroları ve atölyeler için düzenli personel yemeği; 260–330 TL örnek 4 kap menülerle hem günlük bireysel sipariş maliyetini düşürür hem de ortak öğle düzeni kurar. Haftanın yalnızca ofiste olunan günleri için plan yapılabilir ve aylık toplu fatura alınabilir.',
+    `3–50 çalışanı olan klinikler, ajanslar, hukuk büroları ve atölyeler için düzenli personel yemeği; ${menuPriceRange} TL örnek 4 kap menülerle hem günlük bireysel sipariş maliyetini düşürür hem de ortak öğle düzeni kurar. Haftanın yalnızca ofiste olunan günleri için plan yapılabilir ve aylık toplu fatura alınabilir.`,
     {
       title: 'Küçük Şirketler İçin Personel Yemeği (2026)',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['personel yemeği', 'personel yemeği fiyatları 2026', 'küçük şirket iş yeri yemeği', '10 kişilik personel yemeği istanbul'],
       faqs: [
         { q: '4 veya 8 çalışanlı küçük bir iş yeri personel yemeği alabilir mi?', a: 'Evet. Kaşık Payı 3 kişiden 50 kişiye kadar olan küçük işletmeler için yüksek minimum sınır şartı olmadan tek günlük veya düzenli personel yemeği hazırlar.' },
-        { q: '15 kişilik bir şirketin 2026 aylık personel yemeği maliyeti ne kadar olur?', a: '260 TL örnek 4 kap menüyle haftada 5 gün (22 iş günü) yemek bedeli 85.800 TL + %10 KDV, haftada 3 gün hibrit düzende (13 gün) 50.700 TL + %10 KDV seviyesindedir.' },
+        { q: '15 kişilik bir şirketin 2026 aylık personel yemeği maliyeti ne kadar olur?', a: `${standardMenuPrice} TL örnek 4 kap menüyle haftada 5 gün (22 iş günü) yemek bedeli ${budget(330)} TL + %10 KDV, haftada 3 gün hibrit düzende (13 gün) ${budget(195)} TL + %10 KDV seviyesindedir.` },
         { q: 'Personel yemeği faturası şirket gideri olarak yazılabilir mi?', a: 'Evet. Tüm siparişler için %10 KDV’li fatura düzenlenir; düzenli ofis yemeklerinde ay sonunda onaylanan porsiyonlar üzerinden aylık fatura seçeneği sunulur.' },
       ],
     },
@@ -995,15 +1007,16 @@ export const blogPosts = [
     'kutu-yemek-box-menu-ofis-catering',
     'ofis',
     'Ofisler için kutu yemek (box menü) ve paket servisi',
-    'Mutfaksız ofisler için kişiye özel sıcak kutu yemek (box menü): 4 kap 260–330 TL örnek paketler, karma menü etiketleme ve hızlı dağıtım rehberi.',
+    `Mutfaksız ofisler için kişiye özel sıcak kutu yemek (box menü): 4 kap ${menuPriceRange} TL örnek paketler, karma menü etiketleme ve hızlı dağıtım rehberi.`,
     'menu',
     'Kutu yemek (box menü), yemekhane alanı olmayan ofis ve toplantılar için her çalışanın çorba, ana yemek, pilav ve mezeden oluşan 4 kap öğününü kapalı ve etiketli paketlerde teslim almasını sağlar. Bulaşık ve servis personeli gerektirmeden 5 dakikada hijyenik dağıtım sunar.',
     {
       title: 'Kutu Yemek (Box Menü) Ofis Catering (2026)',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['kutu yemek istanbul', 'box menü ofis yemeği', 'paket yemek servisi istanbul', 'kişiye özel ofis yemek paketi'],
       faqs: [
-        { q: 'Kutu yemek (box menü) paketlerinde kaç çeşit yemek yer alır?', a: 'Kaşık Payı örnek paketleri 4 kap sıcak ev yemeğinden (mercimek çorbası, tavuk veya etli ana yemek, pilav ve Antep ezme ya da irmik helvası) oluşur ve kişi başı 260–330 TL bandındadır.' },
+        { q: 'Kutu yemek (box menü) paketlerinde kaç çeşit yemek yer alır?', a: `Kaşık Payı örnek paketleri 4 kap sıcak ev yemeğinden (mercimek çorbası, tavuk veya etli ana yemek, pilav ve Antep ezme ya da irmik helvası) oluşur ve kişi başı ${menuPriceRange} TL bandındadır.` },
         { q: 'Aynı kutu yemek siparişinde etli, tavuklu ve vejetaryen ayrımı yapılabilir mi?', a: 'Evet. Kişi başı menü tercihlerini sipariş öncesinde paylaştığınızda her paket içeriğine göre ayrılır ve teslimatta kolayca dağıtılır.' },
         { q: 'Kutu yemek toplantı odasında koku veya dağınıklık yaratır mı?', a: 'Kapalı sızdırmaz kaplar sayesinde yemeği yan masada teslim alıp dağıtmak kolaydır ve yemek bitiminde toparlama yalnızca birkaç dakika sürer.' },
       ],
@@ -1019,6 +1032,7 @@ export const blogPosts = [
     {
       title: 'Beşiktaş, Etiler ve Bebek Catering Hizmeti',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['beşiktaş catering', 'etiler evde davet catering', 'bebek ortaköy catering', 'ulus akatlar toplu yemek'],
       faqs: [
         { q: 'Kaşık Payı Beşiktaş, Etiler ve Bebek’e catering teslimatı yapıyor mu?', a: 'Mutfağımız Beyoğlu’ndadır; Beşiktaş, Etiler, Ulus, Ortaköy ve Bebek siparişlerinde açık adres, kişi sayısı ve yemek saatine göre teslimat uygunluğu ve varsa ulaşım bedeli teklifte yazılı teyit edilir.' },
@@ -1031,12 +1045,13 @@ export const blogPosts = [
     'fatih-eminonu-is-yeri-yemegi',
     'siparis',
     'Fatih, Eminönü ve Sirkeci’de iş yeri yemeği planı',
-    'Fatih, Eminönü, Sirkeci ve Cağaloğlu’ndaki 3–50 kişilik ofis ve hanlar için sıcak yemek teslimatı: araç kısıtı, köprü geçişi ve 260–330 TL menüler.',
+    `Fatih, Eminönü, Sirkeci ve Cağaloğlu’ndaki 3–50 kişilik ofis ve hanlar için sıcak yemek teslimatı: araç kısıtı, köprü geçişi ve ${menuPriceRange} TL menüler.`,
     'mutfak',
     'Haliç’in hemen karşısındaki Beyoğlu mutfağımızdan Eminönü, Sirkeci, Cağaloğlu ve Fatih’teki ofis, han ve atölyeler için 3–50 kişilik sıcak iş yeri yemeği uygunluğunu açık adresinize göre değerlendiriyoruz. Yaya bölgesi ve han girişini ilk mesajda paylaşmak teslimatı hızlandırır.',
     {
       title: 'Fatih, Eminönü ve Sirkeci İş Yeri Yemeği',
       publishedAt: '2026-11-30',
+      updatedAt: '2026-12-07',
       keywords: ['fatih iş yeri yemeği', 'eminönü toplu yemek', 'sirkeci ofis yemeği', 'cağaloğlu catering'],
       faqs: [
         { q: 'Eminönü ve Kapalıçarşı çevresindeki yaya bölgelerine yemek teslimatı nasıl yapılır?', a: 'Araç girişinin kısıtlı olduğu sokaklarda en yakın araç yaklaşım köşesi, han adı ve kapıda teslim alacak kişinin telefonu ilk siparişte paylaşılarak sıcak teslimat koordine edilir.' },

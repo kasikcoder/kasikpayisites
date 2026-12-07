@@ -4,7 +4,7 @@ import test from 'node:test';
 import { blogPath, blogPosts, blogTopics, latestBlogDate, recentBlogPosts } from '../src/blog.mjs';
 import { aboutPath, calculatorPath, corporatePath, menuPath, origin, pages } from '../src/seo.mjs';
 import { indexNowKey } from '../scripts/site-seo.mjs';
-import { menus } from '../public/runtime/kasik-payi-menu.mjs';
+import { meatMenuPrice, menuPriceRange, menus, mixedMenuPrice, standardMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
 
 const build = new URL('../dist/client/', import.meta.url);
 const read = name => readFile(new URL(name, build), 'utf8');
@@ -37,8 +37,9 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.ok(html.includes(`<link rel="alternate" type="application/rss+xml"`), path + ' links RSS feed');
     assert.ok(html.includes(`<link rel="alternate" type="text/plain" title="Kaşık Payı LLM Özeti" href="${origin}/llms.txt">`), path + ' links llms.txt');
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], canonical);
-    assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">/);
+    assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
     assert.equal(html.match(/<h1(?=[\s>])/g)?.length, 1);
+    assert.doesNotMatch(html, /{{menu-price:/);
     assert.match(html, /href="tel:\+905355053500"/);
     assert.doesNotMatch(html, /<!-- (?:page-head|daily-menu|fragment:|blog-start|blog-end|service-guides|service-hero-image|menu-comparison|menu-example-total|menu-price-range)|deuxbakery\.framer\.website/);
 
@@ -139,12 +140,14 @@ test('menu comparison and quote messages reflect the same menu data as the home 
   const rows = [...html.matchAll(/<tr>\s*<th scope="row">Menü \d+<\/th>([\s\S]*?)<\/tr>/g)];
   assert.equal(rows.length, menus.length);
   const homeMenu = home.split('id="gunluk-menu"')[1].split('</section>')[0];
+  const cards = homeMenu.split('class="kp-menu-card"').slice(1);
+  assert.equal(cards.length, menus.length);
 
   for (const [index, { price, dishes }] of menus.entries()) {
     const row = rows[index][1];
     const quote = new URL(row.match(/href="([^"]+)"/)[1]);
     assert.ok(row.includes(`${price} TL`));
-    assert.ok(homeMenu.includes(`${price} TL`));
+    assert.ok(cards[index].includes(`<span>${price} TL</span>`));
     for (const dish of dishes) {
       assert.ok(row.includes(dish));
       assert.ok(homeMenu.includes(dish));
@@ -158,6 +161,20 @@ test('menu comparison and quote messages reflect the same menu data as the home 
   const high = Math.max(...prices).toLocaleString('tr-TR');
   const range = low === high ? low : `${low}–${high}`;
   assert.ok(html.includes(`kişi başı ${range} TL`));
+});
+
+test('calculator publishes the same menu prices and initial quote with JavaScript disabled', async () => {
+  const html = await read('catering-fiyat-hesaplama/index.html');
+  const plans = [...html.matchAll(/name="menuPlan" value="(\d+)"/g)].map(([, value]) => Number(value));
+  assert.deepEqual(plans, [standardMenuPrice, mixedMenuPrice, meatMenuPrice]);
+  const net = standardMenuPrice * 10 * 22;
+  const vat = Math.round(net * 0.10);
+  const fmt = n => n.toLocaleString('tr-TR') + ' TL';
+  assert.ok(html.includes(`<output id="kp-out-net">${fmt(net)}</output>`));
+  assert.ok(html.includes(`<output id="kp-out-gross">${fmt(net + vat)}</output>`));
+  const quote = new URL(html.match(/id="kp-calc-wa" href="([^"]+)"/)[1]);
+  assert.ok(quote.searchParams.get('text').includes(fmt(net)));
+  assert.ok((await read('llms.txt')).includes(menuPriceRange + ' TL'));
 });
 
 test('canonical pages and in-page sections resolve from internal HTML links', async () => {
@@ -269,6 +286,7 @@ test('blog guides are linked from their service and hub and have crawlable artic
     assert.equal(article['@id'], page.mainEntity['@id']);
     assert.equal(article.image['@id'], page.primaryImageOfPage['@id']);
     assert.equal(article.author['@id'], origin + '/#isletme');
+    assert.equal(article.author['@type'], 'FoodEstablishment');
     assert.equal(article.author.url, origin + aboutPath);
     assert.ok(html.includes(`href="${aboutPath}" rel="author"`));
     assert.deepEqual(breadcrumb.itemListElement.map(item => item.item), [

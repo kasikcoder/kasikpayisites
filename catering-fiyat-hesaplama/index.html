@@ -15,7 +15,7 @@
     <section class="kp-service-hero" aria-labelledby="sayfa-baslik">
       <div>
         <h1 id="sayfa-baslik">2026 catering ve ofis yemeği fiyat hesaplayıcı</h1>
-        <p>3–50 kişilik ofis yemeği, toplantı veya ev daveti bütçenizi 10 saniyede hesaplayın. Kişi başı 260–330 TL örnek menülerle %10 KDV tutarını, 2026 yemek kartı (300 TL) istisna farkını ve davet porsiyon adedini anında görün.</p>
+        <p>3–50 kişilik ofis yemeği, toplantı veya ev daveti bütçenizi hesaplayın. Kişi başı {{menu-price:range}} TL örnek menülerle %10 KDV tutarını, 2026 yemek kartı (300 TL) istisna farkını ve davet porsiyon adedini anında görün.</p>
         <div class="kp-service-actions">
           <a class="kp-guide-button" href="#hesaplayici">Hemen hesapla <span aria-hidden="true">↓</span></a>
           <a href="/menu/">Örnek menüleri incele</a>
@@ -106,16 +106,16 @@
             <legend>4. Menü profili (kişi başı örnek fiyat)</legend>
             <div class="kp-radio-stack">
               <label class="kp-radio-row">
-                <input type="radio" name="menuPlan" value="260" checked>
-                <span><strong>Tavuk ağırlıklı 4 kap — 260 TL</strong><small>Mercimek çorbası, ızgara tavuk / pirzola, pilav ve Antep ezme (veya irmik helvası)</small></span>
+                <input type="radio" name="menuPlan" value="{{menu-price:standard}}" checked>
+                <span><strong>Tavuk ağırlıklı 4 kap — {{menu-price:standard}} TL</strong><small>Tavuk pirzola veya seçili ızgara tavuk menüsü, pilav ve yan lezzetler</small></span>
               </label>
               <label class="kp-radio-row">
-                <input type="radio" name="menuPlan" value="281">
-                <span><strong>Karma haftalık dağılım (%70 tavuk, %30 et) — 281 TL</strong><small>Haftanın 3–4 günü tavuk/sebze, 1–2 günü etli 4 kap menü ortalaması</small></span>
+                <input type="radio" name="menuPlan" value="{{menu-price:mixed}}">
+                <span><strong>Karma haftalık dağılım (%70 tavuk, %30 et) — {{menu-price:mixed}} TL</strong><small>Haftanın 3–4 günü tavuk/sebze, 1–2 günü etli 4 kap menü ortalaması</small></span>
               </label>
               <label class="kp-radio-row">
-                <input type="radio" name="menuPlan" value="330">
-                <span><strong>Etli 4 kap — 330 TL</strong><small>Mercimek çorbası, kıymalı barut tava, Buhara bulgur pilavı ve Antep ezme</small></span>
+                <input type="radio" name="menuPlan" value="{{menu-price:meat}}">
+                <span><strong>Etli 4 kap — {{menu-price:meat}} TL</strong><small>Mercimek çorbası, kıymalı barut tava, Buhara bulgur pilavı ve Antep ezme</small></span>
               </label>
             </div>
           </fieldset>
@@ -157,47 +157,47 @@
           <dl class="kp-result-metrics" aria-live="polite">
             <div class="kp-metric-primary">
               <dt id="kp-out-total-label">Aylık yemek bedeli (KDV hariç)</dt>
-              <dd><output id="kp-out-net">57.200 TL</output></dd>
+              <dd><output id="kp-out-net">{{menu-price:standard:220}} TL</output></dd>
             </div>
             <div>
               <dt>%10 KDV tutarı</dt>
-              <dd><output id="kp-out-vat">5.720 TL</output></dd>
+              <dd><output id="kp-out-vat">{{menu-price:vat:220}} TL</output></dd>
             </div>
             <div>
               <dt>KDV dahil tahmini toplam</dt>
-              <dd><output id="kp-out-gross">62.920 TL</output></dd>
+              <dd><output id="kp-out-gross">{{menu-price:gross:220}} TL</output></dd>
             </div>
             <div>
               <dt id="kp-out-sub-label">Günlük yemek tutarı (KDV hariç)</dt>
-              <dd><output id="kp-out-sub">2.600 TL (220 porsiyon/ay)</output></dd>
+              <dd><output id="kp-out-sub">{{menu-price:standard:10}} TL (220 porsiyon/ay)</output></dd>
             </div>
           </dl>
 
           <div class="kp-tax-box" id="kp-tax-box" aria-live="polite">
             <strong>2026 yemek kartı (300 TL KDV hariç) karşılaştırması</strong>
-            <p id="kp-out-tax">Günlük 350 TL (KDV dahil) yemek kartında aylık toplam 77.000 TL olur ve günlük 330 TL istisna sınırını aşan 4.400 TL vergi/SGK matrahına girer. Kaşık Payı ile 260 TL örnek ofis yemeği aylık 14.080 TL daha düşük bütçelidir ve GVK md. 23/8 uyarınca işyerinde cateringde tutar sınırı olmadan tam istisna uygulanır.</p>
+            <p id="kp-out-tax">Günlük 350 TL (KDV dahil) yemek kartında aylık toplam 77.000 TL olur ve günlük 330 TL istisna sınırını aşan 4.400 TL vergi/SGK matrahına girer. Seçili menünün KDV dahil toplamını yemek kartı bütçesiyle karşılaştırabilirsiniz. GVK md. 23/8 uyarınca işyerinde cateringde tutar sınırı olmadan tam istisna uygulanır.</p>
           </div>
 
           <p class="kp-calc-note" id="kp-out-delivery">Taksim / Beyoğlu birincil hızlı teslimat bölgemizdir. Kesin menü, teslimat aralığı ve varsa ulaşım bedeli teklifte teyit edilir.</p>
 
           <div class="kp-calc-actions">
-            <a class="kp-guide-button kp-calc-wa" id="kp-calc-wa" href="https://wa.me/905355053500?text=Merhaba%20Ka%C5%9F%C4%B1k%20Pay%C4%B1%2C%20fiyat%20hesaplay%C4%B1c%C4%B1dan%20teklif%20istiyorum.%0AHizmet%3A%20D%C3%BCzenli%20ofis%20yeme%C4%9Fi%0AKi%C5%9Fi%20say%C4%B1s%C4%B1%3A%2010%0AAyl%C4%B1k%20g%C3%BCn%3A%2022%0AMen%C3%BC%3A%20Tavuk%20a%C4%9F%C4%B1rl%C4%B1kl%C4%B1%204%20kap%20(260%20TL)%0ATeslimat%20b%C3%B6lgesi%3A%20Taksim%20%2F%20Beyo%C4%9Flu%0ATahmini%20yemek%20bedeli%3A%2057.200%20TL%20%2B%20%2510%20KDV" data-kp-track="calculator_whatsapp_click">Bu hesapla WhatsApp’tan teklif al <span aria-hidden="true">→</span></a>
+            <a class="kp-guide-button kp-calc-wa" id="kp-calc-wa" href="https://wa.me/905355053500?text=Merhaba%20Ka%C5%9F%C4%B1k%20Pay%C4%B1%2C%20fiyat%20hesaplay%C4%B1c%C4%B1dan%20teklif%20istiyorum.%0AHizmet%3A%20D%C3%BCzenli%20ofis%20yeme%C4%9Fi%0AKi%C5%9Fi%20say%C4%B1s%C4%B1%3A%2010%0AAyl%C4%B1k%20g%C3%BCn%3A%2022%0AMen%C3%BC%3A%20Tavuk%20a%C4%9F%C4%B1rl%C4%B1kl%C4%B1%204%20kap%20({{menu-price:standard}}%20TL)%0ATeslimat%20b%C3%B6lgesi%3A%20Taksim%20%2F%20Beyo%C4%9Flu%0ATahmini%20yemek%20bedeli%3A%20{{menu-price:standard:220}}%20TL%20%2B%20%2510%20KDV" data-kp-track="calculator_whatsapp_click">Bu hesapla WhatsApp’tan teklif al <span aria-hidden="true">→</span></a>
             <div class="kp-calc-secondary">
               <span class="kp-copy-wrap">
                 <button type="button" class="kp-btn-outline" command="--copy" commandfor="kp-calc-summary-text" data-kp-track="calculator_copy">Bütçe özetini kopyala</button>
                 <span class="kp-copy-tip" role="status"></span>
               </span>
-              <a class="kp-btn-outline" id="kp-calc-share" href="https://wa.me/?text=Ka%C5%9F%C4%B1k%20Pay%C4%B1%202026%20ofis%20yeme%C4%9Fi%20b%C3%BCt%C3%A7e%20hesab%C4%B1%3A%2010%20ki%C5%9Fi%2C%2022%20g%C3%BCn%2C%2057.200%20TL%20%2B%20%2510%20KDV%20%E2%80%94%20https%3A%2F%2Fwww.kasikpayi.com%2Fcatering-fiyat-hesaplama%2F" data-kp-track="page_share">Ekiple paylaş</a>
+              <a class="kp-btn-outline" id="kp-calc-share" href="https://wa.me/?text=Ka%C5%9F%C4%B1k%20Pay%C4%B1%202026%20ofis%20yeme%C4%9Fi%20b%C3%BCt%C3%A7e%20hesab%C4%B1%3A%2010%20ki%C5%9Fi%2C%2022%20g%C3%BCn%2C%20{{menu-price:standard:220}}%20TL%20%2B%20%2510%20KDV%20%E2%80%94%20https%3A%2F%2Fwww.kasikpayi.com%2Fcatering-fiyat-hesaplama%2F" data-kp-track="page_share">Ekiple paylaş</a>
             </div>
           </div>
 
           <pre class="kp-visually-hidden" id="kp-calc-summary-text">Kaşık Payı 2026 Bütçe Özeti
 Hizmet: Düzenli ofis yemeği
 Kişi sayısı: 10 kişi | Aylık gün: 22 iş günü (220 porsiyon)
-Menü profili: Tavuk ağırlıklı 4 kap (260 TL/kişi)
+Menü profili: Tavuk ağırlıklı 4 kap ({{menu-price:standard}} TL/kişi)
 Bölge: Taksim / Beyoğlu (Birincil bölge)
-Aylık yemek bedeli (KDV hariç): 57.200 TL
-%10 KDV: 5.720 TL | KDV dahil toplam: 62.920 TL
+Aylık yemek bedeli (KDV hariç): {{menu-price:standard:220}} TL
+%10 KDV: {{menu-price:vat:220}} TL | KDV dahil toplam: {{menu-price:gross:220}} TL
 Detay ve canlı hesaplama: https://www.kasikpayi.com/catering-fiyat-hesaplama/</pre>
         </aside>
       </div>
@@ -206,54 +206,54 @@ Detay ve canlı hesaplama: https://www.kasikpayi.com/catering-fiyat-hesaplama/</
     <div class="kp-service-flow kp-blog-article">
       <section aria-labelledby="hazir-tablo-baslik">
         <h2 id="hazir-tablo-baslik">2026 hazır kişi başı ve aylık ofis yemeği tablosu</h2>
-        <p>Aşağıdaki tablo, Kaşık Payı’nın 260 TL (tavuk ağırlıklı 4 kap) ve 330 TL (etli 4 kap) örnek menüleriyle 5–50 kişilik ekipler için tek günlük ve 22 iş günlük temsili tutarları gösterir. Kesin fiyat sipariş günü menüsü, kişi sayısı ve adrese göre netleşir.</p>
+        <p>Aşağıdaki tablo, Kaşık Payı’nın {{menu-price:standard}} TL (tavuk ağırlıklı 4 kap) ve {{menu-price:meat}} TL (etli 4 kap) örnek menüleriyle 5–50 kişilik ekipler için tek günlük ve 22 iş günlük temsili tutarları gösterir. Kesin fiyat sipariş günü menüsü, kişi sayısı ve adrese göre netleşir.</p>
         <div class="kp-table-wrap" tabindex="0" role="region" aria-labelledby="tablo-hesap-ornek">
           <table>
             <caption id="tablo-hesap-ornek">3–50 kişilik ofis ve davet grupları için 2026 örnek bütçe tablosu (KDV hariç)</caption>
             <thead>
               <tr>
                 <th scope="col">Kişi sayısı</th>
-                <th scope="col">Tek gün (260 TL)</th>
-                <th scope="col">Tek gün (330 TL)</th>
-                <th scope="col">22 iş günü (260 TL)</th>
-                <th scope="col">22 iş günü (330 TL)</th>
+                <th scope="col">Tek gün ({{menu-price:standard}} TL)</th>
+                <th scope="col">Tek gün ({{menu-price:meat}} TL)</th>
+                <th scope="col">22 iş günü ({{menu-price:standard}} TL)</th>
+                <th scope="col">22 iş günü ({{menu-price:meat}} TL)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">5 kişi</th>
-                <td>1.300 TL</td>
-                <td>1.650 TL</td>
-                <td>28.600 TL</td>
-                <td>36.300 TL</td>
+                <td>{{menu-price:standard:5}} TL</td>
+                <td>{{menu-price:meat:5}} TL</td>
+                <td>{{menu-price:standard:110}} TL</td>
+                <td>{{menu-price:meat:110}} TL</td>
               </tr>
               <tr>
                 <th scope="row">10 kişi</th>
-                <td>2.600 TL</td>
-                <td>3.300 TL</td>
-                <td>57.200 TL</td>
-                <td>72.600 TL</td>
+                <td>{{menu-price:standard:10}} TL</td>
+                <td>{{menu-price:meat:10}} TL</td>
+                <td>{{menu-price:standard:220}} TL</td>
+                <td>{{menu-price:meat:220}} TL</td>
               </tr>
               <tr>
                 <th scope="row">20 kişi</th>
-                <td>5.200 TL</td>
-                <td>6.600 TL</td>
-                <td>114.400 TL</td>
-                <td>145.200 TL</td>
+                <td>{{menu-price:standard:20}} TL</td>
+                <td>{{menu-price:meat:20}} TL</td>
+                <td>{{menu-price:standard:440}} TL</td>
+                <td>{{menu-price:meat:440}} TL</td>
               </tr>
               <tr>
                 <th scope="row">30 kişi</th>
-                <td>7.800 TL</td>
-                <td>9.900 TL</td>
-                <td>171.600 TL</td>
-                <td>217.800 TL</td>
+                <td>{{menu-price:standard:30}} TL</td>
+                <td>{{menu-price:meat:30}} TL</td>
+                <td>{{menu-price:standard:660}} TL</td>
+                <td>{{menu-price:meat:660}} TL</td>
               </tr>
               <tr>
                 <th scope="row">50 kişi</th>
-                <td>13.000 TL</td>
-                <td>16.500 TL</td>
-                <td>286.000 TL</td>
-                <td>363.000 TL</td>
+                <td>{{menu-price:standard:50}} TL</td>
+                <td>{{menu-price:meat:50}} TL</td>
+                <td>{{menu-price:standard:1100}} TL</td>
+                <td>{{menu-price:meat:1100}} TL</td>
               </tr>
             </tbody>
           </table>
@@ -276,7 +276,7 @@ Detay ve canlı hesaplama: https://www.kasikpayi.com/catering-fiyat-hesaplama/</
       <section class="kp-service-faq" aria-labelledby="hesap-sss-baslik">
         <h2 id="hesap-sss-baslik">Catering fiyat hesaplama hakkında sık sorulanlar</h2>
         <details>
-          <summary>Hesaplayıcıdaki 260 TL ve 330 TL tutarlarına KDV ve teslimat dahil mi?</summary>
+          <summary>Hesaplayıcıdaki {{menu-price:standard}} TL ve {{menu-price:meat}} TL tutarlarına KDV ve teslimat dahil mi?</summary>
           <p>Menü birim fiyatları kişi başı örnek yemek bedelidir. Hesaplayıcı, catering hizmetinde geçerli %10 KDV tutarını ayrı satırda ekler; adresinize göre varsa teslimat veya ek servis ücreti teklif aşamasında yazılı olarak teyit edilir.</p>
         </details>
         <details>
@@ -289,7 +289,7 @@ Detay ve canlı hesaplama: https://www.kasikpayi.com/catering-fiyat-hesaplama/</
         </details>
         <details>
           <summary>Aynı siparişte farklı fiyatlı menüler (örneğin tavuklu ve etli) karıştırılabilir mi?</summary>
-          <p>Evet. Kişiye özel paket düzeninde aynı gün için örneğin 8 porsiyon 260 TL menü ve 4 porsiyon 330 TL menü seçilebilir; toplam tutar her menünün kendi adedi üzerinden hesaplanır.</p>
+          <p>Evet. Kişiye özel paket düzeninde aynı gün için örneğin 8 porsiyon {{menu-price:standard}} TL menü ve 4 porsiyon {{menu-price:meat}} TL menü seçilebilir; toplam tutar her menünün kendi adedi üzerinden hesaplanır.</p>
         </details>
       </section>
     </div>

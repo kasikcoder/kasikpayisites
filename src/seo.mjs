@@ -1,5 +1,5 @@
 import { blogPath, blogOverview, blogPosts, blogTopics, recentBlogPosts } from './blog.mjs';
-import { menus } from '../public/runtime/kasik-payi-menu.mjs';
+import { menuPriceRange, menus } from '../public/runtime/kasik-payi-menu.mjs';
 
 export const origin = 'https://www.kasikpayi.com';
 export const brand = 'Kaşık Payı';
@@ -24,9 +24,9 @@ const servicePages = {
   '/': {
     label: 'Ana sayfa',
     title: 'İstanbul Catering ve Sıcak Yemek | Kaşık Payı',
-    description: 'Kaşık Payı, Beyoğlu mutfağında 3–50 kişilik sıcak ofis, toplantı ve davet yemekleri hazırlar. Örnek menüleri görün ve İstanbul’da adresinize teklif alın.',
+    description: 'Beyoğlu mutfağımızdan İstanbul’a 3–50 kişilik sıcak ofis, toplantı ve davet yemeği. Örnek menüleri inceleyin, adresinize teklif alın.',
     image: image('kasik-payi-hero.webp', 1100, 733, 'Kaşık Payı mutfağında sıcak yemek hazırlanıyor'),
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-07',
   },
   '/taksim-beyoglu-catering/': {
     label: 'Taksim ve Beyoğlu’nda catering',
@@ -47,13 +47,13 @@ const servicePages = {
   [corporatePath]: {
     label: 'Kurumsal catering',
     title: 'İstanbul Kurumsal Catering (3–50 Kişi) | Kaşık Payı',
-    description: 'İstanbul’da 3–50 kişilik şirketler için kurumsal catering: 260–330 TL 4 kap sıcak menüler, 2026 tam vergi istisnası, deneme günü ve aylık fatura.',
+    description: `İstanbul’da 3–50 kişilik şirketler için kurumsal catering: ${menuPriceRange} TL 4 kap sıcak menüler, tek günlük deneme, adrese teslimat ve aylık fatura.`,
     image: image('kp-neden-mutfak-1024.webp', 1024, 1024, 'Kaşık Payı mutfağında kurumsal ofis yemeği ve ızgara tavuk hazırlanıyor'),
     serviceType: 'Kurumsal catering ve şirket yemeği hizmeti',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-07',
   },
   '/etkinlik-catering/': {
-    label: 'Etkinlik catering’i',
+    label: 'Toplantı ve davet catering’i',
     title: 'İstanbul Toplantı, Doğum Günü ve Davet Catering | Kaşık Payı',
     description: 'Taksim, Beyoğlu ve İstanbul’da 3–50 kişilik toplantı, söz, nişan, doğum günü ve özel davet catering’i. Sıcak yemek ve ikram menüleri için teklif alın.',
     image: image('kp-rehber-davet.webp', 760, 760, 'Kaşık Payı etkinlik sofrasında ızgara tavuk, bulgur pilavı ve mezeler'),
@@ -62,19 +62,19 @@ const servicePages = {
   },
   [menuPath]: {
     label: 'Catering menüleri',
-    title: 'Catering Menü ve 2026 Fiyatları (260–330 TL) | Kaşık Payı',
-    description: 'Kişi başı 260–330 TL örnek catering menülerini karşılaştırın: mercimek çorbası, ızgara tavuk, tavuk pirzola ve kıymalı barut tava. 3–50 kişilik teklif.',
+    title: `Catering Menü ve 2026 Fiyatları (${menuPriceRange} TL) | Kaşık Payı`,
+    description: `Kişi başı ${menuPriceRange} TL örnek catering menülerini karşılaştırın: mercimek çorbası, ızgara tavuk, tavuk pirzola ve kıymalı barut tava. 3–50 kişilik teklif.`,
     image: image('kp-rehber-menu.webp', 760, 760, 'Izgara tavuk ve bulgur pilavından oluşan Kaşık Payı menüsü'),
     type: 'menu',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-07',
   },
   [calculatorPath]: {
     label: 'Catering fiyat hesaplama',
     title: '2026 Catering ve Ofis Yemeği Fiyat Hesaplama | Kaşık Payı',
-    description: '3–50 kişilik ofis yemeği, tabldot ve davet bütçenizi 10 saniyede hesaplayın: 260–330 TL menüler, %10 KDV, 2026 yemek kartı (300 TL) farkı ve teklif.',
+    description: `3–50 kişilik ofis, toplantı ve davet bütçesini hesaplayın. ${menuPriceRange} TL örnek menüleri KDV dahil görün ve yemek kartı bütçesiyle karşılaştırın.`,
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı 4 kap örnek ofis yemeği menüsü'),
     type: 'tool',
-    updatedAt: siteUpdatedAt,
+    updatedAt: '2026-12-07',
   },
   [aboutPath]: {
     label: 'Kaşık Payı hakkında',
@@ -141,7 +141,7 @@ export function structuredData(path, page, extra = {}) {
   const prices = menus.map(item => item.price);
   const minPrice = Math.min(...prices);
   const maxPrice = Math.max(...prices);
-  const priceRange = `${minPrice}–${maxPrice} TL`;
+  const priceRange = `${menuPriceRange} TL`;
   const faqs = extra.faqs?.length ? extra.faqs : page.faqs;
   const topicObj = article ? blogTopics.find(topic => topic.id === page.topic) : null;
   const modifiedDate = page.updatedAt ?? page.publishedAt ?? siteUpdatedAt;
@@ -345,7 +345,7 @@ export function structuredData(path, page, extra = {}) {
         ...(extra.wordCount && { wordCount: extra.wordCount }),
         ...(readMinutes && { timeRequired: `PT${readMinutes}M` }),
         mainEntityOfPage: { '@id': webpageId },
-        author: { '@type': 'Organization', '@id': businessId, name: brand, url: origin + aboutPath },
+        author: { '@type': 'FoodEstablishment', '@id': businessId, name: brand, url: origin + aboutPath },
         publisher: { '@id': businessId },
         image: { '@id': imageId },
       }] : []),

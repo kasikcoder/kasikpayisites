@@ -147,3 +147,28 @@ Beşinci dalgada organik arama gösterimlerini genişletmek, SERP tıklanma oran
 - **8 yeni yüksek arama hacimli İstanbul rehberi**: `istanbul-catering-firmalari-secimi`, `tasima-yemek-hizmeti-nedir-2026`, `kucuk-sirketler-icin-personel-yemegi`, `kutu-yemek-box-menu-ofis-catering`, `besiktas-etiler-bebek-ev-daveti-catering`, `fatih-eminonu-is-yeri-yemegi`, `kadikoy-anadolu-yakasi-catering-teslimati` ve `dugun-kina-sunnet-evde-toplu-yemek`.
 - **Site içi tıklama, paylaşım ve dönüşüm UX’i (`src/site-ux.mjs`, ~2.4 KB gzip)**: `/blog/` sayfasında Türkçe karakter toleranslı canlı arama ve kategori filtresi (`WebSite.SearchAction` `?q=` uyumlu); 36 teklif şablonunda otomatik tek tıkla kopyalama + doğrudan WhatsApp’ta açma kartı; makale ortası fiyat hesaplayıcı çağrısı; makale sonu “Ekiple paylaş” (WhatsApp + bağlantı kopyala); saf CSS okuma ilerleme çubuğu; sayfa bağlamlı mobil WhatsApp düğmesi; Google Ads (`AW-18595176341`) için PII içermeyen `whatsapp_quote_click`, `phone_call_click`, `calculator_calculate`, `page_share` olay takibi.
 - **Teknik SEO, hızlı indeksleme ve kurtarma**: Markalı `404.html` (`noindex, follow`), `/manifest.webmanifest`, IndexNow doğrulama dosyası ve `npm run ping:indexnow` (Bing/Yandex/ChatGPT keşfi için anında URL bildirimi), `index.html` eksik `@font-face` kurallarına `font-display: swap`, ilgili rehber sayısının 4’ten 6’ya çıkarılması ve `vercel.json` güvenlik/yönlendirme güncellemeleri.
+
+## 7 Aralık 2026 SEOmator denetimi
+
+[SEO Audit Skill](https://github.com/seo-skills/seo-audit-skill/tree/e4506d982ab12fec5f44dc3b4bf49116e43676bd) sürüm 8.0.1 ile 20 kategoride canlı site taraması, ana sayfa ve hesaplayıcıda mobil ve masaüstü tarayıcı ölçümü, yerel derleme testleri ve bağımsız HTTP kontrolü yapıldı. Kural listesi, ağırlıklar, ölçülmeyen sonuçlar ve tek sayfa/tarama farkı için kaynak kodu ile kural referansı karşılaştırıldı. CLI ayrı bir geçici dizinde sabit sürümle çalıştırıldı ve otomatik güncelleme sorgusu kapatıldı.
+
+| Kontrol | Başlangıç ölçümü |
+| --- | --- |
+| Site taraması | 69 sayfa ölçüldü. SEOmator ağırlıklı puanı 94/100. Denetlenen 260 dış bağlantıda kırık hedef bulunmadı. |
+| Canonical, indexability ve yönlendirmeler | Site haritasındaki 69 URL ayrı ayrı 200, kendi canonical etiketi ve `index, follow` ile yanıt verdi. 137 eğik çizgisiz ve `index.html` varyantı doğru canonical adrese ulaştı. Bulunmayan adres 404 verdi. |
+| Ana sayfa laboratuvar ölçümü | Masaüstü LCP 0,66 sn, CLS 0,001. Mobil ve masaüstü başlık, canonical, yapılandırılmış veri ve ana içerik eşdeğer. |
+| Hesaplayıcı laboratuvar ölçümü | Masaüstü LCP 0,57 sn, CLS 0,000. Tarayıcıda menü seçimi, toplam ve WhatsApp teklif metni birlikte kontrol edildi. |
+| Yerel arama niyeti | Beyoğlu sonuçlarında fiyat, teslimat semti ve minimum porsiyon öne çıkıyor. Kaşık Payı’nın teslimat sayfası semt ve adres uygunluğunu, ofis sayfası 3–50 kişilik ekipler ile tek günlük denemeyi, menü ve hesaplayıcı da örnek bütçeyi karşılıyor. [YMK Beyoğlu](https://ymkcatering.com/lokasyonlar/istanbul/beyoglu) · [Yemek Lütfen Beyoğlu](https://yemeklutfen.com.tr/istanbul-yemek/beyoglu-yemek-hizmeti/) |
+
+- Son ana sayfa fiyatları (Menü 1–4 için 420, 380, 420 ve 380 TL) ortak menü verisine taşındı. Görünür fiyat, hesaplayıcının ilk HTML ve tarayıcı sonuçları, teklif metni, güncellenen rehber hesapları, JSON-LD ve LLM özetleri aynı kaynaktan üretiliyor.
+- İşletme ve makale yazarı için aynı şema türü ve kimlik kullanılıyor. Fiyat içeriği değişen sayfaların güncelleme tarihleri güncellendi. SEOmator 29 rehberde ilk yayın tarihi aradı. Google bu alanı öneriyor. İlk yayın günü teyit edilebilen yazılarda tarih kullanılıyor. [Google makale verisi](https://developers.google.com/search/docs/appearance/structured-data/article) · [Google yayın tarihi](https://developers.google.com/search/docs/appearance/publication-dates)
+- Ana sayfanın ilk HTML yanıtında ana başlık öne alındı ve yinelenen `header` kimlikleri temizlendi. Klavye ile içeriğe atlama ve seçili metinlerin renk kontrastı iyileştirildi. Ana sayfa ve hesaplayıcı arama açıklamaları sadeleştirildi.
+- SEOmator, `max-snippet:-1` için yanlış alarm verdi. Google bu değeri sınırsız önizleme olarak açıklıyor. Varsayılan metin ve video önizleme davranışı kullanılarak robots etiketi sadeleştirildi. Tarayıcı raporundaki eğik çizgi uyarısı da ham HTTP kontrolünde doğrulanmadı. Mobil taşma uyarısı görsellerin HTML genişlik özniteliğini de sayıyor. Ekran düzeni için tarayıcıda belgenin gerçek genişliği esas alınmalı. [Google robots meta](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) · [Google canonical rehberi](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- Ana sayfa denetiminde yaklaşık 471 KiB ham HTML ve 213 KiB satır içi CSS raporlandı. Framer çıktısı ve reklam etiketleri performans incelemesinde öncelikli. Tarama puanı ve laboratuvar LCP/CLS değerleri arama konumu, trafik, saha INP’si veya indeks durumunu göstermez. Search Console ve CrUX verileri bu denetimde ölçülmedi. Google Ads izin akışı mevcut yapılandırmada denetim uyarısı verdi. [Web Vitals](https://web.dev/articles/vitals) · [Google üretken arama rehberi](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
+Denetimi aynı koşullarda tekrarlamak için:
+
+```sh
+SEOMATOR_NO_UPDATE_CHECK=1 npx --yes @seomator/seo-audit@8.0.1 audit https://www.kasikpayi.com/ --crawl -m 75 --concurrency 4 --timeout 12000 --max-duration 145 --no-save --format json -o kasikpayi-crawl.json
+SEOMATOR_NO_UPDATE_CHECK=1 npx --yes @seomator/seo-audit@8.0.1 audit https://www.kasikpayi.com/ --mobile --timeout 12000 --no-save --format json -o kasikpayi-home.json
+```

@@ -811,7 +811,7 @@ a[data-framer-name="Logo"] h2[data-styles-preset="chMh5xQZK"] {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #1d573f;
+  color: #15432e;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -861,3 +861,15 @@ a[data-framer-name="Logo"] h2[data-styles-preset="chMh5xQZK"] {
   text-align: center;
   font: 400 16px/1.5 "Geist", system-ui, sans-serif;
 }
+
+.kp-home-skip {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 10000;
+  padding: 10px 14px;
+  background: #fff0e0;
+  color: #4a2e17;
+  transform: translateY(-180%);
+}
+
+.kp-home-skip:focus { transform: none; }
