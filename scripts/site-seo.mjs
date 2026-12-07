@@ -5,18 +5,16 @@ import { blogPath, blogPosts, blogTopics, latestBlogDate, recentBlogPosts } from
 import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs';
 import { meatMenuPrice, menuMarkup, menuPriceRange, menus, mixedMenuPrice, standardMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
 
-const googleAdsTagId = 'AW-18595176341';
 const indexNowKey = 'k4s1kp4y1c4t3r1ng2026b3y0glu34435';
-const googleAdsTag = `<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=${googleAdsTagId}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '${googleAdsTagId}');
-  gtag('config', 'AW-18615744127', { send_page_view: false });
-</script>
-<!-- End Google tag (gtag.js) -->`;
+const adsConsentPanel = `<aside id="kp-ads-consent" class="kp-ads-consent" aria-labelledby="kp-ads-consent-title" hidden>
+  <h2 id="kp-ads-consent-title">Reklam ölçümü tercihi</h2>
+  <p>İzin verirseniz reklamların WhatsApp teklif tıklamalarına katkısını ölçmek için Google Ads çerezleri kullanılır. Tercihinizi sayfanın altından değiştirebilirsiniz. <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google’ın veri kullanımı</a></p>
+  <div class="kp-consent-actions">
+    <button type="button" data-kp-consent-choice="deny">İzin verme</button>
+    <button type="button" data-kp-consent-choice="allow">İzin ver</button>
+  </div>
+</aside>
+<script type="module" src="/src/ads-consent.mjs"></script>`;
 
 const escapeHtml = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -130,7 +128,6 @@ function pageHead(path, page, robots, extra = {}) {
     `<link rel="manifest" href="/manifest.webmanifest">`,
     `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(brand)} Catering Rehberleri" href="${escapeHtml(origin + '/feed.xml')}">`,
     `<link rel="alternate" type="text/plain" title="${escapeHtml(brand)} LLM Özeti" href="${escapeHtml(origin + '/llms.txt')}">`,
-    ...(robots.startsWith('index,') ? ['<link rel="dns-prefetch" href="https://www.googletagmanager.com">'] : []),
     ...fontPreload,
     `<link rel="preload" as="image" type="image/webp" imagesrcset="${hero.srcset}" imagesizes="${hero.sizes}" fetchpriority="high">`,
     '<link rel="icon" type="image/png" sizes="64x64" href="/media/kasik-payi-favicon.png">',
@@ -533,7 +530,8 @@ export function siteSeo() {
         if (visibleFaqs.length) extra.faqs = visibleFaqs;
         html = html.replace('<!-- page-head -->', () => pageHead(path, page, robots, extra));
         if (robots.startsWith('index,')) {
-          html = html.replace('</head>', `${googleAdsTag}\n</head>`);
+          html = html.replace('</head>', '<link rel="stylesheet" href="/src/ads-consent.css"></head>');
+          html = html.replace('</body>', () => `${adsConsentPanel}\n</body>`);
         }
         return html;
       },

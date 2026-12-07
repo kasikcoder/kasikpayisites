@@ -335,3 +335,51 @@ test('blog guides are linked from their service and hub and have crawlable artic
     }
   }
 });
+
+test('Google Ads is deferred until the visitor grants measurement consent', async () => {
+  const html = await read('index.html');
+  assert.match(html, /id="kp-ads-consent"[^>]* hidden/);
+  assert.match(html, /data-kp-consent-choice="deny"/);
+  assert.match(html, /data-kp-consent-choice="allow"/);
+  assert.doesNotMatch(html, /googletagmanager\.com/);
+
+  const { runInNewContext } = await import('node:vm');
+  const code = await readFile(new URL('../src/ads-consent.mjs', import.meta.url), 'utf8');
+  const requests = [];
+  let stored = null;
+  let choose;
+  let reloads = 0;
+  const panel = { hidden: true, addEventListener: (type, listener) => { choose = listener; } };
+  const window = {
+    localStorage: { getItem: () => stored, setItem: (_, value) => { stored = value; } },
+    location: { reload: () => { reloads++; } },
+    addEventListener() {},
+  };
+  const document = {
+    getElementById: () => panel,
+    addEventListener() {},
+    createElement: () => ({}),
+    head: { append: script => requests.push(script.src) },
+  };
+  const pick = value => choose({ target: { closest: () => ({ dataset: { kpConsentChoice: value } }) } });
+
+  runInNewContext(code, { document, window });
+  assert.equal(panel.hidden, false);
+  assert.deepEqual(requests, []);
+  pick('deny');
+  assert.equal(stored, 'deny');
+  assert.deepEqual(requests, []);
+  pick('allow');
+  assert.equal(stored, 'allow');
+  assert.equal(requests.length, 1);
+  const [[, defaultAction, defaults], [, updateAction, grant]] = window.dataLayer;
+  assert.equal(defaultAction, 'default');
+  assert.equal(defaults.ad_storage, 'denied');
+  assert.equal(updateAction, 'update');
+  assert.equal(grant.ad_storage, 'granted');
+  assert.equal(grant.ad_personalization, 'denied');
+  pick('deny');
+  assert.equal(stored, 'deny');
+  assert.equal(window.gtag, undefined);
+  assert.equal(reloads, 1);
+});

@@ -93,17 +93,14 @@ document.addEventListener('click', (event) => {
   if (!link) return;
   const href = link.getAttribute('href') || '';
   const customEvent = link.getAttribute('data-kp-track');
-  if (customEvent) {
-    track(customEvent, { cta_text: (link.textContent || '').trim().slice(0, 60) });
-    return;
-  }
+  if (customEvent) track(customEvent, { cta_text: (link.textContent || '').trim().slice(0, 60) });
   if (/^https:\/\/wa\.me\/905355053500(?:[?#]|$)/.test(href)) {
     track('conversion', { send_to: 'AW-18615744127/MVnyCLuz8MYdEP_s1qxF' });
-    track('whatsapp_quote_click', {
+    if (!customEvent) track('whatsapp_quote_click', {
       event_category: 'lead',
       cta_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 60),
     });
-  } else if (href.startsWith('https://wa.me/?text=')) {
+  } else if (!customEvent && href.startsWith('https://wa.me/?text=')) {
     track('page_share', { method: 'whatsapp' });
   } else if (href.startsWith('tel:')) {
     track('phone_call_click', { event_category: 'lead' });
