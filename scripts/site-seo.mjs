@@ -14,6 +14,7 @@ const googleAdsTag = `<!-- Google tag (gtag.js) -->
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', '${googleAdsTagId}');
+  gtag('config', 'AW-18615744127', { send_page_view: false });
 </script>
 <!-- End Google tag (gtag.js) -->`;
 

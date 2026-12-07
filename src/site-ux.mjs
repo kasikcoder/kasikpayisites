@@ -97,7 +97,8 @@ document.addEventListener('click', (event) => {
     track(customEvent, { cta_text: (link.textContent || '').trim().slice(0, 60) });
     return;
   }
-  if (href.startsWith('https://wa.me/905355053500')) {
+  if (/^https:\/\/wa\.me\/905355053500(?:[?#]|$)/.test(href)) {
+    track('conversion', { send_to: 'AW-18615744127/MVnyCLuz8MYdEP_s1qxF' });
     track('whatsapp_quote_click', {
       event_category: 'lead',
       cta_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 60),
