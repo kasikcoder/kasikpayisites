@@ -1,6 +1,6 @@
 const storageKey = 'kasik-payi-ads-measurement-v1';
-const adsId = 'AW-18595176341';
-const conversionAccount = 'AW-18615744127';
+const adsId = 'AW-18615744127';
+const previousAdsId = 'AW-18595176341';
 const denied = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -27,7 +27,7 @@ function loadAds() {
   window.gtag('consent', 'update', measurement);
   window.gtag('js', new Date());
   window.gtag('config', adsId);
-  window.gtag('config', conversionAccount, { send_page_view: false });
+  window.gtag('config', previousAdsId);
 
   const script = document.createElement('script');
   script.src = `https://www.googletagmanager.com/gtag/js?id=${adsId}`;

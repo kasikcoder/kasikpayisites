@@ -371,7 +371,9 @@ test('Google Ads is deferred until the visitor grants measurement consent', asyn
   assert.deepEqual(requests, []);
   pick('allow');
   assert.equal(stored, 'allow');
-  assert.equal(requests.length, 1);
+  assert.deepEqual(requests, ['https://www.googletagmanager.com/gtag/js?id=AW-18615744127']);
+  const configurations = Array.from(window.dataLayer).filter(command => command[0] === 'config');
+  assert.deepEqual(configurations.map(command => command[1]), ['AW-18615744127', 'AW-18595176341']);
   const [[, defaultAction, defaults], [, updateAction, grant]] = window.dataLayer;
   assert.equal(defaultAction, 'default');
   assert.equal(defaults.ad_storage, 'denied');
