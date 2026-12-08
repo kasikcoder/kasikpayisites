@@ -341,7 +341,14 @@ test('Google Ads is deferred until the visitor grants measurement consent', asyn
   assert.match(html, /id="kp-ads-consent"[^>]* hidden/);
   assert.match(html, /data-kp-consent-choice="deny"/);
   assert.match(html, /data-kp-consent-choice="allow"/);
-  assert.doesNotMatch(html, /googletagmanager\.com/);
+  const tag = /<script id="kp-ads-tag" type="text\/plain" async src="([^"]+)"><\/script>/;
+  for (const path of Object.keys(pages)) {
+    const page = path === '/' ? html : await read(`${path.slice(1)}index.html`);
+    const [markup, src] = page.split('</head>')[0].match(tag) ?? [];
+    assert.equal(src, 'https://www.googletagmanager.com/gtag/js?id=AW-18615744127', path);
+    assert.doesNotMatch(page.replace(markup, ''), /googletagmanager\.com/, path);
+  }
+  const [, tagSource] = html.match(tag);
 
   const { runInNewContext } = await import('node:vm');
   const code = await readFile(new URL('../src/ads-consent.mjs', import.meta.url), 'utf8');
@@ -356,14 +363,14 @@ test('Google Ads is deferred until the visitor grants measurement consent', asyn
     addEventListener() {},
   };
   const document = {
-    getElementById: () => panel,
+    getElementById: id => id === 'kp-ads-tag' ? { src: tagSource } : panel,
     addEventListener() {},
     createElement: () => ({}),
     head: { append: script => requests.push(script.src) },
   };
   const pick = value => choose({ target: { closest: () => ({ dataset: { kpConsentChoice: value } }) } });
 
-  runInNewContext(code, { document, window });
+  runInNewContext(code, { document, window, URL });
   assert.equal(panel.hidden, false);
   assert.deepEqual(requests, []);
   pick('deny');

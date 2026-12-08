@@ -1,5 +1,6 @@
 const storageKey = 'kasik-payi-ads-measurement-v1';
-const adsId = 'AW-18615744127';
+const tagSource = document.getElementById('kp-ads-tag').src;
+const adsId = new URL(tagSource).searchParams.get('id');
 const previousAdsId = 'AW-18595176341';
 const denied = {
   ad_storage: 'denied',
@@ -30,7 +31,7 @@ function loadAds() {
   window.gtag('config', previousAdsId);
 
   const script = document.createElement('script');
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${adsId}`;
+  script.src = tagSource;
   script.async = true;
   document.head.append(script);
 }

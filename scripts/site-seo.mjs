@@ -6,6 +6,8 @@ import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs
 import { meatMenuPrice, menuMarkup, menuPriceRange, menus, mixedMenuPrice, standardMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
 
 const indexNowKey = 'k4s1kp4y1c4t3r1ng2026b3y0glu34435';
+// The consent module activates this script after the visitor grants permission.
+const adsTag = '<script id="kp-ads-tag" type="text/plain" async src="https://www.googletagmanager.com/gtag/js?id=AW-18615744127"></script>';
 const adsConsentPanel = `<aside id="kp-ads-consent" class="kp-ads-consent" aria-labelledby="kp-ads-consent-title" hidden>
   <h2 id="kp-ads-consent-title">Reklam ölçümü tercihi</h2>
   <p>İzin verirseniz reklamların WhatsApp teklif tıklamalarına katkısını ölçmek için Google Ads çerezleri kullanılır. Tercihinizi sayfanın altından değiştirebilirsiniz. <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google’ın veri kullanımı</a></p>
@@ -530,7 +532,7 @@ export function siteSeo() {
         if (visibleFaqs.length) extra.faqs = visibleFaqs;
         html = html.replace('<!-- page-head -->', () => pageHead(path, page, robots, extra));
         if (robots.startsWith('index,')) {
-          html = html.replace('</head>', '<link rel="stylesheet" href="/src/ads-consent.css"></head>');
+          html = html.replace('</head>', `${adsTag}\n<link rel="stylesheet" href="/src/ads-consent.css"></head>`);
           html = html.replace('</body>', () => `${adsConsentPanel}\n</body>`);
         }
         return html;
