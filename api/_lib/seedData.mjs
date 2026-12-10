@@ -368,7 +368,7 @@ export const DEFAULT_PLATFORMS = [
       globalEntityId: 'YS_TR',
       chainCode: 'KASIKPAYI',
       posVendorId: 'KP-BEYOGLU-01',
-      platformVendorId: '',
+      platformVendorId: 'hnty',
       username: '',
       password: '',
       callbackUrl: 'https://www.kasikpayi.com/api/webhooks/yemeksepeti/catalog-callback',
