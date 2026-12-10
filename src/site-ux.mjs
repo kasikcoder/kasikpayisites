@@ -93,17 +93,18 @@ document.addEventListener('click', (event) => {
   if (!link) return;
   const href = link.getAttribute('href') || '';
   const customEvent = link.getAttribute('data-kp-track');
-  if (customEvent) track(customEvent, { cta_text: (link.textContent || '').trim().slice(0, 60) });
+  if (customEvent) track(customEvent, { cta_text: (link.textContent || '').trim().slice(0, 60), transport_type: 'beacon' });
   if (/^https:\/\/wa\.me\/905355053500(?:[?#]|$)/.test(href)) {
-    track('conversion', { send_to: 'AW-18615744127/MVnyCLuz8MYdEP_s1qxF' });
+    track('conversion', { send_to: 'AW-18615744127/MVnyCLuz8MYdEP_s1qxF', transport_type: 'beacon' });
     if (!customEvent) track('whatsapp_quote_click', {
       event_category: 'lead',
       cta_text: (link.textContent || link.getAttribute('aria-label') || '').trim().slice(0, 60),
+      transport_type: 'beacon',
     });
   } else if (!customEvent && href.startsWith('https://wa.me/?text=')) {
-    track('page_share', { method: 'whatsapp' });
+    track('page_share', { method: 'whatsapp', transport_type: 'beacon' });
   } else if (href.startsWith('tel:')) {
-    track('phone_call_click', { event_category: 'lead' });
+    track('phone_call_click', { event_category: 'lead', transport_type: 'beacon' });
   }
 });
 

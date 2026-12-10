@@ -36,6 +36,7 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.ok(html.includes('<link rel="manifest" href="/manifest.webmanifest">'), path + ' links web app manifest');
     assert.ok(html.includes(`<link rel="alternate" type="application/rss+xml"`), path + ' links RSS feed');
     assert.ok(html.includes(`<link rel="alternate" type="text/plain" title="Kaşık Payı LLM Özeti" href="${origin}/llms.txt">`), path + ' links llms.txt');
+    assert.ok(html.includes(`<link rel="alternate" type="text/plain" title="Kaşık Payı Tam Bilgi Tabanı" href="${origin}/llms-full.txt">`), path + ' links llms-full.txt');
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1], canonical);
     assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
     assert.equal(html.match(/<h1(?=[\s>])/g)?.length, 1);
@@ -46,9 +47,12 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     const byType = Object.fromEntries(schema['@graph'].map(entity => [entity['@type'], entity]));
     assert.equal(byType.FoodEstablishment['@id'], origin + '/#isletme');
+    assert.equal(byType.FoodEstablishment.additionalType, 'https://www.wikidata.org/wiki/Q41958');
+    assert.ok(byType.FoodEstablishment.paymentAccepted);
     assert.equal(byType.FoodEstablishment.address.postalCode, '34435');
     assert.ok(byType.FoodEstablishment.priceRange);
     assert.ok(byType.FoodEstablishment.geo?.latitude && byType.FoodEstablishment.geo?.longitude);
+    assert.ok(byType.FoodEstablishment.areaServed.some(area => area['@type'] === 'GeoCircle'));
     assert.equal(byType.FoodEstablishment.potentialAction?.['@type'], 'OrderAction');
     assert.equal(byType.WebSite.potentialAction?.['@type'], 'SearchAction');
     assert.equal(byType.WebSite.potentialAction?.target?.urlTemplate, `${origin}${blogPath}?q={search_term_string}`);
@@ -56,6 +60,7 @@ test('built pages expose matching canonical URLs, titles and structured data in 
     assert.equal(webpage.url, canonical);
     assert.equal(webpage.description, page.description);
     assert.ok(webpage.dateModified, path + ' exposes WebPage.dateModified');
+    assert.equal(webpage.speakable?.['@type'], 'SpeakableSpecification', path + ' exposes SpeakableSpecification');
     assert.ok(byType.FoodEstablishment.areaServed.some(area => area.name === 'Taksim'));
     assert.equal(webpage.primaryImageOfPage.contentUrl, page.image.url);
     const [, srcset, sizes] = html.match(/rel="preload" as="image" type="image\/webp" imagesrcset="([^"]+)" imagesizes="([^"]+)"/);
@@ -211,7 +216,7 @@ test('sitemap, robots, llms, RSS, manifest, IndexNow and branded 404 stay in syn
   assert.deepEqual(urls, Object.keys(pages).map(path => origin + path));
   assert.equal(lastmods.length, urls.length, 'every sitemap URL exposes lastmod');
   assert.equal(lastmods[urls.indexOf(origin + blogPath)], latestBlogDate, 'hub lastmod follows its latest guide');
-  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User', 'Meta-ExternalAgent']) {
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User', 'Meta-ExternalAgent', 'Amazonbot', 'YouBot']) {
     assert.match(robots, new RegExp(`User-agent: ${bot}\\nAllow: /`));
   }
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
@@ -221,6 +226,7 @@ test('sitemap, robots, llms, RSS, manifest, IndexNow and branded 404 stay in syn
   assert.ok(llms.includes(`${origin}/llms-full.txt`));
   assert.ok(llms.includes('Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul'));
   assert.ok(llmsFull.includes('Tam Bilgi Tabanı'));
+  assert.ok(llmsFull.includes('Hizmet Sayfaları Sık Sorulan Sorular'));
   assert.match(feed, /<rss version="2\.0"/);
   assert.equal(JSON.parse(manifest).short_name, 'Kaşık Payı');
   assert.equal(indexNow.trim(), indexNowKey);
@@ -297,6 +303,8 @@ test('blog guides are linked from their service and hub and have crawlable artic
     assert.match(html, /<article class="kp-blog-article"[^>]*>[\s\S]*<h2\b[^>]*>[\s\S]*<\/article>/);
     assert.doesNotMatch(html, /<script[^>]+src="\/runtime\//, post.path + ' never loads Framer runtime JS');
     assert.ok(article.wordCount > 100, post.path + ' exposes BlogPosting.wordCount');
+    assert.ok(article.datePublished, post.path + ' exposes BlogPosting.datePublished');
+    assert.ok(article.abstract, post.path + ' exposes BlogPosting.abstract');
     assert.ok(html.includes('<nav class="kp-toc"'), post.path + ' renders Table of Contents');
     assert.ok(html.includes('class="kp-read-progress"'), post.path + ' renders CSS scroll progress bar');
     assert.ok(html.includes('class="kp-share-bar"'), post.path + ' renders team share bar');
@@ -336,59 +344,55 @@ test('blog guides are linked from their service and hub and have crawlable artic
   }
 });
 
-test('Google Ads is deferred until the visitor grants measurement consent', async () => {
+test('Google Ads uses Consent Mode v2 (Advanced) with denied defaults until consent', async () => {
   const html = await read('index.html');
   assert.match(html, /id="kp-ads-consent"[^>]* hidden/);
   assert.match(html, /data-kp-consent-choice="deny"/);
   assert.match(html, /data-kp-consent-choice="allow"/);
-  const tag = /<script id="kp-ads-tag" type="text\/plain" async src="([^"]+)"><\/script>/;
+  const initTag = /<script id="kp-ads-consent-init">([^<]+)<\/script>/;
+  const tag = /<script id="kp-ads-tag" async src="([^"]+)"><\/script>/;
   for (const path of Object.keys(pages)) {
     const page = path === '/' ? html : await read(`${path.slice(1)}index.html`);
-    const [markup, src] = page.split('</head>')[0].match(tag) ?? [];
+    const head = page.split('</head>')[0];
+    const [, initCode] = head.match(initTag) ?? [];
+    const [, src] = head.match(tag) ?? [];
+    assert.ok(initCode?.includes("gtag('consent','default',{ad_storage:'denied'"), path + ' sets denied consent default');
+    assert.ok(initCode?.includes("gtag('set','ads_data_redaction',true)"), path + ' enables ads_data_redaction');
+    assert.ok(initCode?.includes("gtag('config','AW-18615744127')"), path + ' configures active Ads tag');
     assert.equal(src, 'https://www.googletagmanager.com/gtag/js?id=AW-18615744127', path);
-    assert.doesNotMatch(page.replace(markup, ''), /googletagmanager\.com/, path);
   }
-  const [, tagSource] = html.match(tag);
 
   const { runInNewContext } = await import('node:vm');
   const code = await readFile(new URL('../src/ads-consent.mjs', import.meta.url), 'utf8');
-  const requests = [];
+  const calls = [];
   let stored = null;
   let choose;
-  let reloads = 0;
   const panel = { hidden: true, addEventListener: (type, listener) => { choose = listener; } };
   const window = {
     localStorage: { getItem: () => stored, setItem: (_, value) => { stored = value; } },
-    location: { reload: () => { reloads++; } },
+    gtag: (...args) => calls.push(args),
     addEventListener() {},
   };
   const document = {
-    getElementById: id => id === 'kp-ads-tag' ? { src: tagSource } : panel,
+    getElementById: id => id === 'kp-ads-consent' ? panel : null,
     addEventListener() {},
-    createElement: () => ({}),
-    head: { append: script => requests.push(script.src) },
   };
   const pick = value => choose({ target: { closest: () => ({ dataset: { kpConsentChoice: value } }) } });
 
-  runInNewContext(code, { document, window, URL });
+  runInNewContext(code, { document, window });
   assert.equal(panel.hidden, false);
-  assert.deepEqual(requests, []);
+  assert.deepEqual(calls, []);
   pick('deny');
   assert.equal(stored, 'deny');
-  assert.deepEqual(requests, []);
+  assert.equal(calls.at(-1)[0], 'consent');
+  assert.equal(calls.at(-1)[1], 'update');
+  assert.equal(calls.at(-1)[2].ad_storage, 'denied');
   pick('allow');
   assert.equal(stored, 'allow');
-  assert.deepEqual(requests, ['https://www.googletagmanager.com/gtag/js?id=AW-18615744127']);
-  const configurations = Array.from(window.dataLayer).filter(command => command[0] === 'config');
-  assert.deepEqual(configurations.map(command => command[1]), ['AW-18615744127', 'AW-18595176341']);
-  const [[, defaultAction, defaults], [, updateAction, grant]] = window.dataLayer;
-  assert.equal(defaultAction, 'default');
-  assert.equal(defaults.ad_storage, 'denied');
-  assert.equal(updateAction, 'update');
-  assert.equal(grant.ad_storage, 'granted');
-  assert.equal(grant.ad_personalization, 'denied');
+  assert.equal(calls.at(-1)[2].ad_storage, 'granted');
+  assert.equal(calls.at(-1)[2].ad_user_data, 'granted');
+  assert.equal(calls.at(-1)[2].ad_personalization, 'denied');
   pick('deny');
   assert.equal(stored, 'deny');
-  assert.equal(window.gtag, undefined);
-  assert.equal(reloads, 1);
+  assert.equal(calls.at(-1)[2].ad_storage, 'denied');
 });

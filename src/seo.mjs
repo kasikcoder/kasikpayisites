@@ -18,7 +18,7 @@ const image = (file, width, height, alt) => ({
   alt,
 });
 
-const siteUpdatedAt = '2026-11-30';
+const siteUpdatedAt = '2026-12-08';
 
 const servicePages = {
   '/': {
@@ -26,7 +26,7 @@ const servicePages = {
     title: 'İstanbul Catering ve Sıcak Yemek | Kaşık Payı',
     description: 'Beyoğlu mutfağımızdan İstanbul’a 3–50 kişilik sıcak ofis, toplantı ve davet yemeği. Örnek menüleri inceleyin, adresinize teklif alın.',
     image: image('kasik-payi-hero.webp', 1100, 733, 'Kaşık Payı mutfağında sıcak yemek hazırlanıyor'),
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-08',
   },
   '/taksim-beyoglu-catering/': {
     label: 'Taksim ve Beyoğlu’nda catering',
@@ -34,7 +34,7 @@ const servicePages = {
     description: 'Taksim, Talimhane, Şişhane, Karaköy, Galata ve Cihangir’de 3–50 kişilik yemek teslimatını planlayın. Açık adresinize göre uygunluk ve saat için teklif alın.',
     image: image('kp-hikaye-sofra-1024.webp', 1024, 1024, 'Izgara tavuk, pilav, çorba ve mezelerden oluşan Kaşık Payı sofrası'),
     serviceType: 'Taksim ve Beyoğlu’nda catering ve toplu yemek teslimatı',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-08',
   },
   '/ofis-yemegi/': {
     label: 'Ofis yemeği',
@@ -42,7 +42,7 @@ const servicePages = {
     description: 'Beyoğlu mutfağından İstanbul ofislerine 3–50 kişilik sıcak öğle yemeği. Tek günlük deneme, seçili iş günlerinde düzenli teslimat ve aylık fatura seçeneği.',
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı ofis menüsünden ızgara tavuk ve bulgur pilavı'),
     serviceType: 'Günlük ve düzenli ofis yemeği teslimatı',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-08',
   },
   [corporatePath]: {
     label: 'Kurumsal catering',
@@ -50,15 +50,15 @@ const servicePages = {
     description: `İstanbul’da 3–50 kişilik şirketler için kurumsal catering: ${menuPriceRange} TL 4 kap sıcak menüler, tek günlük deneme, adrese teslimat ve aylık fatura.`,
     image: image('kp-neden-mutfak-1024.webp', 1024, 1024, 'Kaşık Payı mutfağında kurumsal ofis yemeği ve ızgara tavuk hazırlanıyor'),
     serviceType: 'Kurumsal catering ve şirket yemeği hizmeti',
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-08',
   },
   '/etkinlik-catering/': {
     label: 'Toplantı ve davet catering’i',
-    title: 'İstanbul Toplantı, Doğum Günü ve Davet Catering | Kaşık Payı',
+    title: 'İstanbul Toplantı ve Davet Catering | Kaşık Payı',
     description: 'Taksim, Beyoğlu ve İstanbul’da 3–50 kişilik toplantı, söz, nişan, doğum günü ve özel davet catering’i. Sıcak yemek ve ikram menüleri için teklif alın.',
     image: image('kp-rehber-davet.webp', 760, 760, 'Kaşık Payı etkinlik sofrasında ızgara tavuk, bulgur pilavı ve mezeler'),
     serviceType: 'Toplantı, doğum günü ve özel davet catering’i',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-08',
   },
   [menuPath]: {
     label: 'Catering menüleri',
@@ -66,7 +66,7 @@ const servicePages = {
     description: `Kişi başı ${menuPriceRange} TL örnek catering menülerini karşılaştırın: mercimek çorbası, ızgara tavuk, tavuk pirzola ve kıymalı barut tava. 3–50 kişilik teklif.`,
     image: image('kp-rehber-menu.webp', 760, 760, 'Izgara tavuk ve bulgur pilavından oluşan Kaşık Payı menüsü'),
     type: 'menu',
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-08',
   },
   [calculatorPath]: {
     label: 'Catering fiyat hesaplama',
@@ -74,7 +74,7 @@ const servicePages = {
     description: `3–50 kişilik ofis, toplantı ve davet bütçesini hesaplayın. ${menuPriceRange} TL örnek menüleri KDV dahil görün ve yemek kartı bütçesiyle karşılaştırın.`,
     image: image('kp-rehber-menu.webp', 760, 760, 'Kaşık Payı 4 kap örnek ofis yemeği menüsü'),
     type: 'tool',
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-08',
   },
   [aboutPath]: {
     label: 'Kaşık Payı hakkında',
@@ -118,9 +118,17 @@ const serviceAreas = [
   { '@type': 'Place', name: 'Levent', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beşiktaş' } },
   { '@type': 'Place', name: 'Etiler', containedInPlace: { '@type': 'AdministrativeArea', name: 'Beşiktaş' } },
   { '@type': 'Place', name: 'Maslak', containedInPlace: { '@type': 'AdministrativeArea', name: 'Sarıyer' } },
+  { '@type': 'AdministrativeArea', name: 'Kağıthane', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
+  { '@type': 'Place', name: 'Mecidiyeköy', containedInPlace: { '@type': 'AdministrativeArea', name: 'Şişli' } },
+  { '@type': 'Place', name: 'Fulya', containedInPlace: { '@type': 'AdministrativeArea', name: 'Şişli' } },
   { '@type': 'AdministrativeArea', name: 'Fatih', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
   { '@type': 'AdministrativeArea', name: 'Kadıköy', containedInPlace: { '@type': 'City', name: 'İstanbul' } },
   { '@type': 'City', name: 'İstanbul' },
+  {
+    '@type': 'GeoCircle',
+    geoMidpoint: { '@type': 'GeoCoordinates', latitude: 41.036451, longitude: 28.983029 },
+    geoRadius: 15000,
+  },
 ];
 
 export function structuredData(path, page, extra = {}) {
@@ -158,6 +166,7 @@ export function structuredData(path, page, extra = {}) {
       {
         '@type': 'FoodEstablishment',
         '@id': businessId,
+        additionalType: 'https://www.wikidata.org/wiki/Q41958',
         name: brand,
         alternateName: 'Kaşıkpayı Catering',
         slogan: 'Her gün taze, ev yemeği tadında ofis ve davet yemekleri',
@@ -169,13 +178,17 @@ export function structuredData(path, page, extra = {}) {
         servesCuisine: ['Türk mutfağı', 'Ev yemekleri'],
         priceRange,
         currenciesAccepted: 'TRY',
+        paymentAccepted: 'Nakit, Kredi Kartı, Havale/EFT, Kurumsal Aylık Fatura',
         knowsAbout: [
           'Ofis yemeği',
           'Kurumsal catering',
+          'Şirket yemeği aboneliği',
+          'Toplu yemek fiyatları 2026',
           'Butik catering',
           'Taşıma yemek hizmeti',
           'Personel yemeği',
           'Kutu yemek (box menü)',
+          'Ajans ve startup ofis yemeği',
           'Catering fiyat hesaplama',
           'Toplu ev yemeği siparişi',
           '4 çeşit tabldot yemek',
@@ -268,12 +281,14 @@ export function structuredData(path, page, extra = {}) {
           height: page.image.height,
           caption: page.image.alt,
         },
-        ...((article || page.serviceType || menu || about || tool) && {
-          speakable: {
-            '@type': 'SpeakableSpecification',
-            cssSelector: article ? ['h1', '.kp-blog-heading p'] : ['h1', '.kp-service-hero p'],
-          },
-        }),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: home
+            ? ['h1', '#teslimat-bolgeleri p', '#sik-sorulan-sorular summary', '#sik-sorulan-sorular p']
+            : article
+              ? ['h1', '.kp-blog-heading p']
+              : ['h1', '.kp-service-hero p', '.kp-tldr'],
+        },
         mainEntity: {
           '@id': home || about
             ? businessId
@@ -337,6 +352,7 @@ export function structuredData(path, page, extra = {}) {
         articleSection: topicObj.title,
         about: { '@id': origin + topicObj.service + '#hizmet' },
         description: page.description,
+        ...(page.introduction && { abstract: page.introduction }),
         inLanguage: 'tr',
         isAccessibleForFree: true,
         ...(page.publishedAt && { datePublished: page.publishedAt }),
@@ -370,6 +386,7 @@ export function structuredData(path, page, extra = {}) {
         hasMenuSection: menus.map(({ price, dishes }, index) => ({
           '@type': 'MenuSection',
           name: 'Menü ' + (index + 1),
+          description: `4 kap sıcak ofis ve davet menüsü (${dishes.join(', ')}) — kişi başı ${price} TL örnek fiyat`,
           offers: {
             '@type': 'Offer',
             price,

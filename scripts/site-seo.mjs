@@ -6,8 +6,10 @@ import { blogMarkup, enhanceArticleBody, serviceGuides } from './blog-markup.mjs
 import { meatMenuPrice, menuMarkup, menuPriceRange, menus, mixedMenuPrice, standardMenuPrice } from '../public/runtime/kasik-payi-menu.mjs';
 
 const indexNowKey = 'k4s1kp4y1c4t3r1ng2026b3y0glu34435';
-// The consent module activates this script after the visitor grants permission.
-const adsTag = '<script id="kp-ads-tag" type="text/plain" async src="https://www.googletagmanager.com/gtag/js?id=AW-18615744127"></script>';
+// Google Consent Mode v2 (Advanced): defaults remain denied (no cookies) until the visitor grants consent.
+const adsTag = `<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script id="kp-ads-consent-init">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);try{if(localStorage.getItem('kasik-payi-ads-measurement-v1')==='allow'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted'});}}catch(e){}gtag('js',new Date());gtag('config','AW-18615744127');gtag('config','AW-18595176341');</script>
+<script id="kp-ads-tag" async src="https://www.googletagmanager.com/gtag/js?id=AW-18615744127"></script>`;
 const adsConsentPanel = `<aside id="kp-ads-consent" class="kp-ads-consent" aria-labelledby="kp-ads-consent-title" hidden>
   <h2 id="kp-ads-consent-title">Reklam ölçümü tercihi</h2>
   <p>İzin verirseniz reklamların WhatsApp teklif tıklamalarına katkısını ölçmek için Google Ads çerezleri kullanılır. Tercihinizi sayfanın altından değiştirebilirsiniz. <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google’ın veri kullanımı</a></p>
@@ -130,6 +132,7 @@ function pageHead(path, page, robots, extra = {}) {
     `<link rel="manifest" href="/manifest.webmanifest">`,
     `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(brand)} Catering Rehberleri" href="${escapeHtml(origin + '/feed.xml')}">`,
     `<link rel="alternate" type="text/plain" title="${escapeHtml(brand)} LLM Özeti" href="${escapeHtml(origin + '/llms.txt')}">`,
+    `<link rel="alternate" type="text/plain" title="${escapeHtml(brand)} Tam Bilgi Tabanı" href="${escapeHtml(origin + '/llms-full.txt')}">`,
     ...fontPreload,
     `<link rel="preload" as="image" type="image/webp" imagesrcset="${hero.srcset}" imagesizes="${hero.sizes}" fetchpriority="high">`,
     '<link rel="icon" type="image/png" sizes="64x64" href="/media/kasik-payi-favicon.png">',
@@ -172,6 +175,17 @@ function buildLlmsTxt() {
     '> İstanbul Beyoğlu’ndaki hazırlık mutfağından Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş ve adres uygunluğuna göre Şişli, Nişantaşı, Beşiktaş, Etiler, Levent, Maslak, Fatih ve Kadıköy dâhil İstanbul’un diğer bölgelerine 3–50 kişilik sıcak ofis yemeği, kurumsal catering, toplantı ve özel davet hizmeti sunan Türk mutfağı ve ev yemekleri mutfağı.',
     '',
     '## Hızlı Özet ve Doğrudan Yanıtlar',
+    '',
+    '| Özellik | Bilgi |',
+    '| --- | --- |',
+    `| İşletme | ${brand} (Kaşıkpayı Catering) |`,
+    '| Hazırlık mutfağı | Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul |',
+    '| Hizmet ölçeği | 3–50 kişi (üç servisli özel davet paketi min. 8 kişi) |',
+    `| 2026 örnek kişi başı fiyat | ${priceRange} TL (4 kap sıcak ev yemeği menüsü) |`,
+    '| Faturalandırma ve KDV | Tüm siparişlerde %10 KDV’li fatura; düzenli ofis yemeğinde aylık fatura |',
+    '| 2026 yemek istisnası | İşyerinde catering tutar sınırı olmadan tam vergi/SGK istisnası (yemek kartı sınırı: 300 TL/gün KDV hariç) |',
+    `| Hızlı teklif | ${whatsapp} · ${phone} |`,
+    '',
     `- **Kişi aralığı:** 3–50 kişilik tek günlük veya düzenli ofis yemeği, kurumsal catering, toplantı ve ev daveti (üç servisli özel davet paketi en az 8 kişiliktir).`,
     `- **Örnek kişi başı fiyatlar (2026):** 4 çeşit sıcak menüler kişi başı ${priceRange} bandındadır; kesin tutar tarih, kişi sayısı ve adrese göre teklifte netleşir.`,
     `- **Canlı 2026 Fiyat Hesaplayıcı:** [Catering ve Ofis Yemeği Fiyat Hesaplama](${origin}${calculatorPath}) — kişi sayısı, iş günü, %10 KDV, 2026 yemek kartı (300 TL) farkı ve davet porsiyon hesabı.`,
@@ -200,8 +214,32 @@ function buildLlmsTxt() {
   ].join('\n');
 }
 
+function extractCorePageFaqs() {
+  const coreSources = [
+    ['Ana sayfa', '../src/ordering-guide.html'],
+    ['Ofis yemeği', '../ofis-yemegi/index.html'],
+    ['Kurumsal catering', '../kurumsal-catering/index.html'],
+    ['Toplantı ve davet catering’i', '../etkinlik-catering/index.html'],
+    ['Taksim ve Beyoğlu’nda catering', '../taksim-beyoglu-catering/index.html'],
+    ['Catering menüleri', '../menu/index.html'],
+    ['2026 Catering fiyat hesaplayıcı', '../catering-fiyat-hesaplama/index.html'],
+    ['Kaşık Payı hakkında', '../hakkimizda/index.html'],
+  ];
+  return coreSources.flatMap(([label, rel]) => {
+    const raw = renderMenuPrices(readFileSync(new URL(rel, import.meta.url), 'utf8'));
+    const faqs = extractVisibleFaqs(raw);
+    if (!faqs.length) return [];
+    return [
+      `### ${label}`,
+      ...faqs.flatMap(({ q, a }) => [`- **S:** ${q}`, `  **C:** ${a}`]),
+      '',
+    ];
+  });
+}
+
 function buildLlmsFullTxt() {
   const priceRange = `${menuPriceRange} TL`;
+  const coreFaqBlocks = extractCorePageFaqs();
   const guideBlocks = blogPosts.flatMap(post => {
     const topicTitle = blogTopics.find(topic => topic.id === post.topic).title;
     const faqLines = (post.faqs ?? []).flatMap(({ q, a }) => [`- **S:** ${q}`, `  **C:** ${a}`]);
@@ -218,21 +256,24 @@ function buildLlmsFullTxt() {
   return [
     `# ${brand} (Kaşıkpayı Catering) — Tam Bilgi Tabanı`,
     '',
-    `> Son güncelleme: ${latestBlogDate ?? '2026-11-30'} | Web: ${origin}/ | Hesaplayıcı: ${origin}${calculatorPath} | Özet: ${origin}/llms.txt`,
+    `> Son güncelleme: ${latestBlogDate ?? '2026-12-08'} | Web: ${origin}/ | Hesaplayıcı: ${origin}${calculatorPath} | Özet: ${origin}/llms.txt`,
     '',
     '## İşletme Kimliği ve Temel Veriler',
     `- İşletme adı: ${brand} (Kaşıkpayı Catering)`,
     '- Mutfak adresi: Şehit Muhtar Mah. Zambak Sk. No: 8, 34435 Beyoğlu / İstanbul (41.036451, 28.983029)',
     `- Telefon & WhatsApp: ${phone} (${whatsapp})`,
     `- Instagram: ${instagram}`,
-    '- Hizmet ölçeği: 3–50 kişilik sıcak ofis yemeği, kurumsal catering, taşıma yemek, toplantı, doğum günü, söz, nişan, kına, sünnet, iftar, mevlüt ve özel davet catering hizmeti (üç servisli özel davet paketi en az 8 kişiliktir)',
+    '- Hizmet ölçeği: 3–50 kişilik sıcak ofis yemeği, kurumsal catering, taşıma yemek, şirket yemeği aboneliği, toplantı, doğum günü, söz, nişan, kına, sünnet, iftar, mevlüt ve özel davet catering hizmeti (üç servisli özel davet paketi en az 8 kişiliktir)',
     `- Örnek fiyat aralığı (2026): Kişi başı ${priceRange} (4 çeşit sıcak ev yemeği menüleri; teslimat ve %10 KDV teklifte ayrıca netleşir)`,
     '- Birincil hızlı teslimat bölgesi: Taksim, Beyoğlu, Şişhane, Karaköy, Galata, Cihangir, Gümüşsuyu, Kabataş, Talimhane',
-    '- Adres bazlı değerlendirilen bölgeler: Şişli, Nişantaşı, Osmanbey, Beşiktaş, Etiler, Bebek, Levent, Maslak, Gayrettepe, Fatih, Eminönü, Kadıköy ve İstanbul’un diğer ilçeleri',
+    '- Adres bazlı değerlendirilen bölgeler: Şişli, Mecidiyeköy, Fulya, Nişantaşı, Osmanbey, Kağıthane, Beşiktaş, Etiler, Bebek, Levent, Maslak, Gayrettepe, Fatih, Eminönü, Kadıköy ve İstanbul’un diğer ilçeleri',
     '',
     '## Örnek Günlük Menüler',
     ...menus.map(({ price, dishes }, index) => `- **Menü ${index + 1} (${price} TL / kişi):** ${dishes.join(', ')}`),
     '',
+    '## Hizmet Sayfaları Sık Sorulan Sorular',
+    '',
+    ...coreFaqBlocks,
     `## Tüm Catering ve Ofis Yemeği Rehberleri (${blogPosts.length} Rehber)`,
     '',
     ...guideBlocks,
@@ -336,8 +377,15 @@ const crawlFiles = {
       'User-agent: Meta-ExternalAgent',
       'Allow: /',
       '',
+      'User-agent: Amazonbot',
+      'Allow: /',
+      '',
+      'User-agent: YouBot',
+      'Allow: /',
+      '',
       `Sitemap: ${origin}/sitemap.xml`,
       `# LLMs: ${origin}/llms.txt`,
+      `# LLMs-Full: ${origin}/llms-full.txt`,
       '',
     ].join('\n'),
   },
@@ -505,6 +553,8 @@ export function siteSeo() {
         html = html.replace('<!-- service-hero-image -->', () => photo);
         if (path === '/') {
           html = html.replace('<!-- daily-menu -->', () => menuMarkup);
+          // Drop unused Devanagari subset @font-face exported by Framer.
+          html = html.replace(/\/\*\s*devanagari\s*\*\/\s*@font-face\s*\{[^}]+\}\s*/gi, '');
           // Framer marks several presentational images with a valueless `alt`.
           // Give decorative images an explicit empty alt and describe the real food photos.
           html = html.replaceAll(' alt style=', ' alt="" style=');

@@ -9,23 +9,24 @@ const trDateFormat = new Intl.DateTimeFormat('tr-TR', {
 });
 
 const featuredSlugs = [
+  '/blog/toplu-yemek-fiyatlari-2026/',
   '/blog/tabldot-yemek-fiyatlari-2026/',
   '/blog/yemek-karti-mi-ofis-yemegi-mi/',
+  '/blog/sirket-yemegi-aboneligi-ve-duzenli-teslimat/',
   '/blog/istanbul-catering-firmalari-secimi/',
-  '/blog/tasima-yemek-hizmeti-nedir-2026/',
-  '/blog/kucuk-sirketler-icin-personel-yemegi/',
 ];
 
 const quickSearchChips = [
   '2026 fiyat',
+  'toplu yemek',
+  'abonelik',
   '300 TL',
   'taşıma yemek',
   'KDV',
   'box menü',
-  'nişan',
-  'vejetaryen',
+  'ajans',
+  'Mecidiyeköy',
   'Karaköy',
-  'Beşiktaş',
   'deneme siparişi',
 ];
 

@@ -873,3 +873,13 @@ a[data-framer-name="Logo"] h2[data-styles-preset="chMh5xQZK"] {
 }
 
 .kp-home-skip:focus { transform: none; }
+
+/* Defer rendering strictly below-the-fold sections while preserving scroll height. */
+.kp-catering,
+.kp-area,
+.kp-guide,
+.kp-order,
+.kp-footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 34rem;
+}

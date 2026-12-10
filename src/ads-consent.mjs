@@ -1,7 +1,4 @@
 const storageKey = 'kasik-payi-ads-measurement-v1';
-const tagSource = document.getElementById('kp-ads-tag').src;
-const adsId = new URL(tagSource).searchParams.get('id');
-const previousAdsId = 'AW-18595176341';
 const denied = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -20,36 +17,26 @@ function savedChoice() {
   }
 }
 
-function loadAds() {
-  if (window.gtag) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('consent', 'default', denied);
-  window.gtag('consent', 'update', measurement);
-  window.gtag('js', new Date());
-  window.gtag('config', adsId);
-  window.gtag('config', previousAdsId);
-
-  const script = document.createElement('script');
-  script.src = tagSource;
-  script.async = true;
-  document.head.append(script);
+function applyConsent(choice) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', choice === 'allow' ? measurement : denied);
+  }
 }
 
 const choice = savedChoice();
-if (choice === 'allow') loadAds();
-panel.hidden = choice !== null;
+if (choice) applyConsent(choice);
+if (panel) panel.hidden = choice !== null;
 
 let settingsTrigger;
 document.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-kp-consent-settings]');
-  if (!trigger) return;
+  if (!trigger || !panel) return;
   settingsTrigger = trigger;
   panel.hidden = false;
-  panel.querySelector('button').focus();
+  panel.querySelector('button')?.focus();
 });
 
-panel.addEventListener('click', (event) => {
+panel?.addEventListener('click', (event) => {
   const button = event.target.closest('[data-kp-consent-choice]');
   if (!button) return;
   const value = button.dataset.kpConsentChoice;
@@ -60,18 +47,12 @@ panel.addEventListener('click', (event) => {
   }
   panel.hidden = true;
   settingsTrigger?.focus();
-  if (value === 'allow') {
-    loadAds();
-  } else if (window.gtag) {
-    window.gtag('consent', 'update', denied);
-    window.gtag = undefined;
-    window.location.reload();
-  }
+  applyConsent(value);
 });
 
 window.addEventListener('storage', (event) => {
-  if (event.key !== storageKey || event.newValue !== 'deny' || !window.gtag) return;
-  window.gtag('consent', 'update', denied);
-  window.gtag = undefined;
-  window.location.reload();
+  if (event.key !== storageKey) return;
+  if (event.newValue === 'allow' || event.newValue === 'deny') {
+    applyConsent(event.newValue);
+  }
 });
