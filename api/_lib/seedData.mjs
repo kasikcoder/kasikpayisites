@@ -403,9 +403,9 @@ export const DEFAULT_PLATFORMS = [
     roundingMode: 'nearest_5',
     config: {
       environment: 'test',
-      storeId: '',
-      storeGroupId: '',
-      menuId: '',
+      storeId: '23000000233601',
+      storeGroupId: '87269',
+      menuId: '119612',
       apiKey: '',
       secretKey: '',
       aesAlgorithm: 'aes-256-cbc',
