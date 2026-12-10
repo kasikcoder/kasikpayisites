@@ -337,9 +337,13 @@ const crawlFiles = {
     body: [
       'User-agent: *',
       'Allow: /',
+      'Disallow: /kp-yonetim/',
+      'Disallow: /api/',
       '',
       'User-agent: GPTBot',
       'Allow: /',
+      'Disallow: /kp-yonetim/',
+      'Disallow: /api/',
       '',
       'User-agent: OAI-SearchBot',
       'Allow: /',

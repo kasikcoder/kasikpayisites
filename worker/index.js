@@ -22,7 +22,17 @@ export default {
         return Response.redirect(destination, 301);
       }
 
-      if (isProductionHost) return env.ASSETS.fetch(request);
+      if (isProductionHost) {
+        const res = await env.ASSETS.fetch(request);
+        if (requestUrl.pathname.startsWith("/kp-yonetim") || requestUrl.pathname.startsWith("/api")) {
+          const headers = new Headers(res.headers);
+          headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex");
+          headers.set("X-Frame-Options", "DENY");
+          headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+          return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+        }
+        return res;
+      }
     }
 
     // Retain the app-shell fallback for preview hosts used by the Sites prototype.

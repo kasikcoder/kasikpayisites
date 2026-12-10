@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Kaşık Payı — Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="/kp-media/logo.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Pre-Authentication Login Gate -->
+  <main id="login-screen" class="login-screen" aria-labelledby="login-heading">
+    <section class="login-card">
+      <div class="login-brand">
+        <img src="/kp-media/logo.png" alt="Kaşık Payı logosu" class="brand-logo" width="48" height="48">
+        <div class="brand-copy">
+          <h1 id="login-heading">Kaşık Payı Yönetim Girişi</h1>
+          <p class="brand-subtitle">Menü, platform ve güvenlik duvarı yönetim merkezi</p>
+        </div>
+      </div>
+
+      <div id="auth-check-status" class="auth-check-status" role="status" aria-live="polite">
+        Mevcut oturum kontrol ediliyor…
+      </div>
+
+      <div id="login-error-box" class="login-error-box" role="alert" hidden></div>
+
+      <form id="login-form" class="login-form" method="post" novalidate>
+        <div class="field">
+          <label for="login-username">Kullanıcı Adı <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="login-username"
+            name="username"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            minlength="2"
+            data-error="login-username-error"
+          >
+          <span id="login-username-error" class="error-msg">Lütfen en az 2 karakterlik kullanıcı adınızı girin.</span>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Şifre <span aria-hidden="true">*</span></label>
+          <div class="secret-input-row">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              minlength="1"
+              data-error="login-password-error"
+            >
+            <button
+              type="button"
+              id="login-password-toggle"
+              class="btn btn-secondary"
+              aria-pressed="false"
+              aria-label="Şifreyi göster"
+              aria-describedby="login-password-toggle-hint"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path>
+              </svg>
+            </button>
+          </div>
+          <span id="login-password-toggle-hint" class="visually-hidden">Uyarı: Bu işlem şifreyi ekranda görünür hale getirir.</span>
+          <span id="login-password-error" class="error-msg">Lütfen şifrenizi girin.</span>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg login-submit-btn">
+          Giriş Yap
+        </button>
+      </form>
+
+      <p class="login-security-note">
+        Bu panel arama motorlarına kapalıdır ve WAF, hız sınırı ve oturum doğrulaması ile korunur.
+      </p>
+    </section>
+  </main>
+
+  <!-- Authenticated Admin Shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="/kp-media/logo.png" alt="Kaşık Payı logosu" class="brand-logo" width="44" height="44">
+        <div class="brand-copy">
+          <h1>Kaşık Payı Menü Merkezi</h1>
+          <p class="brand-subtitle">Yemeksepeti, Trendyol Go ve Migros Yemek güvenli yönetim paneli</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="topbar-user-pill" class="status-pill status-pill--neutral" aria-label="Oturum kullanıcısı">
+          <span id="topbar-user-text">Yönetici</span>
+        </div>
+        <div id="topbar-storage-pill" class="status-pill status-pill--pending" aria-label="Depolama kalıcılığı">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="topbar-storage-text">Geçici Sunucu Belleği</span>
+        </div>
+        <div id="topbar-sync-pill" class="status-pill status-pill--neutral" aria-live="off">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="topbar-sync-text">Veriler yükleniyor…</span>
+        </div>
+        <button type="button" id="btn-refresh-all" class="btn btn-secondary">
+          <span aria-hidden="true">↻</span>
+          <span>Yenile</span>
+        </button>
+        <button type="button" id="btn-logout" class="btn btn-soft-danger">
+          <span>Çıkış Yap</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" aria-label="Menü merkezi bölümleri">
+      <div role="tablist" aria-label="Menü yönetimi görünümleri" class="main-tablist">
+        <button type="button" role="tab" id="tab-menu" aria-selected="true" tabindex="0" data-tab="menu">
+          Menü &amp; Fiyat Matrisi
+        </button>
+        <button type="button" role="tab" id="tab-publish" aria-selected="false" tabindex="-1" data-tab="publish">
+          <span>Yayın Merkezi</span>
+          <span id="tab-publish-badge" class="tab-badge num" hidden>0</span>
+        </button>
+        <button type="button" role="tab" id="tab-platforms" aria-selected="false" tabindex="-1" data-tab="platforms">
+          Platform Bağlantıları &amp; Kurallar
+        </button>
+        <button type="button" role="tab" id="tab-history" aria-selected="false" tabindex="-1" data-tab="history">
+          Geçmiş &amp; Webhook Logları
+        </button>
+        <button type="button" role="tab" id="tab-security" aria-selected="false" tabindex="-1" data-tab="security">
+          Güvenlik &amp; Güvenlik Duvarı
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content" class="app-main">
+      <div id="global-banner" class="global-banner" hidden></div>
+
+      <section id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" tabindex="0">
+        <div id="view-menu" class="panel-surface">
+          <div class="loading-box">Menü verileri yükleniyor…</div>
+        </div>
+      </section>
+
+      <section id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden="until-found">
+        <div id="view-publish" class="panel-surface"></div>
+      </section>
+
+      <section id="panel-platforms" role="tabpanel" aria-labelledby="tab-platforms" hidden="until-found">
+        <div id="view-platforms" class="panel-surface"></div>
+      </section>
+
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden="until-found">
+        <div id="view-history" class="panel-surface"></div>
+      </section>
+
+      <section id="panel-security" role="tabpanel" aria-labelledby="tab-security" hidden="until-found">
+        <div id="view-security" class="panel-surface"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ürün Ekle / Düzenle Modalı -->
+  <dialog id="product-dialog" aria-labelledby="product-dialog-title" closedby="closerequest">
+    <div class="dialog-header">
+      <h1 id="product-dialog-title">Ürün Düzenle</h1>
+      <button type="button" class="btn-icon-close" data-dialog-close aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="product-form" method="post" class="dialog-form" novalidate>
+      <div id="product-dialog-body" class="dialog-body"></div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-dialog-close>İptal</button>
+        <button type="submit" id="product-submit-btn" class="btn btn-primary">Ürünü Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toplu Fiyat / Durum Revizyonu Modalı -->
+  <dialog id="bulk-dialog" aria-labelledby="bulk-dialog-title" closedby="closerequest" class="dialog-wide">
+    <div class="dialog-header">
+      <h1 id="bulk-dialog-title">Toplu Fiyat / Durum Revizyonu</h1>
+      <button type="button" class="btn-icon-close" data-dialog-close aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="bulk-form" method="post" class="dialog-form" novalidate>
+      <div id="bulk-dialog-body" class="dialog-body"></div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-dialog-close>İptal</button>
+        <button type="submit" id="bulk-submit-btn" class="btn btn-primary">Revizyonu Uygula</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Yayın Onay Modalı -->
+  <dialog id="publish-confirm-dialog" aria-labelledby="publish-confirm-title" closedby="closerequest">
+    <div class="dialog-header">
+      <h1 id="publish-confirm-title">Seçili Platformlarda Canlıya Al</h1>
+      <button type="button" class="btn-icon-close" data-dialog-close aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <form id="publish-confirm-form" method="post" class="dialog-form">
+      <div id="publish-confirm-body" class="dialog-body"></div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" data-dialog-close autofocus>Vazgeç</button>
+        <button type="submit" id="publish-confirm-submit" class="btn btn-primary">Onayla ve Yayınla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Yıkıcı / Geri Alma İşlem Onay Modalı -->
+  <dialog id="confirm-action-dialog" aria-labelledby="confirm-action-title" closedby="closerequest">
+    <div class="dialog-header">
+      <h1 id="confirm-action-title">İşlemi Onayla</h1>
+      <button type="button" class="btn-icon-close" data-dialog-close aria-label="Pencereyi kapat">✕</button>
+    </div>
+    <div id="confirm-action-body" class="dialog-body"></div>
+    <div class="dialog-footer">
+      <button type="button" id="confirm-action-cancel" class="btn btn-secondary" data-dialog-close autofocus>Vazgeç</button>
+      <button type="button" id="confirm-action-submit" class="btn btn-danger">Onayla</button>
+    </div>
+  </dialog>
+
+  <!-- Görsel Bildirim Alanı (ekran okuyucu duyurusu merkezi live region üzerinden yapılır) -->
+  <div id="toast-region" class="toast-region" aria-hidden="true"></div>
+  <div id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
