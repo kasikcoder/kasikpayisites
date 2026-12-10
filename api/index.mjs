@@ -287,6 +287,12 @@ function normalizeApiPathname(req) {
   const hostHeader = req?.headers?.['x-forwarded-host'] || req?.headers?.host || '127.0.0.1';
   const url = new URL(req.url || '/', `http://${hostHeader}`);
   let pathname = url.pathname;
+  const rewrittenPath = url.searchParams.get('__kp_path');
+  if (rewrittenPath !== null) {
+    url.searchParams.delete('__kp_path');
+    const cleanSub = String(rewrittenPath).replace(/^\/+/, '');
+    pathname = cleanSub ? `/api/${cleanSub}` : '/api';
+  }
   if (!pathname.startsWith('/api')) {
     pathname = `/api${pathname.startsWith('/') ? '' : '/'}${pathname}`;
   }

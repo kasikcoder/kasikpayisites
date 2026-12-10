@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { createApiHandler } from '../api/[...route].mjs';
+import { createApiHandler } from '../api/index.mjs';
 import { createStore } from '../api/_lib/store.mjs';
 
 const TEST_USER = 'test-operator-user';

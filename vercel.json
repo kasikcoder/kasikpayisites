@@ -59,6 +59,9 @@
       ]
     }
   ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index?__kp_path=$1" }
+  ],
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:page(menu|hakkimizda|ofis-yemegi|kurumsal-catering|catering-fiyat-hesaplama|etkinlik-catering|taksim-beyoglu-catering|blog)/index.html", "destination": "/:page/", "permanent": true },

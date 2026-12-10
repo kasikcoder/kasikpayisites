@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { htmlInputs, siteSeo } from "./scripts/site-seo.mjs";
-import { createApiHandler } from "./api/[...route].mjs";
+import { createApiHandler } from "./api/index.mjs";
 
 function localAdminApiPlugin() {
   let apiHandler = null;
