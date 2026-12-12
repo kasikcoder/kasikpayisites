@@ -679,6 +679,46 @@ function openConfirmActionModal({ title, message, confirmLabel, onConfirm }) {
   domRefs.confirmActionDialog.showModal();
 }
 
+function hasLiveCredentialsReady(plat) {
+  if (!plat || !plat.enabled || plat.mode !== 'live') return false;
+  const cfg = plat.credentials || plat.config || {};
+  if (plat.key === 'trendyol_go') {
+    const hasKey = Boolean(cfg.apiKey?.hasValue || cfg.apiKey);
+    const hasSecret = Boolean(cfg.apiSecret?.hasValue || cfg.apiSecret);
+    return Boolean(cfg.supplierId && cfg.storeId && hasKey && hasSecret);
+  }
+  if (plat.key === 'migros_yemek') {
+    const hasKey = Boolean(cfg.apiKey?.hasValue || cfg.apiKey);
+    const hasSecret = Boolean(cfg.secretKey?.hasValue || cfg.secretKey);
+    return Boolean(cfg.storeId && hasKey && hasSecret);
+  }
+  if (plat.key === 'yemeksepeti') {
+    const hasPass = Boolean(cfg.password?.hasValue || cfg.password);
+    return Boolean(cfg.chainCode && cfg.platformVendorId && cfg.username && hasPass);
+  }
+  return false;
+}
+
+async function autoSyncLivePlatforms(candidateKeys = null) {
+  const livePlatforms = (state.platforms || []).filter((p) => {
+    if (!hasLiveCredentialsReady(p)) return false;
+    if (Array.isArray(candidateKeys) && candidateKeys.length > 0) {
+      return candidateKeys.includes(p.key);
+    }
+    return true;
+  });
+  if (livePlatforms.length === 0) return null;
+
+  const result = await apiFetch('/api/sync/publish', {
+    method: 'POST',
+    body: JSON.stringify({ platforms: livePlatforms.map((p) => p.key) })
+  });
+  const labels = livePlatforms.map((p) => getPlatformMeta(p.key).label).join(', ');
+  const failed = Number(result?.summary?.totalFailed || 0);
+  const synced = Number(result?.summary?.totalSynced || 0);
+  return { labels, failed, synced, result };
+}
+
 const actions = {
   switchTab: (tabKey) => switchTab(tabKey),
 
@@ -703,11 +743,18 @@ const actions = {
           }
         })
       });
+      const liveSync = await autoSyncLivePlatforms([platformKey]).catch((syncErr) => ({
+        syncError: syncErr.message
+      }));
       await loadBootstrap({ silent: true });
-      announce(
-        `${product.name} — ${getPlatformMeta(platformKey).label} ${nextActive ? 'satışa açıldı' : 'satışa kapatıldı'}.`,
-        'success'
-      );
+      const baseMsg = `${product.name} — ${getPlatformMeta(platformKey).label} ${nextActive ? 'satışa açıldı' : 'satışa kapatıldı'}.`;
+      if (liveSync?.syncError) {
+        announce(`${baseMsg} Canlı aktarım hatası: ${liveSync.syncError}`, 'error');
+      } else if (liveSync && liveSync.synced > 0) {
+        announce(`${baseMsg} Canlıya alındı (${liveSync.labels}).`, 'success');
+      } else {
+        announce(baseMsg, 'success');
+      }
     } catch (err) {
       if (err.status !== 401) {
         announce(`Durum güncellenemedi: ${err.message}`, 'error');
@@ -745,20 +792,33 @@ const actions = {
             }
           }
 
+          let baseMsg = '';
           if (productId) {
             await apiFetch(`/api/products/${encodeURIComponent(productId)}`, {
               method: 'PATCH',
               body: JSON.stringify(payload)
             });
-            announce(`${payload.name} güncellendi.`, 'success');
+            baseMsg = `${payload.name} güncellendi.`;
           } else {
             await apiFetch('/api/products', {
               method: 'POST',
               body: JSON.stringify(payload)
             });
-            announce(`${payload.name} menüye eklendi.`, 'success');
+            baseMsg = `${payload.name} menüye eklendi.`;
           }
+          const liveSync = productId
+            ? await autoSyncLivePlatforms().catch((syncErr) => ({ syncError: syncErr.message }))
+            : null;
           await loadBootstrap({ silent: true });
+          if (liveSync?.syncError) {
+            announce(`${baseMsg} Canlı aktarım hatası: ${liveSync.syncError}`, 'error');
+          } else if (liveSync && liveSync.failed > 0) {
+            announce(`${baseMsg} ${liveSync.labels} canlı aktarımında ${liveSync.failed} hata oluştu.`, 'error');
+          } else if (liveSync && liveSync.synced > 0) {
+            announce(`${baseMsg} ${liveSync.labels} canlıya alındı (${liveSync.synced} ürün).`, 'success');
+          } else {
+            announce(baseMsg, 'success');
+          }
         } catch (err) {
           if (err.status !== 401) {
             announce(`Kayıt başarısız: ${err.message}`, 'error');
@@ -891,8 +951,24 @@ const actions = {
               });
             }
           }
+          const targetPlatKeys =
+            bulkPayload.scope === 'platforms' && Array.isArray(bulkPayload.platforms)
+              ? bulkPayload.platforms
+              : null;
+          const liveSync = await autoSyncLivePlatforms(targetPlatKeys).catch((syncErr) => ({
+            syncError: syncErr.message
+          }));
           await loadBootstrap({ silent: true });
-          announce(`${bulkPayload.productIds.length} ürün için toplu revizyon uygulandı.`, 'success');
+          const baseMsg = `${bulkPayload.productIds.length} ürün için toplu revizyon uygulandı.`;
+          if (liveSync?.syncError) {
+            announce(`${baseMsg} Canlı aktarım hatası: ${liveSync.syncError}`, 'error');
+          } else if (liveSync && liveSync.failed > 0) {
+            announce(`${baseMsg} ${liveSync.labels} canlı aktarımında ${liveSync.failed} hata oluştu.`, 'error');
+          } else if (liveSync && liveSync.synced > 0) {
+            announce(`${baseMsg} ${liveSync.labels} canlıya alındı (${liveSync.synced} ürün).`, 'success');
+          } else {
+            announce(baseMsg, 'success');
+          }
         } catch (err) {
           if (err.status !== 401) {
             announce(`Toplu revizyon başarısız: ${err.message}`, 'error');
