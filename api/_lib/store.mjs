@@ -18,6 +18,7 @@ import {
   SEED_CATEGORIES,
   SEED_PRODUCTS,
   TRENDYOL_LIVE_OVERRIDES,
+  TRENDYOL_REMOTE_IDS,
 } from './seedData.mjs';
 
 const TMP_STATE_PATH = '/tmp/kasikpayi-admin-state.json';
@@ -169,15 +170,27 @@ function createInitialState(dataDir, options = {}) {
   };
 
   for (const p of DEFAULT_PLATFORMS) {
+    let configData = structuredClone(p.config);
+    let mode = p.mode;
+    if (p.platform === 'trendyol_go') {
+      if (process.env.KP_TGO_API_KEY) configData.apiKey = process.env.KP_TGO_API_KEY.trim();
+      if (process.env.KP_TGO_API_SECRET) {
+        configData.apiSecret = process.env.KP_TGO_API_SECRET.trim();
+      }
+      if (process.env.KP_TGO_ENV) configData.environment = process.env.KP_TGO_ENV.trim();
+      if (process.env.KP_TGO_MODE === 'live' || process.env.KP_TGO_MODE === 'sandbox') {
+        mode = process.env.KP_TGO_MODE;
+      }
+    }
     state.platforms[p.platform] = {
       platform: p.platform,
       displayName: p.displayName,
       enabled: Boolean(p.enabled),
-      mode: p.mode,
+      mode,
       pricingRuleType: p.pricingRuleType,
       markupPercent: Number(p.markupPercent),
       roundingMode: p.roundingMode,
-      config: encryptConfigSecrets(p.config, dataDir),
+      config: encryptConfigSecrets(configData, dataDir),
       lastSyncAt: null,
       lastSyncStatus: null,
       updatedAt: ts,
@@ -245,10 +258,14 @@ function createInitialState(dataDir, options = {}) {
     for (const platformName of platformNames) {
       let enabled = true;
       let priceOverride = null;
+      let remoteItemId = null;
       let syncStatus = 'pending';
       const metadata = {};
 
       if (platformName === 'trendyol_go') {
+        if (Object.hasOwn(TRENDYOL_REMOTE_IDS, item.name)) {
+          remoteItemId = String(TRENDYOL_REMOTE_IDS[item.name]);
+        }
         if (Object.hasOwn(TRENDYOL_LIVE_OVERRIDES, item.name)) {
           priceOverride = TRENDYOL_LIVE_OVERRIDES[item.name];
           metadata.source = 'trendyol-go-raporu-2026-12-10';
@@ -265,7 +282,7 @@ function createInitialState(dataDir, options = {}) {
         platform: platformName,
         enabled,
         priceOverride,
-        remoteItemId: null,
+        remoteItemId,
         remoteCategoryId: null,
         syncStatus,
         lastSyncedHash: null,

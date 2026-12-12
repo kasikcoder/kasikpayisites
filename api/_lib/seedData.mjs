@@ -353,6 +353,45 @@ export const TRENDYOL_LIVE_OVERRIDES = {
   'Fanta (33 cl)': 85,
 };
 
+// Trendyol Go Store 492214 ürün ID eşleştirmeleri (12 Aralık 2026 canlı API doğrulaması)
+export const TRENDYOL_REMOTE_IDS = {
+  'Adana Kebap': '23120707',
+  'Urfa Kebap': '23120754',
+  'Çöp Şiş': '23120913',
+  'Kuzu Şiş': '23143010',
+  'Dana Şiş': '23143013',
+  'Kuzu Pirzola': '23120933',
+  'Kaburga': '23144680',
+  'Ciğer Şiş': '23120931',
+  'Patlıcanlı Kebap': '23120937',
+  'Domatesli Kebap': '23120961',
+  'Beyti Kebap': '23120972',
+  'Beyti Sarma': '23120950',
+  'Alinazik': '23120964',
+  'Izgara Dana Bonfile': '23120985',
+  'Izgara Tavuk Kanat': '23120981',
+  'Tavuk Şiş': '23120977',
+  'Tavuk Pirzola': '23121000',
+  'Adana Dürüm': '23120998',
+  'Urfa Dürüm': '23120996',
+  'Çöp Şiş Dürüm': '23144739',
+  'Kuzu Şiş Dürüm': '23121003',
+  'Ciğer Dürüm': '23121013',
+  'Tavuk Şiş Dürüm': '23121026',
+  'Ezme': '23121031',
+  'Çoban Salata': '23121030',
+  'Gavurdağı Salatası': '23121035',
+  'Babaganuş': '23121020',
+  'Bostana Salatası': '23121038',
+  'Atom': '23121021',
+  'Haydari': '23121018',
+  'Çiğ Köfte': '23121039',
+  'Ayran (175 ml)': '22346269',
+  'Coca Cola (33 cl)': '22346283',
+  'Fanta (33 cl)': '22346313',
+  'Meyhane Pilavı': '22662182',
+};
+
 export const DEFAULT_PLATFORMS = [
   {
     platform: 'yemeksepeti',
@@ -384,9 +423,9 @@ export const DEFAULT_PLATFORMS = [
     markupPercent: 18,
     roundingMode: 'nearest_5',
     config: {
-      environment: 'stage',
-      supplierId: '',
-      storeId: '',
+      environment: 'prod',
+      supplierId: '6752449',
+      storeId: '492214',
       apiKey: '',
       apiSecret: '',
       agentName: 'SelfIntegration',
