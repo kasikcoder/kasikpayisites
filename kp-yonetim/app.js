@@ -699,7 +699,7 @@ function hasLiveCredentialsReady(plat) {
   return false;
 }
 
-async function autoSyncLivePlatforms(candidateKeys = null) {
+async function autoSyncLivePlatforms(candidateKeys = null, productIds = null) {
   const livePlatforms = (state.platforms || []).filter((p) => {
     if (!hasLiveCredentialsReady(p)) return false;
     if (Array.isArray(candidateKeys) && candidateKeys.length > 0) {
@@ -709,9 +709,13 @@ async function autoSyncLivePlatforms(candidateKeys = null) {
   });
   if (livePlatforms.length === 0) return null;
 
+  const body = { platforms: livePlatforms.map((p) => p.key) };
+  if (Array.isArray(productIds) && productIds.length > 0) {
+    body.productIds = productIds.map((id) => Number(id)).filter(Number.isFinite);
+  }
   const result = await apiFetch('/api/sync/publish', {
     method: 'POST',
-    body: JSON.stringify({ platforms: livePlatforms.map((p) => p.key) })
+    body: JSON.stringify(body)
   });
   const labels = livePlatforms.map((p) => getPlatformMeta(p.key).label).join(', ');
   const failed = Number(result?.summary?.totalFailed || 0);
@@ -743,7 +747,7 @@ const actions = {
           }
         })
       });
-      const liveSync = await autoSyncLivePlatforms([platformKey]).catch((syncErr) => ({
+      const liveSync = await autoSyncLivePlatforms([platformKey], [product.id]).catch((syncErr) => ({
         syncError: syncErr.message
       }));
       await loadBootstrap({ silent: true });
@@ -807,7 +811,9 @@ const actions = {
             baseMsg = `${payload.name} menüye eklendi.`;
           }
           const liveSync = productId
-            ? await autoSyncLivePlatforms().catch((syncErr) => ({ syncError: syncErr.message }))
+            ? await autoSyncLivePlatforms(null, [productId]).catch((syncErr) => ({
+                syncError: syncErr.message
+              }))
             : null;
           await loadBootstrap({ silent: true });
           if (liveSync?.syncError) {
@@ -955,9 +961,11 @@ const actions = {
             bulkPayload.scope === 'platforms' && Array.isArray(bulkPayload.platforms)
               ? bulkPayload.platforms
               : null;
-          const liveSync = await autoSyncLivePlatforms(targetPlatKeys).catch((syncErr) => ({
-            syncError: syncErr.message
-          }));
+          const liveSync = await autoSyncLivePlatforms(targetPlatKeys, bulkPayload.productIds).catch(
+            (syncErr) => ({
+              syncError: syncErr.message
+            })
+          );
           await loadBootstrap({ silent: true });
           const baseMsg = `${bulkPayload.productIds.length} ürün için toplu revizyon uygulandı.`;
           if (liveSync?.syncError) {

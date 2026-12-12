@@ -815,7 +815,14 @@ export function createApiHandler(options = {}) {
       }
 
       if (method === 'POST' && pathname === '/api/sync/publish') {
-        const products = await store.listProducts();
+        const allProducts = await store.listProducts();
+        const filterIds =
+          Array.isArray(parsedBody?.productIds) && parsedBody.productIds.length > 0
+            ? new Set(parsedBody.productIds.map((id) => Number(id)))
+            : null;
+        const products = filterIds
+          ? allProducts.filter((p) => filterIds.has(Number(p.id)))
+          : allProducts;
         const platformsWithSecrets = await store.listPlatforms(true);
         const selected =
           Array.isArray(parsedBody?.platforms) && parsedBody.platforms.length > 0
