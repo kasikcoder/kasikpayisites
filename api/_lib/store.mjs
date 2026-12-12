@@ -340,12 +340,58 @@ export function createStore(options = {}) {
     return run;
   }
 
+  function hydrateStateDefaults(state) {
+    if (!Array.isArray(state.securityEvents)) state.securityEvents = [];
+    const prodNameById = new Map(
+      (state.products || []).map((p) => [Number(p.id), String(p.name || '')])
+    );
+    for (const m of state.mappings || []) {
+      if (m.platform === 'trendyol_go' && !m.remoteItemId) {
+        const name = prodNameById.get(Number(m.productId));
+        if (name && Object.hasOwn(TRENDYOL_REMOTE_IDS, name)) {
+          m.remoteItemId = String(TRENDYOL_REMOTE_IDS[name]);
+        }
+      }
+    }
+    const tgo = state.platforms?.trendyol_go;
+    if (tgo && tgo.config) {
+      const dec = safeDecryptConfig(tgo.config, dataDir);
+      let changed = false;
+      if (!dec.supplierId) {
+        dec.supplierId = '6752449';
+        changed = true;
+      }
+      if (!dec.storeId) {
+        dec.storeId = '492214';
+        changed = true;
+      }
+      if (process.env.KP_TGO_API_KEY && !dec.apiKey) {
+        dec.apiKey = process.env.KP_TGO_API_KEY.trim();
+        changed = true;
+      }
+      if (process.env.KP_TGO_API_SECRET && !dec.apiSecret) {
+        dec.apiSecret = process.env.KP_TGO_API_SECRET.trim();
+        changed = true;
+      }
+      if (changed) {
+        tgo.config = encryptConfigSecrets(dec, dataDir);
+      }
+      if (
+        (process.env.KP_TGO_MODE === 'live' || process.env.KP_TGO_MODE === 'sandbox') &&
+        tgo.mode !== process.env.KP_TGO_MODE
+      ) {
+        tgo.mode = process.env.KP_TGO_MODE;
+      }
+    }
+    return state;
+  }
+
   async function loadState() {
     if (options.memoryOnly) {
       if (!memoryState) {
         memoryState = createInitialState(dataDir, options);
       }
-      return memoryState;
+      return hydrateStateDefaults(memoryState);
     }
 
     if (kvCfg) {
@@ -354,8 +400,7 @@ export function createStore(options = {}) {
         try {
           const parsed = JSON.parse(resp.result);
           if (parsed && typeof parsed === 'object' && Array.isArray(parsed.products)) {
-            if (!Array.isArray(parsed.securityEvents)) parsed.securityEvents = [];
-            return parsed;
+            return hydrateStateDefaults(parsed);
           }
         } catch {
           // Re-seed if corrupted
@@ -371,8 +416,7 @@ export function createStore(options = {}) {
         const raw = fs.readFileSync(activeFilePath, 'utf8');
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object' && Array.isArray(parsed.products)) {
-          if (!Array.isArray(parsed.securityEvents)) parsed.securityEvents = [];
-          return parsed;
+          return hydrateStateDefaults(parsed);
         }
       } catch {
         // Re-seed if corrupted
@@ -644,6 +688,12 @@ export function createStore(options = {}) {
           }
           existing.priceOverride = Number(num.toFixed(2));
         }
+      }
+      if (patch.remoteItemId !== undefined) {
+        existing.remoteItemId = patch.remoteItemId ? String(patch.remoteItemId) : null;
+      }
+      if (patch.remoteCategoryId !== undefined) {
+        existing.remoteCategoryId = patch.remoteCategoryId ? String(patch.remoteCategoryId) : null;
       }
       if (patch.metadata !== undefined) {
         existing.metadata =
