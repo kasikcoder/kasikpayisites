@@ -1,7 +1,7 @@
 export const menus = [
   { price: 420, dishes: ['Mercimek Çorbası', 'Izgara Tavuk', 'Buhara Bulgur Pilavı', 'Antep Ezme'] },
   { price: 380, dishes: ['Mercimek Çorbası', 'Tavuk Pirzola', 'Şehriyeli Pirinç Pilavı', 'Antep Ezme'] },
-  { price: 420, dishes: ['Mercimek Çorbası', 'Kıymalı Barut Tava', 'Buhara Bulgur Pilavı', 'Antep Ezme'] },
+  { price: 480, dishes: ['Mercimek Çorbası', 'Kıymalı Barut Tava', 'Buhara Bulgur Pilavı', 'Antep Ezme'] },
   { price: 380, dishes: ['Izgara Tavuk', 'Şehriyeli Pirinç Pilavı', 'Antep Ezme', 'İrmik Helvası'] },
 ];
 
