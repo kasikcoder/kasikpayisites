@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a2e17">
+  <title>Restoran Menüsü | Kaşık Payı Beyoğlu</title>
+  <meta name="description" content="Kaşık Payı restoran menüsü ve fiyatları. Günlük menüler, kebaplar, dürümler, makarnalar, salatalar, sandviçler ve gözlemeler.">
+  <link rel="canonical" href="https://www.kasikpayi.com/qr-menu/">
+  <link rel="icon" href="/media/kasik-payi-favicon.png">
+  <link rel="stylesheet" href="/src/qr-menu.css">
+  <script type="module" src="/src/qr-menu.mjs"></script>
+</head>
+<body id="bas">
+  <header>
+    <a href="/" aria-label="Kaşık Payı ana sayfa" class="brand"></a>
+    <h1>Restoran Menüsü</h1>
+    <button hidden aria-label="Menüde ara" aria-expanded="false" aria-controls="search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+    </button>
+  </header>
+  <div class="toolbar">
+    <div id="search" hidden>
+      <input type="search" aria-label="Menüde ara" placeholder="Yemek ara…" autocomplete="off">
+      <button>Kapat</button>
+    </div>
+    <nav aria-label="Menü kategorileri">
+      <a href="#gunluk">Günlük Menüler</a>
+      <a href="#kebap">Kebaplar</a>
+      <a href="#durum">Dürümler</a>
+      <a href="#makarna">Makarnalar</a>
+      <a href="#salata">Salatalar</a>
+      <a href="#sandvic">Sandviçler</a>
+      <a href="#gozleme">Gözlemeler</a>
+    </nav>
+  </div>
+  <main>
+    <p role="status" hidden>Sonuç bulunamadı. Başka bir yemek adı deneyin.</p>
+    <section id="gunluk">
+      <h2>Günlük Menüler</h2>
+      <ul>
+        <li><img src="/media/kp-kart-barut.webp" alt=""><span>Etli Menü</span><strong>480 TL</strong><small>Günün çorbası, etli ana yemek, eşlikçi ve salata</small></li>
+        <li><img src="/media/kp-kart-izgara.webp" alt=""><span>Tavuklu Menü</span><strong>380 TL</strong><small>Günün çorbası, tavuklu ana yemek, eşlikçi ve salata</small></li>
+      </ul>
+    </section>
+    <section id="kebap">
+      <h2>Kebaplar</h2>
+      <ul>
+        <li><img src="/kp-media/adana.jpg" alt="" loading="lazy"><span>Adana Kebap</span><strong>500 TL</strong></li>
+        <li><img src="/kp-media/urfa.jpg" alt="" loading="lazy"><span>Urfa Kebap</span><strong>500 TL</strong></li>
+        <li><img src="/kp-media/cop-sis.jpg" alt="" loading="lazy"><span>Çöp Şiş</span><strong>650 TL</strong></li>
+        <li><img src="/kp-media/kuzu-sis.jpg" alt="" loading="lazy"><span>Kuzu Şiş</span><strong>650 TL</strong></li>
+        <li><img src="/kp-media/dana-sis.jpg" alt="" loading="lazy"><span>Dana Şiş</span><strong>900 TL</strong></li>
+        <li><img src="/kp-media/kuzu-pirzola.jpg" alt="" loading="lazy"><span>Kuzu Pirzola</span><strong>900 TL</strong></li>
+        <li><img src="/kp-media/kaburga.jpg" alt="" loading="lazy"><span>Kaburga</span><strong>900 TL</strong></li>
+        <li><img src="/kp-media/ciger-sis.jpg" alt="" loading="lazy"><span>Ciğer Şiş</span><strong>600 TL</strong></li>
+        <li><img src="/kp-media/patlicanli-kebap.jpg" alt="" loading="lazy"><span>Patlıcanlı Kebap</span><strong>600 TL</strong></li>
+        <li><img src="/kp-media/domatesli-kebap.jpg" alt="" loading="lazy"><span>Domatesli Kebap</span><strong>600 TL</strong></li>
+        <li><img src="/kp-media/beyti.jpg" alt="" loading="lazy"><span>Beyti</span><strong>700 TL</strong></li>
+        <li><img src="/kp-media/beyti-sarma.jpg" alt="" loading="lazy"><span>Beyti Sarma</span><strong>800 TL</strong></li>
+        <li><img src="/kp-media/alinazik.jpg" alt="" loading="lazy"><span>Alinazik</span><strong>700 TL</strong></li>
+        <li><img src="/kp-media/steak-bonfile.jpg" alt="" loading="lazy"><span>Steak Bonfile</span><strong>900 TL</strong></li>
+        <li><img src="/kp-media/kanat.jpg" alt="" loading="lazy"><span>Kanat</span><strong>400 TL</strong></li>
+        <li><img src="/kp-media/tavuk-sis.jpg" alt="" loading="lazy"><span>Tavuk Şiş</span><strong>400 TL</strong></li>
+        <li><img src="/kp-media/tavuk-pirzola.jpg" alt="" loading="lazy"><span>Tavuk Pirzola</span><strong>500 TL</strong></li>
+      </ul>
+    </section>
+    <section id="durum">
+      <h2>Dürümler</h2>
+      <ul>
+        <li><img src="/kp-media/adana-durum.jpg" alt="" loading="lazy"><span>Adana Dürüm</span><strong>250 TL</strong></li>
+        <li><img src="/kp-media/urfa-durum.jpg" alt="" loading="lazy"><span>Urfa Dürüm</span><strong>250 TL</strong></li>
+        <li><img src="/kp-media/cop-sis-durum.jpg" alt="" loading="lazy"><span>Çöp Şiş Dürüm</span><strong>350 TL</strong></li>
+        <li><img src="/kp-media/kuzu-sis-durum.jpg" alt="" loading="lazy"><span>Kuzu Şiş Dürüm</span><strong>350 TL</strong></li>
+        <li><img src="/kp-media/ciger-durum.jpg" alt="" loading="lazy"><span>Ciğer Dürüm</span><strong>300 TL</strong></li>
+        <li><img src="/kp-media/tavuk-sis-durum.jpg" alt="" loading="lazy"><span>Tavuk Şiş Dürüm</span><strong>200 TL</strong></li>
+      </ul>
+    </section>
+    <section id="makarna">
+      <h2>Makarnalar</h2>
+      <ul>
+        <li><span>Tavuklu Kremalı Makarna</span><strong>340 TL</strong></li>
+        <li><span>Pesto Soslu Makarna</span><strong>340 TL</strong></li>
+        <li><span>Pembe Arabiatta Makarna</span><strong>340 TL</strong></li>
+      </ul>
+    </section>
+    <section id="salata">
+      <h2>Salatalar</h2>
+      <ul>
+        <li><span>Sezar Salata</span><strong>340 TL</strong></li>
+        <li><span>Ton Balıklı Salata</span><strong>340 TL</strong></li>
+        <li><span>Tavuklu Salata</span><strong>340 TL</strong></li>
+        <li><span>Akdeniz Salata</span><strong>340 TL</strong></li>
+      </ul>
+    </section>
+    <section id="sandvic">
+      <h2>Sandviçler</h2>
+      <ul>
+        <li><span>Dana Füme Sandviç</span><strong>350 TL</strong></li>
+        <li><span>Diğer Sandviç Çeşitleri</span><strong>330 TL</strong></li>
+      </ul>
+    </section>
+    <section id="gozleme">
+      <h2>Gözlemeler</h2>
+      <p>Gözleme çeşitleri ve fiyatları için ekibimize danışabilirsiniz.</p>
+    </section>
+  </main>
+  <footer><a href="#bas">Başa dön ↑</a><a href="/">Kaşık Payı ana sayfa</a></footer>
+</body>
+</html>

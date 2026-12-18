@@ -15,3 +15,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 On mobile, keep the hero headline, offer and main action together before the photo. Use the photography to support the offer without splitting the reading flow.
 
 Kaşık Payı’nın catering kartlarında referanstaki dalgalı krem paneli, malzeme dokulu çerçeveyi, ortadaki yemek görselini ve yuvarlak düğmeyi koru. Kenar dokuları için menüdeki malzemeleri gösteren net, yüksek çözünürlüklü makro görseller kullan; küçük tabak kırpmalarını büyütüp tekrar etme. Tabakları mevcut Kaşık Payı menülerinden seç; fırın ürünlerini ve örnek şablon kampanyalarını taşıma.
+
+QR menüde ana sayfanın özgün yazı karakterlerini, renklerini ve Kaşık Payı yemek fotoğraflarını kullan. Telefonda yemek ve fiyat aynı satırda kolayca okunabilsin.

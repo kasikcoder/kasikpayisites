@@ -34,6 +34,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         ...htmlInputs,
+        "qr-menu": fileURLToPath(new URL("./qr-menu/index.html", import.meta.url)),
         "kp-yonetim": fileURLToPath(new URL("./kp-yonetim/index.html", import.meta.url)),
       },
     },

@@ -183,7 +183,7 @@ test('calculator publishes the same menu prices and initial quote with JavaScrip
 });
 
 test('canonical pages and in-page sections resolve from internal HTML links', async () => {
-  const documents = new Map(await Promise.all(Object.keys(pages).map(async path => [
+  const documents = new Map(await Promise.all([...Object.keys(pages), '/qr-menu/'].map(async path => [
     path, await read(path.slice(1) + 'index.html'),
   ])));
 
@@ -395,4 +395,14 @@ test('Google Ads uses Consent Mode v2 (Advanced) with denied defaults until cons
   pick('deny');
   assert.equal(stored, 'deny');
   assert.equal(calls.at(-1)[2].ad_storage, 'denied');
+});
+
+test('restaurant menu exposes prices and QR assets without client rendering', async () => {
+  const html = await read('qr-menu/index.html');
+  assert.ok(html.includes(`<link rel="canonical" href="${origin}/qr-menu/">`));
+  assert.equal(html.match(/<strong>\d+ TL<\/strong>/g).length, 34);
+  for (const [, src] of html.matchAll(/<img src="\/([^"]+)"/g)) {
+    await access(new URL(src, build));
+  }
+  for (const ext of ['png', 'svg']) await access(new URL(`menu-qr.${ext}`, build));
 });
