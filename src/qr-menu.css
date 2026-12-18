@@ -151,3 +151,10 @@ footer a:hover { text-decoration:underline }
   #gunluk strong { grid-column:1/-1; margin:0 }
   li { gap:9px; font-size:16px }
 }
+
+#sandvic li {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-content:start;
+  row-gap:5px;
+}

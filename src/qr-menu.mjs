@@ -20,7 +20,7 @@ function markCategory() {
 }
 
 function normalize(value) {
-  return value.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+  return value.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i').replace(/[’']/g, '');
 }
 
 function filterMenu() {

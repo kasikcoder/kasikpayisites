@@ -400,7 +400,7 @@ test('Google Ads uses Consent Mode v2 (Advanced) with denied defaults until cons
 test('restaurant menu exposes prices and QR assets without client rendering', async () => {
   const html = await read('qr-menu/index.html');
   assert.ok(html.includes(`<link rel="canonical" href="${origin}/qr-menu/">`));
-  assert.equal(html.match(/<strong>\d+ TL<\/strong>/g).length, 34);
+  assert.equal(html.match(/<strong>\d+ TL<\/strong>/g).length, 39);
   for (const [, src] of html.matchAll(/<img src="\/([^"]+)"/g)) {
     await access(new URL(src, build));
   }
